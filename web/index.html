@@ -48,12 +48,17 @@ button:disabled{opacity:.5;cursor:default}
 .inf small{color:var(--mut);font-size:12px}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:inherit;font-weight:600;font-size:13px}
 .cap span{font-weight:400;color:var(--mut)}
+#l li{position:relative}
+.est{position:absolute;right:6px;top:6px;width:36px;height:36px;padding:0;font-size:18px}
+button.est[aria-pressed="true"],#vf[aria-pressed="true"],#fav[aria-pressed="true"]{background:var(--card);border-color:var(--acc);color:var(--acc)}
+#vf{font-size:18px;padding:0 14px}#fav{display:block;margin:0 0 12px}
+.nuevo{align-self:flex-start;background:var(--acc);color:var(--on);font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
 </style>
 </head>
 <body>
 <main id="lista">
 <h1>ScansCap<span>Compilation</span></h1><p>Capítulos nuevos. Toca uno y léelo en la web del scan.</p>
-<div class="fila"><input id="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título"><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
+<div class="fila"><input id="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título"><button type="button" id="vf" aria-pressed="false" aria-label="Ver solo favoritos">★</button><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
 <nav id="f"></nav>
 <div id="panel" hidden><div class="sel"><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
 <div class="bar"><label><input type="checkbox" id="x"> Mostrar contenido +18</label><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
@@ -94,7 +99,19 @@ T.sort((a,b)=>b.f-a.f)}
 // Scan a mostrar: el del filtro o, si no hay filtro, el que va más adelantado.
 const mejor=o=>(s!="Todos"&&o.fuentes.get(s))||[...o.fuentes.values()].sort((a,b)=>parseFloat(b.caps[0].c)-parseFloat(a.caps[0].c))[0];
 const color=n=>Object.prototype.hasOwnProperty.call(K,n)?K[n]:"--acc";
-function base(){return T.filter(o=>(s=="Todos"||o.fuentes.has(s))&&($("x").checked||!o.a))}
+// Favoritos: se guardan solo en este celular.
+let FAV={},soloFav=false;
+try{FAV=JSON.parse(localStorage.getItem("favoritos"))||{}}catch{}
+const guardar=()=>{try{localStorage.setItem("favoritos",JSON.stringify(FAV))}catch{}};
+const ultimo=fu=>parseFloat(fu.caps[0].c)||0;
+const esNuevo=o=>!!FAV[o.id]&&[...o.fuentes.values()].some(fu=>FAV[o.id][fu.s]!==undefined&&ultimo(fu)>FAV[o.id][fu.s]);
+function alternar(o){if(FAV[o.id])delete FAV[o.id];else{FAV[o.id]={};for(const fu of o.fuentes.values())FAV[o.id][fu.s]=ultimo(fu)}guardar()}
+function visto(e){const a=e.target.closest("a[data-o]");if(!a)return;const f=FAV[a.dataset.o];if(!f)return;const n=parseFloat(a.dataset.c)||0;if(!(f[a.dataset.s]>=n)){f[a.dataset.s]=n;guardar()}}
+document.addEventListener("click",visto);document.addEventListener("auxclick",visto);
+const estrella=o=>`<button type="button" class="est" data-fav="${esc(o.id)}" aria-pressed="${!!FAV[o.id]}" aria-label="Favorito: ${esc(o.t)}">${FAV[o.id]?"★":"☆"}</button>`;
+function base(){
+if(soloFav)return T.filter(o=>FAV[o.id]&&(s=="Todos"||o.fuentes.has(s)));
+return T.filter(o=>(s=="Todos"||o.fuentes.has(s))&&($("x").checked||!o.a))}
 function opciones(el,titulo,valores){const antes=el.value,n=Object.create(null);valores.forEach(v=>n[v]=(n[v]||0)+1);
 if(antes&&!n[antes])n[antes]=0;
 el.innerHTML=`<option value="">${esc(titulo)}</option>`+Object.keys(n).sort((a,b)=>a.localeCompare(b,"es")).map(v=>`<option value="${esc(v)}">${esc(v)} (${n[v]})</option>`).join("");el.value=antes}
@@ -104,18 +121,20 @@ const o=T.find(x=>"#"+x.id===location.hash),F=$("ficha");
 if(!o){F.hidden=true;$("lista").hidden=false;if(enFicha)scrollTo(0,scroll);enFicha=false;return}
 if(!enFicha)scroll=scrollY;enFicha=true;
 const img=urlSegura(o.i);
-F.innerHTML=`<button type="button" id="volver">← Volver</button><div class="port">${esc(Array.from(o.t)[0]||"?")}${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><h2>${esc(o.t)}</h2><p>${esc([o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}<p>${o.fuentes.size>1?"¿Dónde quieres leerla?":"Disponible en:"}</p><nav id="donde"></nav><div id="caps"></div>`;
+F.innerHTML=`<button type="button" id="volver">← Volver</button><div class="port">${esc(Array.from(o.t)[0]||"?")}${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><h2>${esc(o.t)}</h2><button type="button" id="fav"></button><p>${esc([o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}<p>${o.fuentes.size>1?"¿Dónde quieres leerla?":"Disponible en:"}</p><nav id="donde"></nav><div id="caps"></div>`;
 const elegir=fu=>{
 [...$("donde").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===fu.s));
 const ir=urlSegura(fu.h);
-$("caps").innerHTML=(ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(fu.s)}</a>`:"")+fu.caps.map(c=>{const u=urlSegura(c.u);return u?`<a class="cap" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}<span>${hace(c.f)}</span></a>`:""}).join("")};
+$("caps").innerHTML=(ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(fu.s)}</a>`:"")+fu.caps.map(c=>{const u=urlSegura(c.u);return u?`<a class="cap" data-o="${esc(o.id)}" data-s="${esc(fu.s)}" data-c="${esc(c.c)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}<span>${hace(c.f)}</span></a>`:""}).join("")};
 for(const fu of o.fuentes.values()){const b=document.createElement("button");b.type="button";b.dataset.s=fu.s;b.textContent=`${fu.s} · cap. ${fu.caps[0].c}`;b.onclick=()=>elegir(fu);$("donde").append(b)}
 elegir(mejor(o));
+const pf=()=>{$("fav").setAttribute("aria-pressed",!!FAV[o.id]);$("fav").textContent=FAV[o.id]?"★ En favoritos":"☆ Añadir a favoritos"};
+$("fav").onclick=()=>{alternar(o);pf();pintar()};pf();
 $("volver").onclick=()=>{location.hash=""};
 $("lista").hidden=true;F.hidden=false;scrollTo(0,0)}
 addEventListener("hashchange",ruta);
 $("bf").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;$("bf").setAttribute("aria-expanded",!p.hidden)};
-function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value,$("x").checked].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value)||$("x").checked;$("r").disabled=estadoCarga!=="ok"||!hay}
+function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value,$("x").checked].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloFav||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value)||$("x").checked;$("r").disabled=estadoCarga!=="ok"||!hay}
 function pintar(){
 if(estadoCarga==="error"){$("l").innerHTML="";$("cnt").textContent="";$("v").hidden=false;$("v").textContent="No se pudieron cargar los datos. Recarga la página.";$("m").hidden=true;actualizarBtnLimpiar();return}
 const b=base();
@@ -128,18 +147,22 @@ $("l").innerHTML=visibles.map(o=>{
 const fu=mejor(o),init=Array.from(o.t)[0]||"?",imgUrl=urlSegura(o.i);
 const portInner=`${esc(init)}${imgUrl?`<img src="${esc(imgUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<em>${esc(o.fuentes.size>1?o.fuentes.size+" scans":fu.s)}</em>`;
 const portHtml=`<a class="port" href="#${o.id}" aria-label="Ver ${esc(o.t)}">${portInner}</a>`;
-const caps=[fu.caps[0],fu.caps.find((c,i)=>i&&!c.p)||fu.caps[1]].filter(Boolean).map(c=>{const u=urlSegura(c.u),txt=`Cap. ${esc(c.c??"")}${c.p?" 💎":""}<span>${hace(c.f)}</span>`;return u?`<a class="cap" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`:`<span class="cap">${txt}</span>`}).join("");
-return`<li style="--k:var(${color(fu.s)})">${portHtml}<div class="inf"><b>${esc(o.t)}</b><small>${esc([o.k,...o.g.slice(0,3)].filter(Boolean).join(" · "))}</small>${caps}</div></li>`}).join("");
+const caps=[fu.caps[0],fu.caps.find((c,i)=>i&&!c.p)||fu.caps[1]].filter(Boolean).map(c=>{const u=urlSegura(c.u),txt=`Cap. ${esc(c.c??"")}${c.p?" 💎":""}<span>${hace(c.f)}</span>`;return u?`<a class="cap" data-o="${esc(o.id)}" data-s="${esc(fu.s)}" data-c="${esc(c.c)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`:`<span class="cap">${txt}</span>`}).join("");
+return`<li style="--k:var(${color(fu.s)})">${portHtml}${estrella(o)}<div class="inf">${esNuevo(o)?`<span class="nuevo">Nuevo</span>`:""}<b>${esc(o.t)}</b><small>${esc([o.k,...o.g.slice(0,3)].filter(Boolean).join(" · "))}</small>${caps}</div></li>`}).join("");
 const total=T.length;
 $("cnt").textContent=visibles.length<x.length?`Mostrando ${visibles.length} de ${x.length} (${total} ${total===1?"serie":"series"} en total)`:`${x.length} de ${total} ${total===1?"serie":"series"}`;
 $("v").hidden=x.length>0;
-$("v").textContent=x.length?"":(total===0?"No hay series disponibles todavía.":"No hay series que coincidan con los filtros. Prueba con otro género, tipo o scan.");
+$("v").textContent=x.length?"":(soloFav&&!Object.keys(FAV).length?"Aún no tienes favoritos. Toca ☆ en una obra para guardarla.":total===0?"No hay series disponibles todavía.":"No hay series que coincidan con los filtros. Prueba con otro género, tipo o scan.");
 $("m").hidden=x.length<=tope;
 actualizarBtnLimpiar()}
 const reiniciar=()=>{tope=30;pintar()};
 const marcarScan=()=>{[...$("f").children].forEach(c=>c.setAttribute("aria-pressed",c.textContent===s))};
-const limpiarFiltros=()=>{s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";$("x").checked=false;reiniciar()};
+const limpiarFiltros=()=>{soloFav=false;$("vf").setAttribute("aria-pressed",false);s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";$("x").checked=false;reiniciar()};
 ["Todos",...Object.keys(K)].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n==s);b.onclick=()=>{s=n;marcarScan();reiniciar()};$("f").append(b)});
+$("vf").onclick=()=>{soloFav=!soloFav;$("vf").setAttribute("aria-pressed",soloFav);reiniciar()};
+$("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const o=T.find(x=>x.id===b.dataset.fav);if(o){alternar(o);pintar()}});
+// Al volver de leer, se actualiza la etiqueta "Nuevo".
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&estadoCarga==="ok")pintar()});
 $("l").addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")e.target.remove()},true);
 $("q").oninput=$("g").onchange=$("k").onchange=$("x").onchange=reiniciar;$("r").onclick=limpiarFiltros;$("m").onclick=()=>{tope+=30;pintar()};
 const traer=a=>fetch(a+"?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
