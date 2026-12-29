@@ -1,6 +1,6 @@
 """Lee los capítulos nuevos de cada scan y los guarda en web/data.json.
-Solo guarda título, número, fecha y enlace. No copia páginas ni portadas."""
-import json, re, sys, time, urllib.request
+No copia capítulos. De las portadas solo guarda la dirección de la imagen en el scan."""
+import json, re, sys, time, unicodedata, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -28,10 +28,23 @@ def fecha(t):
            "w": 604800, "mes": 2592000, "mo": 2592000, "a": 31536000, "y": 31536000}[m[2]]
     return AHORA - n * seg
 
+CONFIG = json.loads((RAIZ / "generos.json").read_text())
+FICHAS = {}     # (scan, título) -> dirección de la ficha
+PORTADAS = {}   # (scan, título) -> portada vista en esta revisión
+TIPOS = {}      # (scan, título) -> Manga, Manhwa o Manhua
+
+def normal(t):
+    t = unicodedata.normalize("NFD", t.strip().lower())
+    return " ".join("".join(c for c in t if not unicodedata.combining(c)).split())
+
+def tipo_de(t):
+    return {"manga": "Manga", "manhwa": "Manhwa", "manwha": "Manhwa", "manhua": "Manhua"}.get(normal(t))
+
 def olympus(s):
     for carta in s.select("figure.chcard"):
         titulo = texto(carta.select_one(".chcard-title"))
         for a in carta.select("a.chchip"):
+            FICHAS[("Olympus", titulo)] = a["href"].split("/capitulo/")[0]
             hora = a.select_one("time[datetime]")
             ts = datetime.fromisoformat(hora["datetime"].replace("Z", "+00:00")).timestamp() if hora else AHORA
             yield titulo, texto(a.select_one("b")), a["href"], ts, False
@@ -39,11 +52,17 @@ def olympus(s):
 def raven(s):
     # El atributo datetime de esta web está mal, así que se usa el texto visible.
     for a in s.select("a.chapter_slot"):
+        PORTADAS[("Raven", a["data-project"])] = a.get("data-cover")
         yield a["data-project"], a["data-chapter"], a["href"], fecha(texto(a.select_one("time"))), False
 
 def ragna(s):
     for carta in s.select("#manga-grid .manga-card"):
         titulo = texto(carta.select_one(".manga-card__title"))
+        img, ficha = carta.select_one("img.cover-img"), carta.select_one("a.cover-link")
+        if img:
+            PORTADAS[("Ragna", titulo)] = img["src"]
+        if ficha:
+            FICHAS[("Ragna", titulo)] = ficha["href"]
         for a in carta.select("a.chapter-row"):
             yield titulo, texto(a.select_one(".chapter-num")), a["href"], fecha(texto(a.select_one(".chapter-time"))), False
 
@@ -58,6 +77,8 @@ def mhscans(s):
         if not carta:
             continue
         titulo = next((texto(x) for x in carta.select('a[href^="/comics/"]') if texto(x)), "")
+        ficha = carta.select_one('a[href^="/comics/"]')
+        FICHAS[("MHScans", titulo)] = ficha["href"]
         enlace, pago = a["href"], a["href"].startswith("/auth/")
         if pago:  # los de pago llevan a la ficha de la serie, no al inicio de sesión
             enlace = urllib.parse.unquote(enlace.split("redirect=")[1])
@@ -74,6 +95,101 @@ def descargar(url):
     pedido = urllib.request.Request(url, headers={"User-Agent": AGENTE})
     with urllib.request.urlopen(pedido, timeout=30) as r:
         return r.read().decode("utf-8", "replace")
+
+# Las fichas de Raven no se visitan: su robots.txt lo prohíbe.
+def leer_ficha(scan, html):
+    s = BeautifulSoup(html, "html.parser")
+    og = s.select_one('meta[property="og:image"]')
+    portada, generos, adulto = (og["content"] if og else ""), [], False
+    if scan == "Olympus":
+        datos = json.loads(s.select_one("#__NUXT_DATA__").string)
+        ficha = next(v for v in datos if isinstance(v, dict) and "genres" in v and "cover" in v)
+        for i in datos[ficha["genres"]]:
+            g = datos[i]
+            generos.append(datos[g["name"]] if isinstance(g, dict) else g)
+        adulto = bool(datos[ficha["is_mature"]])
+    elif scan == "Ragna":
+        generos = [a.get_text(strip=True) for a in s.select('a[href*="genero="]')]
+    else:
+        for bloque in s.select('script[type="application/ld+json"]'):
+            d = json.loads(bloque.string)
+            if d.get("@type") == "ComicSeries":
+                generos = d.get("genre", [])
+                generos += [a.get_text(strip=True) for a in s.select('a[href^="/tag/"]') if normal(a.get_text()) in CONFIG["excluir"]]
+                portada = d.get("image") or portada
+    return portada, generos, adulto
+
+def clasificar(crudos):
+    """Unifica nombres. Un género desconocido se muestra tal cual."""
+    limpios, tipo, adulto, excluir = [], None, False, False
+    for g in crudos:
+        n = normal(g)
+        tipo = tipo or tipo_de(n)
+        adulto = adulto or n in CONFIG["adultos"]
+        excluir = excluir or n in CONFIG["excluir"]
+        if not n or n in CONFIG["ignorar"] or n in CONFIG["adultos"]:
+            continue
+        nombre = CONFIG["equivalencias"].get(n, g.strip().capitalize())
+        if nombre not in limpios:
+            limpios.append(nombre)
+    return limpios, tipo, adulto, excluir
+
+def biblioteca(carpeta_prueba):
+    """Portadas y tipos de las bibliotecas de Raven y Ragna."""
+    for scan, url, archivo in (("Raven", "https://raventard.xyz/comics", "raven_lib"),
+                               ("Ragna", "https://lector.ragnascan.xyz/directorio.php", "ragna_lib")):
+        try:
+            html = (Path(carpeta_prueba) / f"{archivo}.html").read_text(errors="replace") if carpeta_prueba else descargar(url)
+            s = BeautifulSoup(html, "html.parser")
+            if scan == "Raven":
+                for carta in s.select("figure"):
+                    titulo, img = texto(carta.select_one("figcaption")), carta.select_one("img")
+                    if titulo and img:
+                        PORTADAS.setdefault((scan, titulo), img.get("src"))
+                        for div in carta.select("div"):
+                            if tipo_de(texto(div)):
+                                TIPOS[(scan, titulo)] = tipo_de(texto(div))
+            else:
+                for carta in s.select("a.mod-card"):
+                    titulo, img = texto(carta.select_one(".mod-card-title")), carta.select_one("img")
+                    PORTADAS.setdefault((scan, titulo), img and img.get("src"))
+                    FICHAS.setdefault((scan, titulo), carta["href"])
+                    tipo = tipo_de(texto(carta.select_one(".mod-badge")))
+                    if tipo:
+                        TIPOS[(scan, titulo)] = tipo
+        except Exception as error:
+            print(f"biblioteca {scan}: {error}", file=sys.stderr)
+
+def completar_series(lista, carpeta_prueba):
+    archivo = RAIZ / "web" / "series.json"
+    series = json.loads(archivo.read_text()) if archivo.exists() else {}
+    visitas = 0
+    for scan, titulo in dict.fromkeys((e["s"], e["t"]) for e in lista):
+        clave = f"{scan}|{titulo}"
+        d = series.get(clave, {"g": [], "i": "", "k": None, "a": False, "v": 0})
+        ficha = FICHAS.get((scan, titulo)) or d.get("h")
+        portada = PORTADAS.get((scan, titulo))
+        # Las portadas de Ragna caducan a las 6 horas.
+        caducada = scan == "Ragna" and not portada and AHORA - d["v"] > 18000
+        reintento = not d.get("ok") and AHORA - d["v"] > 21600
+        if scan != "Raven" and ficha and (reintento or caducada) and visitas < 150 and not carpeta_prueba:
+            visitas += 1
+            d["v"], d["h"] = int(AHORA), ficha
+            try:
+                imagen, crudos, adulto = leer_ficha(scan, descargar(urljoin(SCANS[scan][0], ficha)))
+                g, k, a, x = clasificar(crudos)
+                d.update(g=g, k=k or d["k"], a=a or adulto, x=x, ok=True,
+                         i=urljoin(SCANS[scan][0], imagen) if imagen else "")
+            except Exception as error:
+                print(f"ficha {scan} {titulo}: {error}", file=sys.stderr)
+            time.sleep(0.5)
+        if portada:
+            d["i"] = portada
+        d["k"] = TIPOS.get((scan, titulo)) or d["k"]
+        series[clave] = d
+    archivo.write_text(json.dumps(series, ensure_ascii=False, indent=0))
+    print("series:", len(series), "fichas visitadas:", visitas)
+    return series
 
 def main(carpeta_prueba=None):
     archivo = RAIZ / "web" / "data.json"
@@ -107,6 +223,9 @@ def main(carpeta_prueba=None):
     if not any(estado.values()):
         sys.exit("No se pudo leer ninguna web")
     lista = sorted(todos.values(), key=lambda e: (-e["f"], e["s"], e["t"]))[:3000]
+    biblioteca(carpeta_prueba)
+    series = completar_series(lista, carpeta_prueba)
+    lista = [e for e in lista if not series.get(f"{e['s']}|{e['t']}", {}).get("x")]
     archivo.write_text(json.dumps(lista, ensure_ascii=False, indent=0))
     (RAIZ / "web" / "estado.json").write_text(json.dumps({"hora": int(AHORA), "scans": estado}))
 
