@@ -72,27 +72,42 @@ header h1{margin:0;min-width:0;font-size:clamp(19px,6vw,30px)}
 #info{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}#info summary{font-weight:600;padding:6px 0;cursor:pointer}
 #info p{margin:4px 0 10px;font-size:14px}#info a{color:var(--acc)}
 .acc2{display:flex;flex-wrap:wrap;gap:8px}
+.aviso{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px}
+.aviso span{flex:1 1 180px;min-width:0}
+.aviso a,.aviso button{flex:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;background:var(--acc);border:1px solid var(--acc);color:var(--on);text-decoration:none}
+#nov{margin:0 0 10px;border-color:var(--acc)}
 </style>
 </head>
 <body>
 <main id="lista">
 <header><img src="icono-192.png" alt=""><h1>ScansCap<span>Compilation</span></h1></header><p>Los capítulos nuevos de tus scans en un solo lugar. Lees en la web de cada scan.</p>
+<div class="aviso" id="contacto" hidden><span>¿Dudas, sugerencias o eres de un scan?</span><a id="dc" target="_blank" rel="noopener">Escríbeme en Discord</a></div>
 <div class="fila"><input id="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título"><button type="button" id="vf" aria-pressed="false" aria-label="Ver solo favoritos">★</button><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
 <nav id="f"></nav>
 <div id="panel" hidden><div class="sel"><select id="o" aria-label="Orden"><option value="">Más recientes</option><option value="az">Nombre (A-Z)</option></select><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
 <div class="bar"><label><input type="checkbox" id="x"> Mostrar contenido +18</label><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
+<div class="aviso" id="nov" hidden><span id="novt" role="status"></span><button type="button" id="novb" aria-pressed="false">Ver novedades</button></div>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
 <ul id="l"><li class="esq" aria-hidden="true"></li><li class="esq" aria-hidden="true"></li><li class="esq" aria-hidden="true"></li><li class="esq" aria-hidden="true"></li></ul><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
 <footer><p id="a"></p>
 <details id="info"><summary>Acerca de y aviso para scans</summary>
 <p>ScansCapCompilation avisa de capítulos nuevos y envía a los lectores a la web del scan que los publicó. Así cada scan recibe sus propias visitas.</p>
 <p>Aquí no se alojan ni se copian capítulos. Las portadas se cargan desde la web de cada scan y la sinopsis, cuando aparece, es un extracto corto.</p>
-<p><b>¿Eres de un scan?</b> Si quieres corregir algo, sumarte o que quitemos tu web, <a href="https://github.com/villanow/ScansCapCompilation/issues" target="_blank" rel="noopener">escríbenos aquí</a>.</p>
+<p><b>¿Eres de un scan?</b> Si quieres corregir algo, sumarte o que quitemos tu web, <a id="dc2" href="https://github.com/villanow/ScansCapCompilation/issues" target="_blank" rel="noopener">escríbenos aquí</a>.</p>
 <p>Si puedes, apoya a los autores con las ediciones oficiales.</p></details></footer>
 </main>
 <main id="ficha" hidden></main>
 <script>
 const K={Olympus:"--a",Raven:"--b",Ragna:"--c",MHScans:"--e"},$=i=>document.getElementById(i);
+// Enlace de invitación de Discord. Mientras esté vacío, no se muestra el contacto.
+const DISCORD="";
+// Última visita: la marca solo avanza si pasaron 30 minutos, para que recargar no borre las novedades.
+let marca=0,soloNov=false;
+try{const v=JSON.parse(localStorage.getItem("visita"))||{},ahora=Math.floor(Date.now()/1000);
+marca=ahora-(v.visto||0)>1800?(v.visto||0):(v.marca||0);
+localStorage.setItem("visita",JSON.stringify({marca,visto:ahora}))}catch{}
+const reciente=c=>marca>0&&c.f>marca;
+const nuevosDe=o=>[...o.fuentes.values()].filter(fu=>s=="Todos"||fu.s===s).reduce((n,fu)=>n+fu.caps.filter(reciente).length,0);
 let T=[],s="Todos",tope=30,estadoCarga="cargando";
 const limpio=x=>String(x??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const clave=x=>limpio(x).replace(/[^a-z0-9]/g,"");
@@ -136,6 +151,10 @@ const estrella=o=>`<button type="button" class="est" data-fav="${esc(o.id)}" ari
 function base(){
 if(soloFav)return T.filter(o=>FAV[o.id]&&(s=="Todos"||o.fuentes.has(s)));
 return T.filter(o=>(s=="Todos"||o.fuentes.has(s))&&($("x").checked||!o.a))}
+function novedades(){const l=T.filter(o=>(s=="Todos"||o.fuentes.has(s))&&($("x").checked||!o.a)&&nuevosDe(o));
+const n=l.reduce((t,o)=>t+nuevosDe(o),0);if(!n)soloNov=false;
+$("nov").hidden=!n;$("novt").textContent=n?`Desde tu última visita: ${n} ${n===1?"capítulo nuevo":"capítulos nuevos"} en ${l.length} ${l.length===1?"obra":"obras"}.`:"";
+$("novb").textContent=soloNov?"Ver todo":"Ver novedades";$("novb").setAttribute("aria-pressed",soloNov)}
 function opciones(el,titulo,valores){const antes=el.value,n=Object.create(null);valores.forEach(v=>n[v]=(n[v]||0)+1);
 if(antes&&!n[antes])n[antes]=0;
 el.innerHTML=`<option value="">${esc(titulo)}</option>`+Object.keys(n).sort((a,b)=>a.localeCompare(b,"es")).map(v=>`<option value="${esc(v)}">${esc(v)} (${n[v]})</option>`).join("");el.value=antes}
@@ -159,10 +178,11 @@ $("volver").onclick=()=>{location.hash=""};
 $("lista").hidden=true;F.hidden=false;scrollTo(0,0)}
 addEventListener("hashchange",ruta);
 $("bf").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;$("bf").setAttribute("aria-expanded",!p.hidden)};
-function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value,$("x").checked].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloFav||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value)||$("x").checked;$("r").disabled=estadoCarga!=="ok"||!hay}
+function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value,$("x").checked].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloNov||soloFav||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value)||$("x").checked;$("r").disabled=estadoCarga!=="ok"||!hay}
 function pintar(){
 if(estadoCarga==="error"){$("l").innerHTML="";$("cnt").textContent="";$("v").hidden=false;$("v").textContent="No se pudieron cargar los datos. Recarga la página.";$("m").hidden=true;actualizarBtnLimpiar();return}
-const b=base();
+novedades();
+const b=soloNov?base().filter(nuevosDe):base();
 opciones($("g"),"Todos los géneros",b.flatMap(o=>o.g.length?o.g:["Sin género"]));
 opciones($("k"),"Todo tipo",b.map(o=>o.k||"Sin tipo"));
 const q=limpio($("q").value),g=$("g").value,k=$("k").value;
@@ -183,8 +203,10 @@ $("m").hidden=x.length<=tope;
 actualizarBtnLimpiar()}
 const reiniciar=()=>{tope=30;pintar()};
 const marcarScan=()=>{[...$("f").children].forEach(c=>c.setAttribute("aria-pressed",c.textContent===s))};
-const limpiarFiltros=()=>{soloFav=false;$("vf").setAttribute("aria-pressed",false);s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";$("x").checked=false;reiniciar()};
+const limpiarFiltros=()=>{soloNov=false;soloFav=false;$("vf").setAttribute("aria-pressed",false);s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";$("x").checked=false;reiniciar()};
 ["Todos",...Object.keys(K)].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n==s);b.onclick=()=>{s=n;marcarScan();reiniciar()};$("f").append(b)});
+$("novb").onclick=()=>{soloNov=!soloNov;if(soloNov){soloFav=false;$("vf").setAttribute("aria-pressed",false);$("q").value="";$("g").value="";$("k").value=""}reiniciar()};
+if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=DISCORD;$("dc2").textContent="escríbenos en Discord";$("contacto").hidden=false}
 $("vf").onclick=()=>{soloFav=!soloFav;$("vf").setAttribute("aria-pressed",soloFav);reiniciar()};
 $("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const o=T.find(x=>x.id===b.dataset.fav);if(o){alternar(o);pintar()}});
 // Al volver de leer, se actualiza la etiqueta "Nuevo".
