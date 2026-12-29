@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3f5fb" media="(prefers-color-scheme: light)">
 <meta name="description" content="Capítulos nuevos de manga, manhwa y manhua. Cada enlace lleva a la web del scan.">
+<meta property="og:image" content="https://villanow.github.io/ScansCapCompilation/icono-512.png">
 <meta property="og:title" content="ScansCapCompilation">
 <meta property="og:description" content="Capítulos nuevos de manga, manhwa y manhua. Cada enlace lleva a la web del scan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&display=swap">
@@ -58,18 +59,36 @@ button:disabled{opacity:.5;cursor:default}
 button.est[aria-pressed="true"],#vf[aria-pressed="true"],#fav[aria-pressed="true"]{background:var(--card);border-color:var(--acc);color:var(--acc)}
 #vf{font-size:18px;padding:0 14px}#fav{display:block;margin:0 0 12px}
 .nuevo{align-self:flex-start;background:var(--acc);color:var(--on);font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:4px}header img{width:44px;height:44px;border-radius:12px;border:1px solid var(--line)}
+header h1{margin:0;min-width:0;font-size:clamp(19px,6vw,30px)}
+#lista>header+p{font-size:14px}
+.port{background:linear-gradient(160deg,var(--line),var(--card))}
+.port::after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,rgb(0 0 0/.55));pointer-events:none}
+.port small{position:absolute;left:8px;bottom:6px;z-index:1;color:#fff;font:600 12px Figtree,sans-serif}
+.cap{background:var(--bg)}.cap:active,.port:active{opacity:.7}
+.esq{height:290px;background:var(--card);border:1px solid var(--line);border-radius:12px;animation:pulso 1.2s ease-in-out infinite alternate}
+@keyframes pulso{to{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.esq{animation:none}}
+#info{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}#info summary{font-weight:600;padding:6px 0;cursor:pointer}
+#info p{margin:4px 0 10px;font-size:14px}#info a{color:var(--acc)}
+.acc2{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
 <main id="lista">
-<h1>ScansCap<span>Compilation</span></h1><p>Capítulos nuevos. Toca uno y léelo en la web del scan.</p>
+<header><img src="icono-192.png" alt=""><h1>ScansCap<span>Compilation</span></h1></header><p>Los capítulos nuevos de tus scans en un solo lugar. Lees en la web de cada scan.</p>
 <div class="fila"><input id="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título"><button type="button" id="vf" aria-pressed="false" aria-label="Ver solo favoritos">★</button><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
 <nav id="f"></nav>
-<div id="panel" hidden><div class="sel"><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
+<div id="panel" hidden><div class="sel"><select id="o" aria-label="Orden"><option value="">Más recientes</option><option value="az">Nombre (A-Z)</option></select><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
 <div class="bar"><label><input type="checkbox" id="x"> Mostrar contenido +18</label><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
-<ul id="l"></ul><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
-<footer><p id="a"></p></footer>
+<ul id="l"><li class="esq" aria-hidden="true"></li><li class="esq" aria-hidden="true"></li><li class="esq" aria-hidden="true"></li><li class="esq" aria-hidden="true"></li></ul><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
+<footer><p id="a"></p>
+<details id="info"><summary>Acerca de y aviso para scans</summary>
+<p>ScansCapCompilation avisa de capítulos nuevos y envía a los lectores a la web del scan que los publicó. Así cada scan recibe sus propias visitas.</p>
+<p>Aquí no se alojan ni se copian capítulos. Las portadas se cargan desde la web de cada scan y la sinopsis, cuando aparece, es un extracto corto.</p>
+<p><b>¿Eres de un scan?</b> Si quieres corregir algo, sumarte o que quitemos tu web, <a href="https://github.com/villanow/ScansCapCompilation/issues" target="_blank" rel="noopener">escríbenos aquí</a>.</p>
+<p>Si puedes, apoya a los autores con las ediciones oficiales.</p></details></footer>
 </main>
 <main id="ficha" hidden></main>
 <script>
@@ -126,7 +145,7 @@ const o=T.find(x=>"#"+x.id===location.hash),F=$("ficha");
 if(!o){F.hidden=true;$("lista").hidden=false;if(enFicha)scrollTo(0,scroll);enFicha=false;return}
 if(!enFicha)scroll=scrollY;enFicha=true;
 const img=urlSegura(o.i);
-F.innerHTML=`<button type="button" id="volver">← Volver</button><div class="port">${esc(Array.from(o.t)[0]||"?")}${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><h2>${esc(o.t)}</h2><button type="button" id="fav"></button><p>${esc([o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}<p>${o.fuentes.size>1?"¿Dónde quieres leerla?":"Disponible en:"}</p><nav id="donde"></nav><div id="caps"></div>`;
+F.innerHTML=`<button type="button" id="volver">← Volver</button><div class="port">${esc(Array.from(o.t)[0]||"?")}${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><h2>${esc(o.t)}</h2><div class="acc2"><button type="button" id="fav"></button><button type="button" id="com">Compartir</button></div><p>${esc([o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}<p>${o.fuentes.size>1?"¿Dónde quieres leerla?":"Disponible en:"}</p><nav id="donde"></nav><div id="caps"></div>`;
 const elegir=fu=>{
 [...$("donde").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===fu.s));
 const ir=urlSegura(fu.h);
@@ -135,6 +154,7 @@ for(const fu of o.fuentes.values()){const b=document.createElement("button");b.t
 elegir(mejor(o));
 const pf=()=>{$("fav").setAttribute("aria-pressed",!!FAV[o.id]);$("fav").textContent=FAV[o.id]?"★ En favoritos":"☆ Añadir a favoritos"};
 $("fav").onclick=()=>{alternar(o);pf();pintar()};pf();
+$("com").onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:o.t,url});else{await navigator.clipboard.writeText(url);$("com").textContent="Enlace copiado"}}catch(e){if(e.name!=="AbortError")$("com").textContent="Copia la dirección de arriba"}};
 $("volver").onclick=()=>{location.hash=""};
 $("lista").hidden=true;F.hidden=false;scrollTo(0,0)}
 addEventListener("hashchange",ruta);
@@ -147,10 +167,11 @@ opciones($("g"),"Todos los géneros",b.flatMap(o=>o.g.length?o.g:["Sin género"]
 opciones($("k"),"Todo tipo",b.map(o=>o.k||"Sin tipo"));
 const q=limpio($("q").value),g=$("g").value,k=$("k").value;
 const x=b.filter(o=>limpio(o.t).includes(q)&&(!k||(k=="Sin tipo"?!o.k:o.k==k))&&(!g||(g=="Sin género"?!o.g.length:o.g.includes(g))));
+if($("o").value==="az")x.sort((a,b)=>a.t.replace(/^[^\p{L}\p{N}]+/u,"").localeCompare(b.t.replace(/^[^\p{L}\p{N}]+/u,""),"es"));
 const visibles=x.slice(0,tope);
 $("l").innerHTML=visibles.map(o=>{
 const fu=mejor(o),init=Array.from(o.t)[0]||"?",imgUrl=urlSegura(o.i);
-const portInner=`${esc(init)}${imgUrl?`<img src="${esc(imgUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<em>${esc(o.fuentes.size>1?o.fuentes.size+" scans":fu.s)}</em>`;
+const portInner=`${esc(init)}${imgUrl?`<img src="${esc(imgUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<em>${esc(o.fuentes.size>1?o.fuentes.size+" scans":fu.s)}</em>${Date.now()/1000-o.f<86400?`<small>● Actualizado hoy</small>`:""}`;
 const portHtml=`<a class="port" href="#${o.id}" aria-label="Ver ${esc(o.t)}">${portInner}</a>`;
 const caps=[fu.caps[0],fu.caps.find((c,i)=>i&&!c.p)||fu.caps[1]].filter(Boolean).map(c=>{const u=urlSegura(c.u),txt=`Cap. ${esc(c.c??"")}${c.p?" 💎":""}<span>${hace(c.f)}</span>`;return u?`<a class="cap" data-o="${esc(o.id)}" data-s="${esc(fu.s)}" data-c="${esc(c.c)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`:`<span class="cap">${txt}</span>`}).join("");
 return`<li style="--k:var(${color(fu.s)})">${portHtml}${estrella(o)}<div class="inf">${esNuevo(o)?`<span class="nuevo">Nuevo</span>`:""}<b>${esc(o.t)}</b><small>${esc([o.k,...o.g.slice(0,3)].filter(Boolean).join(" · "))}</small>${caps}</div></li>`}).join("");
@@ -169,7 +190,7 @@ $("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b
 // Al volver de leer, se actualiza la etiqueta "Nuevo".
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&estadoCarga==="ok")pintar()});
 $("l").addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")e.target.remove()},true);
-$("q").oninput=$("g").onchange=$("k").onchange=$("x").onchange=reiniciar;$("r").onclick=limpiarFiltros;$("m").onclick=()=>{tope+=30;pintar()};
+$("o").onchange=$("q").oninput=$("g").onchange=$("k").onchange=$("x").onchange=reiniciar;$("r").onclick=limpiarFiltros;$("m").onclick=()=>{tope+=30;pintar()};
 const traer=a=>fetch(a+"?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([traer("data.json"),traer("series.json"),traer("obras.json").catch(()=>({}))]).then(([c,d,u])=>{if(!Array.isArray(c)||!d||typeof d!=="object"||Array.isArray(d))throw new Error("datos");estadoCarga="ok";armar(c,d,u.grupos);pintar();ruta()}).catch(()=>{estadoCarga="error";T=[];pintar()});
 traer("estado.json").then(e=>{if(e&&Number.isFinite(e.hora))$("a").textContent="Última revisión hace "+hace(e.hora)+". 💎 es de pago en el scan."}).catch(()=>{});
