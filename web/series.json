@@ -52,12 +52,14 @@
 "Romance",
 "Drama"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/80deeafbc9063f22d14fa47ef932fcbc.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=bde113eaa3f618956fff186cd2a2aecec6aae0f80b98707abb11d0d0048eaad4",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/80deeafbc9063f22d14fa47ef932fcbc.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=2194adb83bbd7257233ecd9ca2e29ece2543e14e6bdf59af2da5dd7fc8100f18",
 "k": "Manhwa",
 "a": true,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=121",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Hong-kyung y Seol-ah, amigos desde la infancia, han sido inseparables, casi como una familia, desde que eran pequeños. Aunque nunca se habían visto ..."
 },
 "Raven|Mi primavera": {
 "g": [],
@@ -266,12 +268,14 @@
 "Supervivencia",
 "Vida escolar"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/612c776e82b77c801d40ca2461e93850.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=7b247c5698619d49bc38e1beb88b02884aaad87e422ff0641651c4ee2fbd214c",
-"k": null,
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/612c776e82b77c801d40ca2461e93850.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=3874400e5967fcba95145cb39b2491eda7c6ee5c23b3e9c3c4adf28115551609",
+"k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=14",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Lee Myeong-jun, vicepresidente del Grupo Hyeondo, que perdió a su hija a manos de los Iljin, adopta a una psicópata desertora norcoreana, Yoon Garam..."
 },
 "Olympus|Rey usurero de Murim": {
 "g": [
@@ -435,23 +439,27 @@
 "Supervivencia",
 "Misterio"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/0b73709c53588efdbb3ef760835c8dc4.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=0d779b901f5f9c4245882a7f5115aba316c6862093906b4b2925354ef778b1ec",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/0b73709c53588efdbb3ef760835c8dc4.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=eb34006694cf9ab4a79b24bdbf255586621dc57aaf2c2c808a1de85c3aaa5859",
 "k": "Manhwa",
 "a": true,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=112",
-"x": false
+"x": false,
+"ver": 2,
+"d": "«Que nadie se entere. Y, bajo ningún concepto, te enamores». Un matrimonio por contrato de un año, pactado a cambio de mil millones de wones. Todo..."
 },
 "Ragna|Un romance que comienza con el cuidado de los niños": {
 "g": [
 "Romance"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/59b70ceaf9a34affb23ce8fc3d4510c1.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=44582a2bf37e13a7b3970ab07f8901c86d14d167f08878a76414d823136c02de",
-"k": null,
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/59b70ceaf9a34affb23ce8fc3d4510c1.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=58615b8756d035660661688f95b6d700ab81820bb105b1252a558c6c5f9c88e8",
+"k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=7",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Aunque era la villana en la novela original, logró esquivar bien las señales de muerte y fingió su propia muerte para escapar. Salvó también a..."
 },
 "Raven|Me voy a la academia con mi cuchillo de cocina": {
 "g": [],
@@ -468,12 +476,14 @@
 "Aventura",
 "Supervivencia"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/8e480cdfbc382cfdffb03f2bbab676de.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=38060b2220a422d1d4ada18b35008339a6da71ae8036c7f728beadcfc208fbd9",
-"k": null,
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/8e480cdfbc382cfdffb03f2bbab676de.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=ff931e6e8a74482bafd8725e22277f93d4dec22c2fc56ca50cfbf37a632240df",
+"k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=78",
-"x": false
+"x": false,
+"ver": 2,
+"d": "«La princesa recién nacida matará al rey». Nacida bajo una terrible profecía, la princesa Rene soporta la crueldad de la reina viuda y la ..."
 },
 "Ragna|Cambio de trabajo": {
 "g": [
@@ -481,12 +491,14 @@
 "Recuentos de la vida",
 "Comedia"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/20cab76239d2e481fc84c97f1c6b77a8.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=bee82f2335501c6483308796a212142c8d7b23c2aa2683cdd3e102085e793cb0",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/20cab76239d2e481fc84c97f1c6b77a8.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=216550e131156cd99c6660180f2ae3afe7cd6beafec638a75158c8df16f5fa88",
 "k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=113",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Max es un desarrollador que intenta mantener su rutina tranquila y evitar la interacción social en su nuevo empleo. Sin embargo, su paz se ve interru..."
 },
 "Ragna|Pareja de campus extraoficial": {
 "g": [
@@ -495,12 +507,14 @@
 "Drama",
 "Vida escolar"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/b6f14416fb6d9d453f6ae1f193dd2e49.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=b79406df20957265390f5c77edc22d1de0a727fad1d9f17e4916cf61867052d4",
-"k": null,
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/b6f14416fb6d9d453f6ae1f193dd2e49.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a254d5218fbfa56e658a088036013ad151547ee76c941d506a77c808fb1dcfde",
+"k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=56",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Do-ah está saliendo en secreto con Sungwoo, el chico más popular del campus. Pero Sungwoo esconde un secreto. Su relación comienza a desmoronar..."
 },
 "Ragna|Un ejemplo perfecto de una maldición que salió mal": {
 "g": [
@@ -510,12 +524,14 @@
 "Magia",
 "Supervivencia"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/617fe2443f3746cf496a2ac991614ec3.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=6828e5564d4cf7dfa85a3f1501a160eabb8b70520dc2bb08770517b945f98b8c",
-"k": null,
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/617fe2443f3746cf496a2ac991614ec3.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=6239482f52cae6e4266ec0281c473f790c971dfa43fcbf370c3fcf72e7cf2454",
+"k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=46",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Durante dieciocho años, la gente la llamó «la maldición viviente» por el nombre de su hermano. Para sustituir al hermano enterrado en la tierra, ..."
 },
 "Ragna|El Maestro Del Veneno En El Clan Tang Sichuan": {
 "g": [
@@ -526,12 +542,14 @@
 "Aventura",
 "Artes marciales"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/a9c4b2c99e0b2827eba43cfae900e973.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a8eeff034567560e34383a5c54a22ab9191ecbcb6af5af73e6067f9c9e18bc3b",
-"k": null,
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/a9c4b2c99e0b2827eba43cfae900e973.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=7fba9da548137b974e820448c87dcd4f77213532d2324b25b6f6306de8e34467",
+"k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=49",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Spicy Fabre, un streamer de un millón conocido por su maestría en venenos e insectos venenosos, fue mordido por una mamba negra durante un rodaje lo..."
 },
 "Ragna|Eres la única chica que puedo ver": {
 "g": [
@@ -540,12 +558,14 @@
 "Comedia",
 "Vida escolar"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/3a508f79f3eaee58220835f6e879c382.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=c9e3b3800429404b23839edf2e5312b631aabe6bc8b2d7732308632c58bf99f2",
-"k": null,
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/3a508f79f3eaee58220835f6e879c382.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=d97ed3fd62caed287fa20ccf70051fece054ecdb80e4b22dfb9206d660d38f3c",
+"k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=42",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Siguiendo el consejo de su amigo imaginario Jason, quien le dijo: \"Trata a todas las chicas como piedras\", Park Jin-yong comienza a ver a todas las ch..."
 },
 "MHScans|El Antiguo Soberano de la Eternidad": {
 "g": [
@@ -788,12 +808,14 @@
 "Comedia",
 "Vida escolar"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/338f1309267150176573291c3352a154.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=d94d5c5de5e970b133ce9b883026d6a460dd307f00fce95b9dd5e589de43022f",
-"k": null,
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/338f1309267150176573291c3352a154.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=ad1c5b88fc3ae5263a577daf74cad5ff81420f9867e7b9af2ad71ad52b6c2d85",
+"k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=65",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Han Serim es temida por todos debido a los rumores de que es una gánster. Kang Seung-woo, el \"estudiante perfecto\", termina en un programa de mentor�..."
 },
 "Raven|El curriculum del archimago": {
 "g": [],
@@ -1001,12 +1023,14 @@
 "Drama",
 "Supervivencia"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/89142374473dc17a4c871d2d50d8b3e3.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083113Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=db9f82920c92ed529a989072e1730a40b38429c6d8c92d33e219cc504488c8b8",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/89142374473dc17a4c871d2d50d8b3e3.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084020Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a17f404aad28949198d98b3f70f1c63db9d76c99433231a90e6c1ceeb45f6dfe",
 "k": "Manhwa",
 "a": true,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=118",
-"x": false
+"x": false,
+"ver": 2,
+"d": "[Eta bien, lo haré con el director ejecutivo.] Han Ji-an, la dedicada empleada de Cha Kang-jae, era una mujer serena y de aspecto impecable. Así fue..."
 },
 "Raven|No soy una leyenda marcial": {
 "g": [],
@@ -1512,12 +1536,14 @@
 "Aventura",
 "Supervivencia"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/bcd53faff6061300b860df6d1dac34af.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T083111Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=33c0b861108c34defd5ee2f57f243d999529a8353a3cb0276c8669af881e5f02",
-"k": null,
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/bcd53faff6061300b860df6d1dac34af.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T084015Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=4e09b1de8477c9c646be9e82f34c83e8cf2f10c7c29671d7ff003858618c3c87",
+"k": "Manhwa",
 "a": false,
-"v": 0,
+"v": 1798533613,
 "h": "https://lector.ragnascan.xyz/manga.php?id=68",
-"x": false
+"x": false,
+"ver": 2,
+"d": "Lo nuestro fue un matrimonio concertado. Así que huí la noche de bodas. Renuncié a mi apellido y viví en el exilio durante diez largos años. Solo..."
 },
 "Olympus|El caballero prodigio de una raza caída": {
 "g": [
@@ -1531,5 +1557,20 @@
 "x": false,
 "ver": 2,
 "d": "Nacido como un Altoin, una raza conocida como la «Raza Demoníaca», Shan era tratado como un esclavo por los aldeanos. Sin embargo, cuando masacra a un grupo de misteriosos mercenarios que atacan su aldea, despierta su…"
+},
+"Olympus|¿¡Un codicioso convertido en profeta!?": {
+"g": [
+"Acción",
+"Aventura",
+"Fantasía"
+],
+"i": "https://olympusxyz.com/img/240/vOLA3WW3BVm__H4P-lCfq8YOSX3QMGWAKOExHyhvLw_HO5nabVKl2lvJmD2_XBwaMERGxQtD9Zp10JD-wObE.webp",
+"k": null,
+"a": false,
+"v": 1798533613,
+"h": "https://olympusxyz.com/series/comic-un-codicioso-convertido-en-profeta-20261228-080456082",
+"x": false,
+"ver": 2,
+"d": "Fernan Pellenberg, heredero de una de las casas más poderosas del Imperio y genio de la Academia Imperial, es más temido que admirado. ¿La razón? Su insaciable codicia. Todo en su mundo tiene un precio, incluso las…"
 }
 }
