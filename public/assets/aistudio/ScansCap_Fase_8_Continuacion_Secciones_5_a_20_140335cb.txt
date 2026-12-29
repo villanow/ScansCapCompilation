@@ -1,0 +1,229 @@
+SCANSCAP COMPILATION — CONTINUACIÓN DE FASE 8
+COMPLETAR INFORME DE DISEÑO — SECCIONES 5 A 20
+MODO ESTRICTO: SOLO LECTURA / SOLO DISEÑO / NO IMPLEMENTAR
+
+CONTEXTO
+
+La Fase 8 de ScansCap Compilation ya produjo un informe descargado en TXT. El documento existente contiene las secciones 1 a 4, pero termina dentro del diagrama Mermaid de la sección 4, en la línea:
+
+    string ultima_observacion
+
+Debes continuar ESE MISMO INFORME desde ese punto. No vuelvas a empezar, no reescribas las secciones 1–4 y no sustituyas el trabajo existente por un informe nuevo. El objetivo es completar las secciones 5 a 20 y entregar un único documento final íntegro.
+
+El proyecto es una web estática HTML/CSS/JavaScript vanilla en /web, scraper Python en /actualizar.py, GitHub Actions cada 30 minutos y GitHub Pages. No se debe sustituir Python por JavaScript ni introducir backend, framework o base de datos.
+
+REGLAS OBLIGATORIAS
+
+1. SOLO LECTURA. No modificar, crear, borrar, renombrar ni formatear archivos del repositorio.
+2. No ejecutar el scraper ni iniciar procesos que escriban datos.
+3. No realizar peticiones HTTP nuevas, scraping, pruebas contra las fuentes ni intentos de acceso a páginas individuales.
+4. No sincronizar, clonar, hacer pull, push, commit, merge, deploy ni modificar GitHub.
+5. No cambiar ningún archivo de producción ni auxiliar de AI Studio.
+6. No añadir fuentes. Solo existen las cuatro fuentes indicadas por el usuario y descritas en la Fase 7:
+   - Ragna Scan: https://lector.ragnascan.xyz/index.php
+   - MHScans: https://mhscans.com/
+   - Raven: https://raventard.xyz/
+   - Olympus: https://olympusxyz.com/
+7. Incluir exclusivamente fuentes que publiquen en español. No buscar ni proponer otros scans.
+8. No eludir robots.txt, Cloudflare, CAPTCHA, autenticación, paywalls ni controles anti-bot. No diseñar mecanismos para sortearlos.
+9. No inventar metadatos. Distinguir siempre HECHO, INFERENCIA, DISEÑO y NO VERIFICADO.
+10. No afirmar que un permiso legal o contractual existe por el mero hecho de que una página sea accesible o robots.txt permita rastrearla.
+11. No declarar completada una sección si no contiene el análisis, decisiones, justificación, riesgos y estado que corresponden.
+12. Si falta información, documentar la carencia y proponer cómo resolverla en una fase futura autorizada. No rellenar vacíos con suposiciones.
+
+CORRECCIONES OBLIGATORIAS A LAS SECCIONES 1–4 YA EXISTENTES
+
+No reescribas esas secciones en el informe de continuación, pero aplica estas correcciones conceptuales en las secciones posteriores y enumera al final las correcciones necesarias para la versión consolidada:
+
+A. Versionado:
+- `schema_version` debe pertenecer al documento raíz o al manifiesto/conjunto de datos, no repetirse dentro de cada entidad Obra.
+- Define cómo se versionan los distintos archivos JSON y cómo se valida compatibilidad entre ellos.
+
+B. Identidad de Obra pendiente:
+- En la sección 3 se propone `SerieEnFuente.id_obra` como FK obligatorio, pero también se admiten vínculos `candidato` o `rechazado`.
+- Resuelve la contradicción. Evalúa dos alternativas: permitir `id_obra: null` hasta resolver identidad, o crear una Obra provisional independiente. Elige una y justifica sus consecuencias.
+- Un vínculo dudoso nunca debe fusionarse automáticamente por similitud de título.
+- Define cómo se registran candidatos, evidencias, confirmaciones y rechazos, y cómo se evita perder una ficha de fuente cuando la identidad global no está resuelta.
+
+C. Subdocumentos frente a entidades:
+- El diagrama menciona `ETIQUETA_CRUDA`, `TITULO_ALTERNATIVO`, `EQUIVALENCIA` y `PORTADA`, pero el texto los describe como subdocumentos embebidos.
+- Aclara qué elementos son entidades independientes y cuáles son objetos embebidos. El diagrama debe representar fielmente esa decisión.
+- Completa y valida el diagrama Mermaid sin entidades fantasma ni relaciones ambiguas.
+
+D. Permisos y reutilización:
+- No uses un único `permiso_reutilizacion` global como si fuera suficiente.
+- Separa, cuando sea pertinente, la política de acceso técnico, robots.txt, términos publicados, permiso explícito y decisión interna de ScansCap.
+- Registra evidencia, URL/documento de referencia, fecha de observación, alcance, tipo de dato afectado y estado de verificación.
+- La accesibilidad técnica y una directiva Allow de robots.txt no equivalen a autorización legal para reutilizar contenido.
+- El diseño de ScansCap debe limitarse a metadatos, atribución y enlaces al sitio original; no alojar ni reproducir páginas de lectura, imágenes de capítulos ni archivos de capítulos.
+
+E. Robots y acceso:
+- No tratar `politica_robots` como una constante permanente.
+- Modela observaciones fechadas de robots.txt y el estado de acceso, con fecha de última comprobación y evidencia.
+- Las rutas prohibidas conocidas de Raven (`/sr2/` y `/hz2/`) no deben solicitarse mientras la política observada las prohíba.
+- No diseñar evasiones de restricciones de acceso.
+
+F. Fuentes:
+- Ragna: las portadas observadas usan URLs firmadas de R2 con expiración de 6 horas; el scraper usa caducidad interna de 5 horas. No asumir que toda URL futura seguirá igual.
+- MHScans: sitemap y RSS fueron verificados en Fase 7; no solicitar rutas prohibidas descritas allí.
+- Raven: conservar metadatos incompletos si no existe una vía permitida; no intentar automatizar rutas prohibidas.
+- Olympus: Nuxt SSR y slugs potencialmente volátiles; no asumir que los slugs son IDs estables. Evaluar el ID interno solo como hipótesis de diseño, no como hecho verificado si no está documentado.
+- No volver a inspeccionar estas fuentes en esta fase.
+
+CONTENIDO QUE DEBES COMPLETAR
+
+Continúa numerando desde la sección 5 y desarrolla hasta la sección 20, con suficiente profundidad técnica para que el informe pueda servir como especificación previa a implementación.
+
+5. TAXONOMÍA CANÓNICA: MODELO Y EJES
+- Define de forma precisa los siete ejes independientes:
+  1) Géneros.
+  2) Temas y tropos.
+  3) Demografía.
+  4) Tipo/formato de obra.
+  5) Clasificación de contenido (incluido +18 cuando corresponda).
+  6) Estado editorial.
+  7) Procedencia, sello o grupo.
+- Explica qué representa cada eje, qué no representa y qué valores no deben mezclarse.
+- Distingue estado editorial global de la obra y estado reportado por cada fuente.
+- Determina qué campos admiten uno o varios valores y cómo representar desconocido/no informado sin inventar datos.
+
+6. CATÁLOGO DE VALORES CANÓNICOS
+- Propón una estructura mantenible para los valores canónicos de cada eje.
+- No inventes valores atribuidos a obras concretas. Los valores del catálogo deben ser vocabulario controlado, no metadatos ficticios.
+- Incluye identificadores estables, etiquetas visibles, descripciones breves y estado activo/inactivo cuando proceda.
+- Define cómo añadir, retirar o reemplazar valores sin romper datos históricos.
+- Asegura que categorías válidas puedan aparecer en filtros aunque tengan cero resultados en el conjunto actual.
+
+7. EQUIVALENCIAS Y ETIQUETAS ORIGINALES
+- Diseña el registro de etiquetas crudas exactamente como aparecen en cada fuente.
+- Define equivalencias por fuente y contexto, eje de destino, valor canónico, evidencia, confianza y estado de revisión.
+- Distingue equivalencia confirmada, candidata, ambigua, ignorada y no clasificada.
+- No convertir automáticamente una etiqueta ambigua en género.
+- Conservar siempre la etiqueta original y permitir corregir equivalencias sin perder trazabilidad.
+- Explica cómo tratar etiquetas que mezclan género, tema, demografía, tipo, clasificación o sello.
+
+8. MODELO DE DATOS JSON Y CONTRATOS
+- Propón esquemas JSON concretos para los documentos raíz y las entidades principales: Fuente, Obra, SerieEnFuente y Publicación.
+- Incluye ejemplos JSON ilustrativos coherentes entre sí, identificadores estables y relaciones.
+- Incluye representación de valores desconocidos, datos ausentes, campos opcionales y procedencia por campo.
+- Define la ubicación correcta de `schema_version`.
+- Define campos obligatorios, opcionales, tipos, restricciones, nulabilidad y reglas de integridad.
+- No presentes los ejemplos como datos reales del catálogo.
+
+9. IDENTIFICADORES, CLAVES Y ESTABILIDAD
+- Define IDs internos deterministas o persistentes para Fuente, Obra, SerieEnFuente y Publicación.
+- Evita claves compuestas frágiles basadas en `scan|titulo`, separadores que puedan aparecer en títulos y slugs volátiles.
+- Distingue ID interno, ID externo de fuente, URL canónica y título visible.
+- Explica qué hacer cuando la fuente no expone ID estable.
+- Define reglas de colisión, cambios de título, cambios de slug y fusiones/divisiones de identidad.
+- No proponer que un hash de título sea prueba suficiente de identidad.
+
+10. PUBLICACIONES Y CAPÍTULOS ESPECIALES
+- Modela capítulos numerados, capítulos decimales, rangos, prólogos, extras, especiales, epílogos, temporadas/partes cuando existan y publicaciones sin número.
+- Conserva etiqueta original, título, fecha, URL original e identificador externo.
+- Define normalización sin perder el texto original.
+- Define deduplicación dentro de una misma SerieEnFuente sin fusionar publicaciones entre fuentes distintas.
+- Explica cómo tratar correcciones de número, cambios de URL, republicaciones y publicaciones retiradas.
+- No asumir que dos capítulos con el mismo número son la misma publicación.
+
+11. RELACIÓN ENTRE OBRA Y EDICIONES DE FUENTE
+- Define cómo representar la misma obra en varios scans sin fusionar sus fichas ni sus publicaciones.
+- Distingue obra conceptual, ficha/edición de una fuente, grupo de traducción y publicación concreta.
+- Define estados de vinculación y evidencia mínima para confirmar identidad.
+- Incluye revisión manual futura para casos ambiguos.
+- Explica cómo evitar que errores de asociación contaminen metadatos globales.
+
+12. PORTADAS Y RECURSOS EXTERNOS
+- Diseña metadatos de portada: URL, fuente, fecha de observación, tipo de URL, estabilidad conocida, expiración si está explícita, última validación y estado.
+- Para URLs firmadas R2, contempla expiración y refresco sin fijar una duración universal.
+- No descargar ni almacenar imágenes en ScansCap como parte de este diseño.
+- No asumir que hotlinking está permitido.
+- Define fallback cuando una portada no esté disponible, sin romper tarjetas ni filtros.
+- Diferencia portada de ficha y recursos de páginas de lectura; estos últimos quedan fuera de alcance.
+
+13. PROCEDENCIA Y TRAZABILIDAD DE METADATOS
+- Cada dato agregado debe poder rastrearse a su fuente y observación.
+- Define procedencia por campo: valor, fuente, URL de evidencia cuando sea apropiado, fecha de captura, método, confianza y estado de revisión.
+- Define cómo resolver conflictos entre fuentes sin borrar valores originales.
+- No asumir que el valor de una fuente es más correcto por ser el primero o el más completo.
+- Distingue dato ausente, desconocido, contradictorio y no aplicable.
+
+14. ADAPTADORES INDEPENDIENTES POR FUENTE
+- Diseña una interfaz conceptual común para adaptadores de Ragna, MHScans, Raven y Olympus.
+- Cada adaptador debe poder fallar sin detener el resto.
+- Define entradas, salidas normalizadas, errores, límites, estado de acceso y trazabilidad.
+- Describe cómo manejar cambios de HTML/API/RSS sin acoplar el núcleo a una fuente.
+- Respeta las restricciones conocidas de cada fuente.
+- No escribir código ni realizar solicitudes de red.
+
+15. ESTRATEGIA DE ACTUALIZACIÓN Y DETECCIÓN
+- Diseña el flujo conceptual del scraper Python existente: lectura permitida, extracción, normalización, validación, comparación, persistencia JSON y generación de novedades.
+- Mantén GitHub Actions y el intervalo actual como contexto, sin cambiar configuración.
+- Define fallos parciales, reintentos prudentes, límites, timeouts, backoff y protección frente a datos incompletos.
+- No diseñar evasión de rate limits ni controles anti-bot.
+- Define cómo evitar que un fallo temporal borre el catálogo previo.
+- No ejecutar el scraper.
+
+16. MIGRACIÓN DESDE EL MODELO ACTUAL
+- Documenta correspondencia entre `data.json`, `series.json`, `generos.json` y el modelo objetivo.
+- Identifica qué campos actuales pueden migrarse directamente, cuáles requieren normalización y cuáles deben quedar desconocidos o pendientes.
+- Define migración reversible o con respaldo, validaciones, conteos y reconciliación.
+- Evita pérdida de capítulos, series, etiquetas originales, banderas +18 y procedencia.
+- Define cómo tratar las 20 series Raven con metadatos incompletos.
+- No ejecutar ni escribir migración.
+
+17. COMPATIBILIDAD CON EL FRONTEND ACTUAL
+- Define una estrategia de transición que mantenga operativa la web estática.
+- Define cómo alimentar catálogo, novedades, buscador y filtros desde los nuevos documentos.
+- Los filtros deben consultar catálogos canónicos y mostrar valores válidos aunque tengan cero resultados.
+- Distingue filtro por scan/fuente, género, tema, demografía, tipo, clasificación y estado.
+- Define estados vacíos, etiquetas sin clasificar y fallbacks para metadatos desconocidos.
+- No modificar `web/index.html` ni otros archivos.
+
+18. VALIDACIÓN, INTEGRIDAD Y PRUEBAS FUTURAS
+- Define validaciones estructurales y semánticas de JSON.
+- Incluye pruebas para IDs, referencias, duplicados, etiquetas ambiguas, publicaciones especiales, datos incompletos, URLs caducadas y fallos aislados de adaptadores.
+- Incluye pruebas de regresión para las colisiones con `Object.prototype` ya corregidas en Fase 5.
+- Distingue pruebas que pueden automatizarse en un entorno adecuado y pruebas manuales que el usuario podría no poder ejecutar desde Android.
+- No afirmar que se ejecutaron pruebas que solo se están diseñando.
+
+19. PLAN DE IMPLEMENTACIÓN POR FASES Y RIESGOS
+- Divide la implementación futura en fases pequeñas, verificables y con criterios de aceptación.
+- Ordena dependencias: taxonomía, contratos JSON, migración, adaptadores, scraper, frontend y validación.
+- Identifica riesgos, impacto, probabilidad cualitativa, mitigaciones y condiciones para detenerse.
+- Señala qué decisiones requieren aprobación del usuario antes de implementarse.
+- No ejecutar ninguna fase de implementación ahora.
+
+20. CONCLUSIÓN, DECISIONES ABIERTAS Y CRITERIOS DE APROBACIÓN
+- Resume decisiones propuestas y asuntos no resueltos.
+- Enumera explícitamente las correcciones conceptuales a las secciones 1–4 para integrarlas en una versión consolidada.
+- Presenta una matriz de decisión: decisión, propuesta, justificación, riesgo, estado (propuesta/pendiente).
+- Define criterios objetivos para aprobar Fase 8.
+- Confirma expresamente que no se modificó ningún archivo ni se realizó sincronización, commit, push, pull o despliegue.
+
+REQUISITOS DEL DIAGRAMA MERMAID
+
+La sección 4 original está truncada. En la sección 20 incluye un diagrama Mermaid COMPLETO Y CORREGIDO que sustituya al de la sección 4 al consolidar el informe. Debe:
+- Reflejar las cuatro entidades núcleo y sus relaciones.
+- Representar con coherencia los subdocumentos embebidos, sin dibujarlos como entidades independientes salvo que justifiques que realmente lo son.
+- Resolver la nulabilidad/obligatoriedad de `id_obra`.
+- No incluir `schema_version` dentro de cada Obra.
+- Incluir relaciones de procedencia/evidencia sin crear complejidad injustificada.
+- Ser sintácticamente válido y cerrar todas las entidades y el bloque.
+
+FORMATO DE ENTREGA
+
+1. Produce un único archivo TXT descargable con:
+   - Las secciones 1–4 originales preservadas en contenido, salvo una nota explícita de corrección pendiente.
+   - Las secciones 5–20 completas.
+   - El diagrama Mermaid corregido y completo.
+   - Una conclusión consolidada.
+2. No entregues solo un resumen ni una respuesta conversacional.
+3. No dejes secciones como “pendiente de desarrollar”.
+4. Si el entorno no permite modificar el archivo original, crea un nuevo TXT consolidado con un nombre distinto y deja claro que es un documento de informe, no un cambio en el repositorio.
+5. Al terminar, informa el nombre exacto del TXT generado y confirma que el repositorio permanece intacto.
+6. Si el límite de salida impide completar el informe en una sola generación, detente de forma explícita e indica qué secciones faltan. No afirmes que el informe está completo si no lo está.
+
+RECORDATORIO FINAL
+
+Esta es una continuación documental de Fase 8, no una nueva fase de implementación. Tu tarea es completar el análisis y el diseño, no tocar el proyecto. No sincronices con GitHub. No modifiques archivos del repositorio. No hagas scraping. No despliegues.
