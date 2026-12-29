@@ -76,6 +76,15 @@ header h1{margin:0;min-width:0;font-size:clamp(19px,6vw,30px)}
 .aviso span{flex:1 1 180px;min-width:0}
 .aviso a,.aviso button{flex:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px;background:var(--acc);border:1px solid var(--acc);color:var(--on);text-decoration:none}
 #nov{margin:0 0 10px;border-color:var(--acc)}
+#bien{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:88vh;max-height:88dvh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--fg)}
+#bien[open]{display:flex;flex-direction:column}#bien::backdrop{background:rgb(0 0 0/.7)}
+#bien .txt{overflow-y:auto;padding:20px 18px;min-height:0;outline:0}#bien p{margin:0 0 10px}
+#bien h2{font:800 22px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 10px;overflow-wrap:anywhere}
+#bien h3{font:700 17px/1.25 "Bricolage Grotesque",system-ui,sans-serif;margin:20px 0 8px}
+#bien .pts{list-style:disc;padding-left:20px;margin:0 0 10px;color:var(--mut)}#bien hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+#bien .ir{display:block;text-align:center;padding:12px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none}
+#bien .pie{padding:12px 18px;border-top:1px solid var(--line)}#entrar{width:100%;padding:12px;font-size:15px}
+#ver{margin-top:10px}
 </style>
 </head>
 <body>
@@ -94,13 +103,43 @@ header h1{margin:0;min-width:0;font-size:clamp(19px,6vw,30px)}
 <p>ScansCapCompilation avisa de capítulos nuevos y envía a los lectores a la web del scan que los publicó. Así cada scan recibe sus propias visitas.</p>
 <p>Aquí no se alojan ni se copian capítulos. Las portadas se cargan desde la web de cada scan y la sinopsis, cuando aparece, es un extracto corto.</p>
 <p><b>¿Eres de un scan?</b> Si quieres corregir algo, sumarte o que quitemos tu web, <a id="dc2" href="https://github.com/villanow/ScansCapCompilation/issues" target="_blank" rel="noopener">escríbenos aquí</a>.</p>
-<p>Si puedes, apoya a los autores con las ediciones oficiales.</p></details></footer>
+<p>Si puedes, apoya a los autores con las ediciones oficiales.</p></details><button type="button" id="ver">Ver mensaje de bienvenida</button></footer>
 </main>
 <main id="ficha" hidden></main>
+<dialog id="bien" aria-labelledby="bt"><div class="txt" tabindex="-1" autofocus>
+<h2 id="bt">🫂 ¡Bienvenido a ScansCapCompilation!</h2>
+<p><b>Un solo lugar. Diferentes fuentes. Una misma comunidad.</b></p>
+<p>ScansCapCompilation es un proyecto independiente, creado por y para lectores, cuyo objetivo es reunir, organizar y facilitar el descubrimiento de diferentes páginas de scans en español.</p>
+<p>Queremos que encontrar nuevas fuentes y acceder a tus lecturas favoritas sea más sencillo, sin tener que recorrer incontables páginas para descubrir dónde leer.</p>
+<h3>🌐 ¿Qué es ScansCapCompilation?</h3>
+<p>Somos un punto de encuentro entre lectores y diferentes sitios de scans en español.</p>
+<p>Nuestra web reúne y organiza distintas fuentes para que puedas descubrirlas desde un mismo lugar.</p>
+<p>No somos una página de traducción ni pretendemos sustituir a los sitios que recopilamos. Cada fuente conserva su propia identidad, contenido y plataforma.</p>
+<h3>📚 ¿Qué puedes encontrar aquí?</h3>
+<ul class="pts"><li>Diferentes sitios de scans en español.</li><li>Nuevas fuentes que podrás descubrir.</li><li>Accesos directos a las páginas recopiladas.</li><li>Una forma más sencilla de encontrar sitios donde continuar tus lecturas.</li></ul>
+<h3>🔎 ¿Cómo funciona?</h3>
+<p>Seleccionamos y organizamos diferentes fuentes para facilitar su descubrimiento.</p>
+<p>Cuando eliges una página, accederás directamente a su sitio correspondiente. El contenido, las traducciones y las publicaciones pertenecen a sus respectivas fuentes.</p>
+<p>ScansCapCompilation funciona como un punto de acceso y organización, no como un alojamiento de capítulos.</p>
+<h3>🤝 ¿Tienes una página de scans?</h3>
+<p>¡También queremos conocerte!</p>
+<p>Si eres propietario, administrador o colaborador de una página que publica scans en español y te gustaría formar parte del proyecto, puedes ponerte en contacto con nosotros.</p>
+<p>Revisaremos tu propuesta y consideraremos su incorporación.</p>
+<h3>🫂 Una comunidad, un proyecto en crecimiento</h3>
+<p>ScansCapCompilation no pretende ser solamente una recopilación de páginas. También queremos construir una comunidad donde los lectores puedan compartir recomendaciones, descubrir proyectos y aportar ideas.</p>
+<p>Puedes encontrarnos en Discord para conversar, compartir sugerencias, comunicar problemas o conocer a otros miembros.</p>
+<p><a class="ir" id="dc3" target="_blank" rel="noopener">Unirse a la comunidad de Discord</a></p>
+<h3>⚠️ Algunas consideraciones</h3>
+<ul class="pts"><li>Las páginas recopiladas son plataformas independientes.</li><li>Cada sitio es responsable de su propio contenido y funcionamiento.</li><li>Los enlaces pueden cambiar o dejar de funcionar.</li><li>La incorporación de nuevas fuentes está sujeta a revisión.</li><li>No todas las páginas propuestas serán necesariamente incorporadas.</li></ul>
+<hr>
+<p><b>Gracias por visitarnos.</b></p>
+<p>Este proyecto está creciendo poco a poco y todavía tiene mucho camino por delante. Cada lector, sugerencia y proyecto que se suma ayuda a construir lo que queremos conseguir.</p>
+<p><b>ScansCapCompilation</b><br>Un solo lugar. Diferentes fuentes. Una misma comunidad.</p>
+</div><div class="pie"><button type="button" id="entrar">Entrar a la web</button></div></dialog>
 <script>
 const K={Olympus:"--a",Raven:"--b",Ragna:"--c",MHScans:"--e"},$=i=>document.getElementById(i);
 // Enlace de invitación de Discord. Mientras esté vacío, no se muestra el contacto.
-const DISCORD="https://discord.gg/yU7BvNPMX";
+const DISCORD="https://discord.gg/MRB3YmvEEE";
 // Última visita: la marca solo avanza si pasaron 30 minutos, para que recargar no borre las novedades.
 let marca=0,soloNov=false;
 try{const v=JSON.parse(localStorage.getItem("visita"))||{},ahora=Math.floor(Date.now()/1000);
@@ -206,7 +245,12 @@ const marcarScan=()=>{[...$("f").children].forEach(c=>c.setAttribute("aria-press
 const limpiarFiltros=()=>{soloNov=false;soloFav=false;$("vf").setAttribute("aria-pressed",false);s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";$("x").checked=false;reiniciar()};
 ["Todos",...Object.keys(K)].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n==s);b.onclick=()=>{s=n;marcarScan();reiniciar()};$("f").append(b)});
 $("novb").onclick=()=>{soloNov=!soloNov;if(soloNov){soloFav=false;$("vf").setAttribute("aria-pressed",false);$("q").value="";$("g").value="";$("k").value=""}reiniciar()};
-if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=DISCORD;$("dc2").textContent="escríbenos en Discord";$("contacto").hidden=false}
+if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=DISCORD;$("dc2").textContent="escríbenos en Discord";$("contacto").hidden=false}
+const bienvenida=()=>{const d=$("bien");if(d.showModal){d.showModal();d.querySelector(".txt").scrollTop=0}};
+$("entrar").onclick=()=>$("bien").close();$("ver").onclick=bienvenida;
+$("bien").addEventListener("close",()=>{try{localStorage.setItem("bienvenida","1")}catch{}});
+let yaVista=false;try{yaVista=!!localStorage.getItem("bienvenida")}catch{}
+if(!yaVista)bienvenida();
 $("vf").onclick=()=>{soloFav=!soloFav;$("vf").setAttribute("aria-pressed",soloFav);reiniciar()};
 $("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const o=T.find(x=>x.id===b.dataset.fav);if(o){alternar(o);pintar()}});
 // Al volver de leer, se actualiza la etiqueta "Nuevo".
