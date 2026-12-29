@@ -3,8 +3,7 @@
 "g": [
 "Acción",
 "Aventura",
-"Fantasía",
-"Webtoon"
+"Fantasía"
 ],
 "i": "https://mhscans.com/uploads/covers/mhscans-el-inversionista-que-ve-el-futuro/cover-1793457704461.webp",
 "k": "Manhwa",
@@ -50,7 +49,7 @@
 "Romance",
 "Drama"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/80deeafbc9063f22d14fa47ef932fcbc.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=c1c230aaac282021baa8b2167e491c5f024fcdcb3bfe3f433dbabd0c04570d77",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/80deeafbc9063f22d14fa47ef932fcbc.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=459ca2e2fc186c3bd9185d782623f0e6fc75c2cfee2c25e1d6d7914c740803c8",
 "k": "Manhwa",
 "a": true,
 "v": 1798517441,
@@ -103,7 +102,7 @@
 "Olympus|Las constelaciones son mis discípulos": {
 "g": [
 "Acción",
-"Retornado"
+"Regresión"
 ],
 "i": "https://zonaolympus.unlimitedcalculators.com/img/240/yptVue68XJSLJPwHBRGk-2Mu8X-lP95-QunelBsN4aNSHh9kSh51OMIhsXcQMfzb2-vURYobTy1J1U5RaqY.webp",
 "k": null,
@@ -145,7 +144,6 @@
 "MHScans|Genio Monstruoso De Una Familia Chaebol": {
 "g": [
 "Regresión",
-"Retornado",
 "Shounen"
 ],
 "i": "https://mhscans.com/uploads/covers/genio-monstruoso-de-una-familia-chaebol/1791867500613-4272d086-0e4c-4189-9a60-3034368b36c1.jpg",
@@ -190,8 +188,7 @@
 "Olympus|Ingeniero de Laberintos de Rango Nacional": {
 "g": [
 "Acción",
-"+15",
-"Pantallas de sistemas"
+"Sistema"
 ],
 "i": "https://zonaolympus.unlimitedcalculators.com/img/240/kWEYJcAUB8PeOKOo4BrrrWLMg_xd9b7cehGUjftRWXU-tWPsHIgbSCtPIreTfng7CTyK_kghMw4iE0VjjKyT7fwUUPLGmK8WzreZ3qcIqJOeec1PokXOJQ.webp",
 "k": null,
@@ -218,7 +215,6 @@
 "Olympus|Obtuve una Galería en la Naturaleza": {
 "g": [
 "Acción",
-"+15",
 "Constelaciones",
 "Bestias"
 ],
@@ -237,7 +233,7 @@
 "Reencarnación",
 "Sobrenatural",
 "Demonios",
-"Pantallas de sistemas"
+"Sistema"
 ],
 "i": "https://zonaolympus.unlimitedcalculators.com/img/240/yX1j6ZjRenW0iYwWWCTjtatWB_hH75GrlBoxVexTtcDFcph0cZUUR17blK-Cmfz9X7KpQkLgVGsBkMcD1iFYO3jrIOiM2BU6hYLivVIw11y_HldxVRv_ejgDRayeFww01llWE2_39iwAC525Uok.webp",
 "k": null,
@@ -255,7 +251,7 @@
 "Supervivencia",
 "Vida escolar"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/612c776e82b77c801d40ca2461e93850.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=d8defa5eb1021867ff06ad71131eb26ba12722318c06d4533c1d25d0f2a1c44d",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/612c776e82b77c801d40ca2461e93850.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=1aee8b84ea9f9a1095840f971d9f3b324089441684f94070a930be6c1da1b6bd",
 "k": null,
 "a": false,
 "v": 1798517441,
@@ -266,8 +262,7 @@
 "Olympus|Rey usurero de Murim": {
 "g": [
 "Acción",
-"Artes marciales",
-"+15"
+"Artes marciales"
 ],
 "i": "https://olympusxyz.com/img/240/FwNv3qCWWwQS788qdsrTK7h-lgwOQ92k6fEVNOdB0D-AHbpzuJksOpDSc6FjqAmlls-jQGtOFrBbkeub8lTY.webp",
 "k": null,
@@ -309,7 +304,6 @@
 "Drama",
 "Reencarnación",
 "Regresión",
-"Retornado",
 "Shounen"
 ],
 "i": "https://mhscans.com/uploads/covers/renaci-como-el-verdadero-chaebol-esta-vez/1791868158486-e457d080-ae73-4903-b6ed-bf94b3c0517c.jpg",
@@ -339,7 +333,6 @@
 "Acción",
 "Fantasía",
 "Sistema",
-"+15",
 "Venganza",
 "Anti-heroe"
 ],
@@ -401,8 +394,7 @@
 "Apocalíptico",
 "Aventura",
 "Ciencia ficción",
-"Crimen",
-"+15"
+"Crimen"
 ],
 "i": "https://olympusxyz.com/img/240/SZTNwaWU2a9EyKSVva6wY4qRlpJ25md01z-5DcRsXQbFssDMvBVN6Le-6my5wU8cfciguBmevuVd8O_wMfgd.webp",
 "k": null,
@@ -419,7 +411,7 @@
 "Supervivencia",
 "Misterio"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/0b73709c53588efdbb3ef760835c8dc4.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=145436774ab11f8c289400053196c59f935b85fcf1f0c78c966108f3f2ff1d9d",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/0b73709c53588efdbb3ef760835c8dc4.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=6d83592af250b4fc69ab6aa9ea564c5e0d068655bbf6f1b73d0a2297e71d6efe",
 "k": "Manhwa",
 "a": true,
 "v": 1798517441,
@@ -431,7 +423,7 @@
 "g": [
 "Romance"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/59b70ceaf9a34affb23ce8fc3d4510c1.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=a1e34f86a061af102b517919e53387a3b8a43fe02f43c1779cd2e46fdc8788a6",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/59b70ceaf9a34affb23ce8fc3d4510c1.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=2fcfb9994971d705b1107ac64a3777b0e5ef345ad7b8a0e52fc055437bcc983c",
 "k": null,
 "a": false,
 "v": 1798517441,
@@ -453,7 +445,7 @@
 "Aventura",
 "Supervivencia"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/8e480cdfbc382cfdffb03f2bbab676de.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=5943cf20b7d914ae4d0ae452a0a60b9b1b436d11149c14ae0508014a7ce2b134",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/8e480cdfbc382cfdffb03f2bbab676de.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=43ee283000c445e5b0b706e7ccb5ece7b1dd152e0a7f89958f1cc85514aceb3d",
 "k": null,
 "a": false,
 "v": 1798517441,
@@ -467,7 +459,7 @@
 "Recuentos de la vida",
 "Comedia"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/20cab76239d2e481fc84c97f1c6b77a8.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=4553db41f28347a5df09d0b83470664573b53e1cd2011aab4c49a797641182af",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/20cab76239d2e481fc84c97f1c6b77a8.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=8dcfdd505a9570432dc07c4ff65f99bfa3743d9ec417b47f658b5aee90e91a02",
 "k": "Manhwa",
 "a": false,
 "v": 1798517441,
@@ -482,7 +474,7 @@
 "Drama",
 "Vida escolar"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/b6f14416fb6d9d453f6ae1f193dd2e49.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=2cb96f1890e71bd7d9d60bfbec2e3d288722995c376bf00f55b668631d2c5a6f",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/b6f14416fb6d9d453f6ae1f193dd2e49.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=515680a535f350bc86ac0c96ea272d736a048e86c31517afe8d95e8bf57be3db",
 "k": null,
 "a": false,
 "v": 1798517441,
@@ -498,7 +490,7 @@
 "Magia",
 "Supervivencia"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/617fe2443f3746cf496a2ac991614ec3.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=c56441252a7e4ae67c4522edebeebb2584f28e1986159e008e71c1a3c59c5354",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/617fe2443f3746cf496a2ac991614ec3.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=4f596e54940ca8b9cdbd0bd69e96ef29541b2b5b13e9a9c07c460653da30047e",
 "k": null,
 "a": false,
 "v": 1798517441,
@@ -515,7 +507,7 @@
 "Aventura",
 "Artes marciales"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/a9c4b2c99e0b2827eba43cfae900e973.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=bd41b7bbdf9fb330311031bcbfd01b2053893bbd8eca2581f16e957592ee2255",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/a9c4b2c99e0b2827eba43cfae900e973.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=43181355b9298da08eaa86c6f6ace063b21eb14d226017cbc8f727fe495ba3f8",
 "k": null,
 "a": false,
 "v": 1798517441,
@@ -530,7 +522,7 @@
 "Comedia",
 "Vida escolar"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/3a508f79f3eaee58220835f6e879c382.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=91c7e67e1cb60cf473a4e3be55f34de6a92dd0e6274d3c184d6a37a527b91246",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/3a508f79f3eaee58220835f6e879c382.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=f6769b11b4ee22281903366cbd1c3824cd64e7ae1c6ebc7d5c437dd61ce9f09a",
 "k": null,
 "a": false,
 "v": 1798517441,
@@ -605,7 +597,6 @@
 "Deporte",
 "Reencarnación",
 "Regresión",
-"Retornado",
 "Shounen",
 "Sistema"
 ],
@@ -654,7 +645,6 @@
 "g": [
 "Deporte",
 "Regresión",
-"Retornado",
 "Shounen"
 ],
 "i": "https://mhscans.com/uploads/covers/beisbolista-genio-que-lo-hace-todo/1791867078365-0c819ec5-adf2-47e2-b683-44700b47c23a.jpg",
@@ -732,7 +722,6 @@
 "Recuentos de la vida",
 "Reencarnación",
 "Regresión",
-"Retornado",
 "Shounen",
 "Sobrenatural"
 ],
@@ -749,7 +738,6 @@
 "Deporte",
 "Reencarnación",
 "Regresión",
-"Retornado",
 "Shounen"
 ],
 "i": "https://mhscans.com/uploads/covers/venganza-del-futbolista-regresor/cover-1796269479505.webp",
@@ -768,7 +756,7 @@
 "Comedia",
 "Vida escolar"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/338f1309267150176573291c3352a154.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=bca4c4cdd65225aafebe43385fe09efe5d322c6e2d4f8869b613a8930cd30165",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/338f1309267150176573291c3352a154.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=3d4d9f1ec1249479da389bd21c4b57d8039c29fca0f4e51413675a7d33ab61e8",
 "k": null,
 "a": false,
 "v": 1798517441,
@@ -860,7 +848,7 @@
 "Aventura",
 "Demonios",
 "Fantasía",
-"Postapocalíptico",
+"Apocalíptico",
 "Sistema"
 ],
 "i": "https://mhscans.com/uploads/covers/invocador-de-demonios-yo-soy-el-abismo/1791888712313-9c1bef2e-3d2a-4d2e-87da-88ddf0f851eb.jpg",
@@ -877,7 +865,7 @@
 "Aventura",
 "Demonios",
 "Fantasía",
-"Postapocalíptico",
+"Apocalíptico",
 "Reencarnación",
 "Sistema",
 "Sobrenatural"
@@ -897,10 +885,8 @@
 "Aventura",
 "Demonios",
 "Fantasía",
-"Hermes",
 "Reencarnación",
 "Regresión",
-"Retornado",
 "Shounen",
 "Sistema",
 "Sobrenatural"
@@ -972,7 +958,7 @@
 "Drama",
 "Supervivencia"
 ],
-"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/89142374473dc17a4c871d2d50d8b3e3.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041043Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=192abe535d9a446c35f62a2cdf9d35fc8f8efcee8e7790f5384e25e0199ceed6",
+"i": "https://65c37029ebc3c0b1b9c4e584f492534d.r2.cloudflarestorage.com/ragnascan-imagenes/uploads/mangas/89142374473dc17a4c871d2d50d8b3e3.webp?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=11d8eb280d4948b87659df4fa86674de%2F20261229%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261229T041257Z&X-Amz-SignedHeaders=host&X-Amz-Expires=21600&X-Amz-Signature=bafe7d0cc80c8ff19d85f5a27764199f7b815502bc0edfe60b5a998d47737d74",
 "k": "Manhwa",
 "a": true,
 "v": 1798517441,
@@ -1076,8 +1062,6 @@
 "Artes marciales",
 "Aventura",
 "Drama",
-"Exclusivo",
-"Hermes",
 "Recuentos de la vida",
 "Reencarnación",
 "Shounen",
@@ -1118,7 +1102,6 @@
 "Fantasía",
 "Reencarnación",
 "Regresión",
-"Retornado",
 "Shounen",
 "Sistema"
 ],
@@ -1220,7 +1203,6 @@
 "Acción",
 "Reencarnación",
 "Regresión",
-"Retornado",
 "Shounen",
 "Sistema"
 ],
@@ -1233,9 +1215,7 @@
 "ok": true
 },
 "MHScans|Lanzado a Murim con una habilidad de muerte instantánea": {
-"g": [
-"Acción aventura drama fantasía murim tragedia"
-],
+"g": [],
 "i": "https://mhscans.com/uploads/covers/lanzado-a-murim-con-una-habilidad-de-muerte-instantanea/cover-1797212361958.png",
 "k": null,
 "a": false,
