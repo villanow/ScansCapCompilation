@@ -71,15 +71,30 @@ const esc=x=>String(x??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const tipoLimpio=v=>typeof v==="string"?v.trim():"";
 function urlSegura(u){if(typeof u!=="string")return"";const t=u.trim();if(!t)return"";try{const p=new URL(t);return(p.protocol==="http:"||p.protocol==="https:")?p.href:""}catch{return""}}
 function hace(f){if(!Number.isFinite(f))return"";const m=Math.max(1,(Date.now()/1000-f)/60);return m<60?Math.round(m)+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" d"}
-function armar(caps,series){
-const lista=Array.isArray(caps)?caps:[],mapaSeries=(series&&typeof series==="object"&&!Array.isArray(series))?series:{},m=new Map();
-for(const c of lista){if(!c||typeof c!=="object")continue;const sc=typeof c.s==="string"?c.s:"",ti=typeof c.t==="string"?c.t:"";if(!sc||!ti)continue;const id=sc+"|"+ti;if(!m.has(id)){const rawD=Object.prototype.hasOwnProperty.call(mapaSeries,id)?mapaSeries[id]:null,d=(rawD&&typeof rawD==="object")?rawD:{};m.set(id,{s:sc,t:ti,f:Number.isFinite(c.f)?c.f:0,g:Array.isArray(d.g)?d.g.filter(v=>typeof v==="string"):[],k:tipoLimpio(d.k)||null,d:typeof d.d==="string"?d.d:"",h:typeof d.h==="string"?d.h:"",a:!!d.a,i:typeof d.i==="string"?d.i:"",caps:[]})}m.get(id).caps.push(c)}
-T=[...m.values()];
-// Si un scan no publica géneros, se toman de la misma obra en otro scan.
-const otros=Object.create(null);for(const o of T){const r=otros[clave(o.t)]||={g:[],k:null,a:false};if(!r.g.length)r.g=o.g;r.k||=o.k;r.a||=o.a}
-for(const o of T){const r=otros[clave(o.t)];if(!o.g.length)o.g=r.g;o.k||=r.k;o.a||=r.a;o.caps.sort((a,b)=>{const na=parseFloat(a.c),nb=parseFloat(b.c);return(Number.isFinite(nb)?nb:-1)-(Number.isFinite(na)?na:-1)})}
-T.forEach(o=>o.id="obra-"+clave(o.s+o.t));T.sort((a,b)=>b.f-a.f)}
-function base(){return T.filter(o=>(s=="Todos"||o.s==s)&&($("x").checked||!o.a))}
+// Ignora acentos, signos y números usados como letras (Nu3stro = Nuestro).
+const titulo=t=>limpio(t).replace(/(?<=[a-z])[0134]|[0134](?=[a-z])/g,d=>({0:"o",1:"i",3:"e",4:"a"})[d]).replace(/[^a-z0-9]/g,"");
+function armar(caps,series,grupos){
+const lista=Array.isArray(caps)?caps:[],mapa=(series&&typeof series==="object")?series:{},alias=new Map(),m=new Map();
+for(const g of Array.isArray(grupos)?grupos:[])if(Array.isArray(g)&&g.length)for(const id of g)alias.set(id,g[0]);
+for(const c of lista){
+if(!c||typeof c.s!=="string"||typeof c.t!=="string"||!c.s||!c.t)continue;
+const id=c.s+"|"+c.t,principal=alias.get(id),nombre=principal?principal.slice(principal.indexOf("|")+1):c.t,k=titulo(nombre)||id;
+let o=m.get(k);if(!o){o={t:nombre,id:"obra-"+k,f:0,g:[],k:null,a:false,i:"",d:"",fuentes:new Map()};m.set(k,o)}
+let fu=o.fuentes.get(c.s);
+if(!fu){const d=Object.prototype.hasOwnProperty.call(mapa,id)&&mapa[id]||{};
+fu={s:c.s,h:typeof d.h==="string"?d.h:"",caps:[]};o.fuentes.set(c.s,fu);
+for(const g of Array.isArray(d.g)?d.g:[])if(typeof g==="string"&&!o.g.includes(g))o.g.push(g);
+o.k||=tipoLimpio(d.k)||null;o.a||=!!d.a;
+if(!o.i&&typeof d.i==="string")o.i=d.i;
+if(!o.d&&typeof d.d==="string")o.d=d.d}
+fu.caps.push(c);if(Number.isFinite(c.f))o.f=Math.max(o.f,c.f)}
+const num=c=>Number.isFinite(parseFloat(c.c))?parseFloat(c.c):-1;
+T=[...m.values()];T.forEach(o=>o.fuentes.forEach(fu=>fu.caps.sort((a,b)=>num(b)-num(a))));
+T.sort((a,b)=>b.f-a.f)}
+// Scan a mostrar: el del filtro o, si no hay filtro, el que va más adelantado.
+const mejor=o=>(s!="Todos"&&o.fuentes.get(s))||[...o.fuentes.values()].sort((a,b)=>parseFloat(b.caps[0].c)-parseFloat(a.caps[0].c))[0];
+const color=n=>Object.prototype.hasOwnProperty.call(K,n)?K[n]:"--acc";
+function base(){return T.filter(o=>(s=="Todos"||o.fuentes.has(s))&&($("x").checked||!o.a))}
 function opciones(el,titulo,valores){const antes=el.value,n=Object.create(null);valores.forEach(v=>n[v]=(n[v]||0)+1);
 if(antes&&!n[antes])n[antes]=0;
 el.innerHTML=`<option value="">${esc(titulo)}</option>`+Object.keys(n).sort((a,b)=>a.localeCompare(b,"es")).map(v=>`<option value="${esc(v)}">${esc(v)} (${n[v]})</option>`).join("");el.value=antes}
@@ -88,8 +103,14 @@ function ruta(){
 const o=T.find(x=>"#"+x.id===location.hash),F=$("ficha");
 if(!o){F.hidden=true;$("lista").hidden=false;if(enFicha)scrollTo(0,scroll);enFicha=false;return}
 if(!enFicha)scroll=scrollY;enFicha=true;
-const img=urlSegura(o.i),ir=urlSegura(o.h);
-F.innerHTML=`<button type="button" id="volver">← Volver</button><div class="port">${esc(Array.from(o.t)[0]||"?")}${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><h2>${esc(o.t)}</h2><p>${esc([o.s,o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}${ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(o.s)}</a>`:""}${o.caps.map(c=>{const u=urlSegura(c.u);return u?`<a class="cap" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}<span>${hace(c.f)}</span></a>`:""}).join("")}`;
+const img=urlSegura(o.i);
+F.innerHTML=`<button type="button" id="volver">← Volver</button><div class="port">${esc(Array.from(o.t)[0]||"?")}${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><h2>${esc(o.t)}</h2><p>${esc([o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}<p>${o.fuentes.size>1?"¿Dónde quieres leerla?":"Disponible en:"}</p><nav id="donde"></nav><div id="caps"></div>`;
+const elegir=fu=>{
+[...$("donde").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===fu.s));
+const ir=urlSegura(fu.h);
+$("caps").innerHTML=(ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(fu.s)}</a>`:"")+fu.caps.map(c=>{const u=urlSegura(c.u);return u?`<a class="cap" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}<span>${hace(c.f)}</span></a>`:""}).join("")};
+for(const fu of o.fuentes.values()){const b=document.createElement("button");b.type="button";b.dataset.s=fu.s;b.textContent=`${fu.s} · cap. ${fu.caps[0].c}`;b.onclick=()=>elegir(fu);$("donde").append(b)}
+elegir(mejor(o));
 $("volver").onclick=()=>{location.hash=""};
 $("lista").hidden=true;F.hidden=false;scrollTo(0,0)}
 addEventListener("hashchange",ruta);
@@ -104,11 +125,11 @@ const q=limpio($("q").value),g=$("g").value,k=$("k").value;
 const x=b.filter(o=>limpio(o.t).includes(q)&&(!k||(k=="Sin tipo"?!o.k:o.k==k))&&(!g||(g=="Sin género"?!o.g.length:o.g.includes(g))));
 const visibles=x.slice(0,tope);
 $("l").innerHTML=visibles.map(o=>{
-const init=Array.from(o.t)[0]||"?",imgUrl=urlSegura(o.i),portCap=o.caps.find(c=>!c.p)||o.caps[0],portUrl=portCap?urlSegura(portCap.u):"";
-const portInner=`${esc(init)}${imgUrl?`<img src="${esc(imgUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<em>${esc(o.s)}</em>`;
+const fu=mejor(o),init=Array.from(o.t)[0]||"?",imgUrl=urlSegura(o.i);
+const portInner=`${esc(init)}${imgUrl?`<img src="${esc(imgUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<em>${esc(o.fuentes.size>1?o.fuentes.size+" scans":fu.s)}</em>`;
 const portHtml=`<a class="port" href="#${o.id}" aria-label="Ver ${esc(o.t)}">${portInner}</a>`;
-const caps=[o.caps[0],o.caps.find((c,i)=>i&&!c.p)||o.caps[1]].filter(Boolean).map(c=>{const u=urlSegura(c.u),txt=`Cap. ${esc(c.c??"")}${c.p?" 💎":""}<span>${hace(c.f)}</span>`;return u?`<a class="cap" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`:`<span class="cap">${txt}</span>`}).join("");
-return`<li style="--k:var(${Object.prototype.hasOwnProperty.call(K,o.s)?K[o.s]:"--acc"})">${portHtml}<div class="inf"><b>${esc(o.t)}</b><small>${esc([o.k,...o.g.slice(0,3)].filter(Boolean).join(" · "))}</small>${caps}</div></li>`}).join("");
+const caps=[fu.caps[0],fu.caps.find((c,i)=>i&&!c.p)||fu.caps[1]].filter(Boolean).map(c=>{const u=urlSegura(c.u),txt=`Cap. ${esc(c.c??"")}${c.p?" 💎":""}<span>${hace(c.f)}</span>`;return u?`<a class="cap" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`:`<span class="cap">${txt}</span>`}).join("");
+return`<li style="--k:var(${color(fu.s)})">${portHtml}<div class="inf"><b>${esc(o.t)}</b><small>${esc([o.k,...o.g.slice(0,3)].filter(Boolean).join(" · "))}</small>${caps}</div></li>`}).join("");
 const total=T.length;
 $("cnt").textContent=visibles.length<x.length?`Mostrando ${visibles.length} de ${x.length} (${total} ${total===1?"serie":"series"} en total)`:`${x.length} de ${total} ${total===1?"serie":"series"}`;
 $("v").hidden=x.length>0;
@@ -122,7 +143,7 @@ const limpiarFiltros=()=>{s="Todos";marcarScan();$("q").value="";$("g").value=""
 $("l").addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")e.target.remove()},true);
 $("q").oninput=$("g").onchange=$("k").onchange=$("x").onchange=reiniciar;$("r").onclick=limpiarFiltros;$("m").onclick=()=>{tope+=30;pintar()};
 const traer=a=>fetch(a+"?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
-Promise.all([traer("data.json"),traer("series.json")]).then(([c,d])=>{if(!Array.isArray(c)||!d||typeof d!=="object"||Array.isArray(d))throw new Error("datos");estadoCarga="ok";armar(c,d);pintar();ruta()}).catch(()=>{estadoCarga="error";T=[];pintar()});
+Promise.all([traer("data.json"),traer("series.json"),traer("obras.json").catch(()=>({}))]).then(([c,d,u])=>{if(!Array.isArray(c)||!d||typeof d!=="object"||Array.isArray(d))throw new Error("datos");estadoCarga="ok";armar(c,d,u.grupos);pintar();ruta()}).catch(()=>{estadoCarga="error";T=[];pintar()});
 traer("estado.json").then(e=>{if(e&&Number.isFinite(e.hora))$("a").textContent="Última revisión hace "+hace(e.hora)+". 💎 es de pago en el scan."}).catch(()=>{});
 </script>
 </body>
