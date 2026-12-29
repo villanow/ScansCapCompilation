@@ -1,0 +1,37 @@
+name: Actualizar capitulos
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: actualizar
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install beautifulsoup4==4.13.4
+      - run: python actualizar.py
+      - name: Guardar capitulos nuevos
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add web/data.json
+          git diff --cached --quiet || { git commit -m "Capitulos nuevos" && git push; }
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web
+      - id: publicar
+        uses: actions/deploy-pages@v4

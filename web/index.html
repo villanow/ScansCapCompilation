@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScansCapCompilation</title>
+<meta name="description" content="Capítulos nuevos de manga, manhwa y manhua. Cada enlace lleva a la web del scan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}button{cursor:pointer}#m{display:block;margin:16px auto 0}
+/* layout: cabecera, buscador, filtros y lista de una columna */
+:root{--bg:#f3f5fb;--card:#fff;--fg:#141829;--mut:#5b6178;--line:#dde1ee;--acc:#3b46d6;--on:#fff;--a:#8a4b00;--b:#6b2fb3;--c:#b3261e;--e:#00696b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#10121a;--fg:#eceefa;--mut:#9aa0ba;--line:#242838;--acc:#8f98ff;--on:#05061a;--a:#ffb35c;--b:#c79bff;--c:#ff8a80;--e:#5fd6d0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#10121a;--fg:#eceefa;--mut:#9aa0ba;--line:#242838;--acc:#8f98ff;--on:#05061a;--a:#ffb35c;--b:#c79bff;--c:#ff8a80;--e:#5fd6d0;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.4 Figtree,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(22px,7vw,32px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}h1 span{color:var(--acc)}
+p{margin:0;color:var(--mut)}
+input{box-sizing:border-box;width:100%;margin:16px 0 10px;padding:12px 14px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:600 14px Figtree,system-ui,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+ul{list-style:none;margin:0;padding:0}
+li a{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.n{flex:0 0 58px;text-align:center;font:700 19px "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--k)}
+.n small{display:block;font:400 11px Figtree,sans-serif;color:var(--mut)}
+.i{flex:1;min-width:0}.i b{display:block;font-weight:600}.i span{font-size:13px;color:var(--mut)}.i em{font-style:normal;color:var(--k);font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+footer{margin-top:18px;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>ScansCap<span>Compilation</span></h1><p>Capítulos nuevos. Toca uno y léelo en la web del scan.</p>
+<input id="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título">
+<nav id="f"></nav><ul id="l"></ul><p id="v" hidden></p><button id="m" hidden>Ver más</button>
+<footer><p id="a"></p></footer>
+</main>
+<script>
+const K={Olympus:"--a",Raven:"--b",Ragna:"--c",MHScans:"--e"},$=i=>document.getElementById(i);
+let D=[],s="Todos",tope=60;
+const limpio=x=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const esc=x=>String(x).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function hace(f){const m=Math.max(1,(Date.now()/1000-f)/60);return m<60?Math.round(m)+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" d"}
+function pintar(){
+const q=limpio($("q").value),x=D.filter(e=>(s=="Todos"||e.s==s)&&limpio(e.t).includes(q));
+$("l").innerHTML=x.slice(0,tope).map(e=>`<li style="--k:var(${K[e.s]||"--acc"})"><a href="${esc(e.u)}" target="_blank" rel="noopener"><div class="n"><small>Cap.</small>${esc(e.c)}</div><div class="i"><b>${esc(e.t)}</b><span><em>${esc(e.s)}</em> · hace ${hace(e.f)}${e.p?" · de pago en el scan":""}</span></div></a></li>`).join("");
+$("v").hidden=x.length>0;$("v").textContent="No hay resultados. Prueba otro título o elige Todos.";$("m").hidden=x.length<=tope}
+["Todos",...Object.keys(K)].forEach(k=>{const b=document.createElement("button");b.textContent=k;b.setAttribute("aria-pressed",k==s);b.onclick=()=>{s=k;tope=60;[...$("f").children].forEach(c=>c.setAttribute("aria-pressed",c==b));pintar()};$("f").append(b)});
+$("q").oninput=()=>{tope=60;pintar()};$("m").onclick=()=>{tope+=60;pintar()};
+const traer=a=>fetch(a+"?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
+traer("data.json").then(d=>{D=d;pintar()}).catch(()=>{$("v").hidden=false;$("v").textContent="No se pudieron cargar los capítulos. Recarga la página."});
+traer("estado.json").then(e=>{$("a").textContent="Última revisión hace "+hace(e.hora)+". Los tiempos son aproximados."}).catch(()=>{});
+</script>
+</body>
+</html>
