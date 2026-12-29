@@ -186,6 +186,7 @@ def completar_series(lista, carpeta_prueba):
         if portada:
             d["i"] = portada
         d["k"] = TIPOS.get((scan, titulo)) or d["k"]
+        d["g"] = clasificar(d["g"])[0]   # aplica cambios de generos.json
         series[clave] = d
     archivo.write_text(json.dumps(series, ensure_ascii=False, indent=0))
     print("series:", len(series), "fichas visitadas:", visitas)
