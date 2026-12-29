@@ -19,7 +19,11 @@ main{max-width:900px;margin:auto;padding-block:20px 32px;padding-left:max(16px,e
 h1{font:800 clamp(22px,7vw,32px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}h1 span{color:var(--acc)}
 p{margin:0;color:var(--mut)}
 input{box-sizing:border-box;width:100%;margin:16px 0 10px;padding:12px 14px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}nav button{flex:none}
+.fila{display:flex;gap:8px;margin:14px 0 10px}.fila input{flex:1;min-width:0;margin:0}.fila button{flex:none;border-radius:10px}
+#ficha{max-width:560px}#ficha .port{width:min(220px,60%);margin:14px auto;border-radius:12px;overflow:hidden}
+#ficha h2{font:800 24px/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 6px;overflow-wrap:anywhere}
+#ficha p{margin:0 0 12px}#ficha .cap{margin-bottom:8px}#ficha .ir{display:block;text-align:center;padding:12px;margin:12px 0;border-radius:10px;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none}
 button{font:600 14px Figtree,system-ui,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 ul{list-style:none;margin:0;padding:0}
@@ -31,7 +35,7 @@ select{flex:1 1 140px;min-width:0;max-width:100%;font:inherit;font-size:16px;pad
 label{display:flex;gap:8px;align-items:center;margin:0;color:var(--mut)}label input{width:auto;margin:0}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-#cnt{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+#cnt{display:block;margin-bottom:10px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 #r{padding:5px 12px;font-size:13px}
 button:disabled{opacity:.5;cursor:default}
 #l{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -47,15 +51,17 @@ button:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
-<main>
+<main id="lista">
 <h1>ScansCap<span>Compilation</span></h1><p>Capítulos nuevos. Toca uno y léelo en la web del scan.</p>
-<input id="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título">
+<div class="fila"><input id="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título"><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
 <nav id="f"></nav>
-<div class="sel"><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
-<div class="bar"><label><input type="checkbox" id="x"> Mostrar contenido +18</label><div class="meta"><span id="cnt" aria-live="polite" aria-atomic="true"></span><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
+<div id="panel" hidden><div class="sel"><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
+<div class="bar"><label><input type="checkbox" id="x"> Mostrar contenido +18</label><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
+<p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
 <ul id="l"></ul><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
 <footer><p id="a"></p></footer>
 </main>
+<main id="ficha" hidden></main>
 <script>
 const K={Olympus:"--a",Raven:"--b",Ragna:"--c",MHScans:"--e"},$=i=>document.getElementById(i);
 let T=[],s="Todos",tope=30,estadoCarga="cargando";
@@ -67,17 +73,28 @@ function urlSegura(u){if(typeof u!=="string")return"";const t=u.trim();if(!t)ret
 function hace(f){if(!Number.isFinite(f))return"";const m=Math.max(1,(Date.now()/1000-f)/60);return m<60?Math.round(m)+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" d"}
 function armar(caps,series){
 const lista=Array.isArray(caps)?caps:[],mapaSeries=(series&&typeof series==="object"&&!Array.isArray(series))?series:{},m=new Map();
-for(const c of lista){if(!c||typeof c!=="object")continue;const sc=typeof c.s==="string"?c.s:"",ti=typeof c.t==="string"?c.t:"";if(!sc||!ti)continue;const id=sc+"|"+ti;if(!m.has(id)){const rawD=Object.prototype.hasOwnProperty.call(mapaSeries,id)?mapaSeries[id]:null,d=(rawD&&typeof rawD==="object")?rawD:{};m.set(id,{s:sc,t:ti,f:Number.isFinite(c.f)?c.f:0,g:Array.isArray(d.g)?d.g.filter(v=>typeof v==="string"):[],k:tipoLimpio(d.k)||null,a:!!d.a,i:typeof d.i==="string"?d.i:"",caps:[]})}m.get(id).caps.push(c)}
+for(const c of lista){if(!c||typeof c!=="object")continue;const sc=typeof c.s==="string"?c.s:"",ti=typeof c.t==="string"?c.t:"";if(!sc||!ti)continue;const id=sc+"|"+ti;if(!m.has(id)){const rawD=Object.prototype.hasOwnProperty.call(mapaSeries,id)?mapaSeries[id]:null,d=(rawD&&typeof rawD==="object")?rawD:{};m.set(id,{s:sc,t:ti,f:Number.isFinite(c.f)?c.f:0,g:Array.isArray(d.g)?d.g.filter(v=>typeof v==="string"):[],k:tipoLimpio(d.k)||null,d:typeof d.d==="string"?d.d:"",h:typeof d.h==="string"?d.h:"",a:!!d.a,i:typeof d.i==="string"?d.i:"",caps:[]})}m.get(id).caps.push(c)}
 T=[...m.values()];
 // Si un scan no publica géneros, se toman de la misma obra en otro scan.
 const otros=Object.create(null);for(const o of T){const r=otros[clave(o.t)]||={g:[],k:null,a:false};if(!r.g.length)r.g=o.g;r.k||=o.k;r.a||=o.a}
 for(const o of T){const r=otros[clave(o.t)];if(!o.g.length)o.g=r.g;o.k||=r.k;o.a||=r.a;o.caps.sort((a,b)=>{const na=parseFloat(a.c),nb=parseFloat(b.c);return(Number.isFinite(nb)?nb:-1)-(Number.isFinite(na)?na:-1)})}
-T.sort((a,b)=>b.f-a.f)}
+T.forEach(o=>o.id="obra-"+clave(o.s+o.t));T.sort((a,b)=>b.f-a.f)}
 function base(){return T.filter(o=>(s=="Todos"||o.s==s)&&($("x").checked||!o.a))}
 function opciones(el,titulo,valores){const antes=el.value,n=Object.create(null);valores.forEach(v=>n[v]=(n[v]||0)+1);
 if(antes&&!n[antes])n[antes]=0;
 el.innerHTML=`<option value="">${esc(titulo)}</option>`+Object.keys(n).sort((a,b)=>a.localeCompare(b,"es")).map(v=>`<option value="${esc(v)}">${esc(v)} (${n[v]})</option>`).join("");el.value=antes}
-function actualizarBtnLimpiar(){const hay=s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value)||$("x").checked;$("r").disabled=estadoCarga!=="ok"||!hay}
+let scroll=0,enFicha=false;
+function ruta(){
+const o=T.find(x=>"#"+x.id===location.hash),F=$("ficha");
+if(!o){F.hidden=true;$("lista").hidden=false;if(enFicha)scrollTo(0,scroll);enFicha=false;return}
+if(!enFicha)scroll=scrollY;enFicha=true;
+const img=urlSegura(o.i),ir=urlSegura(o.h);
+F.innerHTML=`<button type="button" id="volver">← Volver</button><div class="port">${esc(Array.from(o.t)[0]||"?")}${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><h2>${esc(o.t)}</h2><p>${esc([o.s,o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}${ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(o.s)}</a>`:""}${o.caps.map(c=>{const u=urlSegura(c.u);return u?`<a class="cap" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}<span>${hace(c.f)}</span></a>`:""}).join("")}`;
+$("volver").onclick=()=>{location.hash=""};
+$("lista").hidden=true;F.hidden=false;scrollTo(0,0)}
+addEventListener("hashchange",ruta);
+$("bf").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;$("bf").setAttribute("aria-expanded",!p.hidden)};
+function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value,$("x").checked].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value)||$("x").checked;$("r").disabled=estadoCarga!=="ok"||!hay}
 function pintar(){
 if(estadoCarga==="error"){$("l").innerHTML="";$("cnt").textContent="";$("v").hidden=false;$("v").textContent="No se pudieron cargar los datos. Recarga la página.";$("m").hidden=true;actualizarBtnLimpiar();return}
 const b=base();
@@ -89,7 +106,7 @@ const visibles=x.slice(0,tope);
 $("l").innerHTML=visibles.map(o=>{
 const init=Array.from(o.t)[0]||"?",imgUrl=urlSegura(o.i),portCap=o.caps.find(c=>!c.p)||o.caps[0],portUrl=portCap?urlSegura(portCap.u):"";
 const portInner=`${esc(init)}${imgUrl?`<img src="${esc(imgUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<em>${esc(o.s)}</em>`;
-const portHtml=portUrl?`<a class="port" href="${esc(portUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(o.t)}">${portInner}</a>`:`<div class="port" role="img" aria-label="${esc(o.t)}">${portInner}</div>`;
+const portHtml=`<a class="port" href="#${o.id}" aria-label="Ver ${esc(o.t)}">${portInner}</a>`;
 const caps=[o.caps[0],o.caps.find((c,i)=>i&&!c.p)||o.caps[1]].filter(Boolean).map(c=>{const u=urlSegura(c.u),txt=`Cap. ${esc(c.c??"")}${c.p?" 💎":""}<span>${hace(c.f)}</span>`;return u?`<a class="cap" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`:`<span class="cap">${txt}</span>`}).join("");
 return`<li style="--k:var(${Object.prototype.hasOwnProperty.call(K,o.s)?K[o.s]:"--acc"})">${portHtml}<div class="inf"><b>${esc(o.t)}</b><small>${esc([o.k,...o.g.slice(0,3)].filter(Boolean).join(" · "))}</small>${caps}</div></li>`}).join("");
 const total=T.length;
@@ -105,7 +122,7 @@ const limpiarFiltros=()=>{s="Todos";marcarScan();$("q").value="";$("g").value=""
 $("l").addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")e.target.remove()},true);
 $("q").oninput=$("g").onchange=$("k").onchange=$("x").onchange=reiniciar;$("r").onclick=limpiarFiltros;$("m").onclick=()=>{tope+=30;pintar()};
 const traer=a=>fetch(a+"?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
-Promise.all([traer("data.json"),traer("series.json")]).then(([c,d])=>{if(!Array.isArray(c)||!d||typeof d!=="object"||Array.isArray(d))throw new Error("datos");estadoCarga="ok";armar(c,d);pintar()}).catch(()=>{estadoCarga="error";T=[];pintar()});
+Promise.all([traer("data.json"),traer("series.json")]).then(([c,d])=>{if(!Array.isArray(c)||!d||typeof d!=="object"||Array.isArray(d))throw new Error("datos");estadoCarga="ok";armar(c,d);pintar();ruta()}).catch(()=>{estadoCarga="error";T=[];pintar()});
 traer("estado.json").then(e=>{if(e&&Number.isFinite(e.hora))$("a").textContent="Última revisión hace "+hace(e.hora)+". 💎 es de pago en el scan."}).catch(()=>{});
 </script>
 </body>

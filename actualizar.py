@@ -97,10 +97,16 @@ def descargar(url):
         return r.read().decode("utf-8", "replace")
 
 # Las fichas de Raven no se visitan: su robots.txt lo prohíbe.
+def og_titulo(s):
+    m = s.select_one('meta[property="og:title"]')
+    return m["content"] if m else ""
+
 def leer_ficha(scan, html):
     s = BeautifulSoup(html, "html.parser")
     og = s.select_one('meta[property="og:image"]')
     portada, generos, adulto = (og["content"] if og else ""), [], False
+    od = s.select_one('meta[property="og:description"]')
+    sinopsis, tipo = (od["content"] if od else ""), None
     if scan == "Olympus":
         datos = json.loads(s.select_one("#__NUXT_DATA__").string)
         ficha = next(v for v in datos if isinstance(v, dict) and "genres" in v and "cover" in v)
@@ -108,16 +114,26 @@ def leer_ficha(scan, html):
             g = datos[i]
             generos.append(datos[g["name"]] if isinstance(g, dict) else g)
         adulto = bool(datos[ficha["is_mature"]])
+        sinopsis = datos[ficha["summary"]] if "summary" in ficha else sinopsis
     elif scan == "Ragna":
         generos = [a.get_text(strip=True) for a in s.select('a[href*="genero="]')]
+        m = re.search(r"\bTIPO\s+(manga|manhwa|manhua)\b", s.get_text(" ", strip=True), re.I)
+        tipo = tipo_de(m[1]) if m else None
     else:
+        sinopsis = ""
+        m = re.search(r"Leer (Manga|Manhwa|Manhua) en", og_titulo(s), re.I)
+        tipo = tipo_de(m[1]) if m else None
         for bloque in s.select('script[type="application/ld+json"]'):
             d = json.loads(bloque.string)
             if d.get("@type") == "ComicSeries":
                 generos = d.get("genre", [])
                 generos += [a.get_text(strip=True) for a in s.select('a[href^="/tag/"]') if normal(a.get_text()) in CONFIG["excluir"]]
                 portada = d.get("image") or portada
-    return portada, generos, adulto
+                sinopsis = d.get("description", "")
+    sinopsis = " ".join(str(sinopsis).split())
+    if len(sinopsis) > 220:   # solo un extracto; el texto completo está en el scan
+        sinopsis = sinopsis[:220].rsplit(" ", 1)[0] + "…"
+    return portada, generos, adulto, tipo, sinopsis
 
 def clasificar(crudos):
     """Unifica nombres. Un género desconocido se muestra tal cual."""
@@ -139,13 +155,30 @@ def biblioteca(carpeta_prueba):
     for scan, url, archivo in (("Raven", "https://raventard.xyz/comics", "raven_lib"),
                                ("Ragna", "https://lector.ragnascan.xyz/directorio.php", "ragna_lib")):
         try:
-            html = (Path(carpeta_prueba) / f"{archivo}.html").read_text(errors="replace") if carpeta_prueba else descargar(url)
-            s = BeautifulSoup(html, "html.parser")
+            paginas = []
+            for n in range(1, 2 if carpeta_prueba else 21):
+                if carpeta_prueba:
+                    paginas.append((Path(carpeta_prueba) / f"{archivo}.html").read_text(errors="replace"))
+                    break
+                if paginas and f"?page={n}" not in paginas[-1]:
+                    break
+                try:
+                    html = descargar(url if n == 1 else f"{url}?page={n}")
+                except Exception:
+                    if not paginas:
+                        raise
+                    break
+                paginas.append(html)
+                time.sleep(0.5)
+            s = BeautifulSoup("".join(paginas), "html.parser")
             if scan == "Raven":
                 for carta in s.select("figure"):
                     titulo, img = texto(carta.select_one("figcaption")), carta.select_one("img")
                     if titulo and img:
                         PORTADAS.setdefault((scan, titulo), img.get("src"))
+                        enlace = carta.select_one('a[href*="/sr2/"]')
+                        if enlace:
+                            FICHAS.setdefault((scan, titulo), enlace["href"])
                         for div in carta.select("div"):
                             if tipo_de(texto(div)):
                                 TIPOS[(scan, titulo)] = tipo_de(texto(div))
@@ -171,20 +204,23 @@ def completar_series(lista, carpeta_prueba):
         portada = PORTADAS.get((scan, titulo))
         # Las portadas de Ragna caducan a las 6 horas.
         caducada = scan == "Ragna" and not portada and AHORA - d["v"] > 18000
-        reintento = not d.get("ok") and AHORA - d["v"] > 21600
+        reintento = d.get("ver") != 2 and (d.get("ok") or AHORA - d["v"] > 21600)
         if scan != "Raven" and ficha and (reintento or caducada) and visitas < 150 and not carpeta_prueba:
             visitas += 1
             d["v"], d["h"] = int(AHORA), ficha
+            d.pop("ok", None)
             try:
-                imagen, crudos, adulto = leer_ficha(scan, descargar(urljoin(SCANS[scan][0], ficha)))
+                imagen, crudos, adulto, tipo, sinopsis = leer_ficha(scan, descargar(urljoin(SCANS[scan][0], ficha)))
                 g, k, a, x = clasificar(crudos)
-                d.update(g=g, k=k or d["k"], a=a or adulto, x=x, ok=True,
+                d.update(g=g, k=tipo or k or d["k"], a=a or adulto, x=x, ver=2, d=sinopsis,
                          i=urljoin(SCANS[scan][0], imagen) if imagen else "")
             except Exception as error:
                 print(f"ficha {scan} {titulo}: {error}", file=sys.stderr)
             time.sleep(0.5)
         if portada:
             d["i"] = portada
+        if ficha:
+            d["h"] = urljoin(SCANS[scan][0], ficha)
         d["k"] = TIPOS.get((scan, titulo)) or d["k"]
         d["g"] = clasificar(d["g"])[0]   # aplica cambios de generos.json
         series[clave] = d
