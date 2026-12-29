@@ -1,0 +1,31 @@
+name: Prueba de webs
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/prueba.yml']
+permissions:
+  contents: write
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Leer las webs
+        run: |
+          mkdir -p pruebas
+          : > pruebas/resultado.txt
+          leer() {
+            codigo=$(curl -sSL --max-time 30 -A "ScansCapCompilation/0.1 (+https://github.com/villanow/ScansCapCompilation)" -o "pruebas/$1.html" -w "%{http_code}" "$2") || codigo="error $codigo"
+            echo "$1 $codigo" >> pruebas/resultado.txt
+          }
+          leer olympus https://olympusxyz.com/
+          leer raven https://raventard.xyz/
+          leer ragna https://lector.ragnascan.xyz/index.php
+          leer mhscans https://mhscans.com/
+      - name: Guardar resultado
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add pruebas
+          git commit -m "Resultado de la prueba"
+          git push
