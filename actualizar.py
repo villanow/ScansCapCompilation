@@ -133,6 +133,8 @@ def leer_ficha(scan, html):
     sinopsis = " ".join(str(sinopsis).split())
     if len(sinopsis) > 220:   # solo un extracto; el texto completo está en el scan
         sinopsis = sinopsis[:220].rsplit(" ", 1)[0] + "…"
+    if not portada and not generos:
+        raise ValueError("la ficha llegó vacía; se conservan los datos anteriores")
     return portada, generos, adulto, tipo, sinopsis
 
 def clasificar(crudos):
@@ -150,13 +152,15 @@ def clasificar(crudos):
             limpios.append(nombre)
     return limpios, tipo, adulto, excluir
 
-def biblioteca(carpeta_prueba):
+def biblioteca(carpeta_prueba, caidos=()):
     """Portadas y tipos de las bibliotecas de Raven y Ragna."""
     for scan, url, archivo in (("Raven", "https://raventard.xyz/comics", "raven_lib"),
                                ("Ragna", "https://lector.ragnascan.xyz/directorio.php", "ragna_lib")):
+        if scan in caidos:
+            continue
         try:
             paginas = []
-            for n in range(1, 2 if carpeta_prueba else 21):
+            for n in range(1, 2 if carpeta_prueba else 4):
                 if carpeta_prueba:
                     paginas.append((Path(carpeta_prueba) / f"{archivo}.html").read_text(errors="replace"))
                     break
@@ -193,7 +197,7 @@ def biblioteca(carpeta_prueba):
         except Exception as error:
             print(f"biblioteca {scan}: {error}", file=sys.stderr)
 
-def completar_series(lista, carpeta_prueba):
+def completar_series(lista, carpeta_prueba, caidos=()):
     archivo = RAIZ / "web" / "series.json"
     series = json.loads(archivo.read_text()) if archivo.exists() else {}
     visitas = 0
@@ -205,7 +209,7 @@ def completar_series(lista, carpeta_prueba):
         # Las portadas de Ragna caducan a las 6 horas.
         caducada = scan == "Ragna" and not portada and AHORA - d["v"] > 18000
         reintento = d.get("ver") != 2 and (d.get("ok") or AHORA - d["v"] > 21600)
-        if scan != "Raven" and ficha and (reintento or caducada) and visitas < 150 and not carpeta_prueba:
+        if scan != "Raven" and scan not in caidos and ficha and (reintento or caducada) and visitas < 25 and not carpeta_prueba:
             visitas += 1
             d["v"], d["h"] = int(AHORA), ficha
             d.pop("ok", None)
@@ -216,7 +220,7 @@ def completar_series(lista, carpeta_prueba):
                          i=urljoin(SCANS[scan][0], imagen) if imagen else "")
             except Exception as error:
                 print(f"ficha {scan} {titulo}: {error}", file=sys.stderr)
-            time.sleep(0.5)
+            time.sleep(1)
         if portada:
             d["i"] = portada
         if ficha:
@@ -260,8 +264,9 @@ def main(carpeta_prueba=None):
     if not any(estado.values()):
         sys.exit("No se pudo leer ninguna web")
     lista = sorted(todos.values(), key=lambda e: (-e["f"], e["s"], e["t"]))[:3000]
-    biblioteca(carpeta_prueba)
-    series = completar_series(lista, carpeta_prueba)
+    caidos = {n for n, cuantos in estado.items() if not cuantos}
+    biblioteca(carpeta_prueba, caidos)
+    series = completar_series(lista, carpeta_prueba, caidos)
     lista = [e for e in lista if not series.get(f"{e['s']}|{e['t']}", {}).get("x")]
     archivo.write_text(json.dumps(lista, ensure_ascii=False, indent=0))
     (RAIZ / "web" / "estado.json").write_text(json.dumps({"hora": int(AHORA), "scans": estado}))
