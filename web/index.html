@@ -132,6 +132,8 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 .vista{position:relative;aspect-ratio:1.9;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#27272a,#050507 75%);font:700 34px "Space Grotesk",sans-serif;color:#a1a1aa}
 .vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050507}
 .sitio div.dat{padding:10px 12px 12px}.sitio b{font-size:14px}.sitio p{font-size:12px;margin:4px 0 8px}.sitio small{color:var(--mut);font:11px ui-monospace,monospace;overflow-wrap:anywhere}
+.ico{position:relative;overflow:hidden}.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a0a0d}
+.mini{width:16px;height:16px;border-radius:4px;object-fit:contain;vertical-align:-3px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -226,6 +228,8 @@ T=[...m.values()];T.forEach(o=>o.fuentes.forEach(fu=>fu.caps.sort((a,b)=>num(b)-
 T.sort((a,b)=>b.f-a.f)}
 // Scan a mostrar: el del filtro o, si no hay filtro, el que va más adelantado.
 const mejor=o=>(s!="Todos"&&o.fuentes.get(s))||[...o.fuentes.values()].sort((a,b)=>parseFloat(b.caps[0].c)-parseFloat(a.caps[0].c))[0];
+let ICONOS={};
+const mini=u=>urlSegura(u)?`<img class="mini" src="${esc(urlSegura(u))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
 const color=n=>Object.prototype.hasOwnProperty.call(K,n)?K[n]:"--acc";
 // Favoritos: se guardan solo en este celular.
 let FAV={},soloFav=false;
@@ -260,7 +264,7 @@ const elegir=fu=>{
 [...$("donde").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===fu.s));
 const ir=urlSegura(fu.h);
 $("caps").innerHTML=(ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(fu.s)}</a>`:"")+fu.caps.map(c=>{const u=urlSegura(c.u);return u?`<a class="cap" data-o="${esc(o.id)}" data-s="${esc(fu.s)}" data-c="${esc(c.c)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}<span>${hace(c.f)}</span></a>`:""}).join("")};
-for(const fu of o.fuentes.values()){const b=document.createElement("button");b.type="button";b.dataset.s=fu.s;b.textContent=`${fu.s} · cap. ${fu.caps[0].c}`;b.onclick=()=>elegir(fu);$("donde").append(b)}
+for(const fu of o.fuentes.values()){const b=document.createElement("button");b.type="button";b.dataset.s=fu.s;b.textContent=`${fu.s} · cap. ${fu.caps[0].c}`;b.insertAdjacentHTML("afterbegin",mini(ICONOS[fu.s]));b.onclick=()=>elegir(fu);$("donde").append(b)}
 elegir(mejor(o));
 const pf=()=>{$("fav").setAttribute("aria-pressed",!!FAV[o.id]);$("fav").textContent=FAV[o.id]?"★ En favoritos":"☆ Añadir a favoritos"};
 $("fav").onclick=()=>{alternar(o);pf();pintar()};pf();
@@ -284,7 +288,7 @@ return`<div class="t" style="--k:var(${color(n)})"><a class="port" href="#${o.id
 const scans=(s=="Todos"?Object.keys(K):[s]).map(n=>({n,l:x.filter(o=>o.fuentes.has(n))})).filter(v=>v.l.length);
 $("l").innerHTML=scans.map(({n,l})=>{let dom="",web="";const u=urlSegura(l[0].fuentes.get(n).caps[0].u);if(u){const p=new URL(u);dom=p.hostname.replace(/^www\./,"");web=p.origin}
 const uno=s!="Todos",ver=l.slice(0,uno?tope:15);
-return`<section style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div><div class="${uno?"malla":"pista"}">${ver.map(o=>tarjeta(o,n)).join("")}</div></section>`}).join("");
+return`<section style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div><div class="${uno?"malla":"pista"}">${ver.map(o=>tarjeta(o,n)).join("")}</div></section>`}).join("");
 $("stats").hidden=false;$("stats").textContent=`${x.length} ${x.length===1?"obra":"obras"} • ${scans.length} ${scans.length===1?"scan":"scans"}`;
 const total=T.length;
 $("cnt").textContent="";
@@ -311,7 +315,7 @@ $("m18").onclick=()=>{const v=!$("x").checked;if(v&&!confirm("El modo +18 muestr
 $("irdesc").onclick=()=>{location.hash="descubrir"};$("atras").onclick=()=>{location.hash=""};
 {const b=document.createElement("button");b.type="button";b.textContent="Descubrir →";b.onclick=()=>{location.hash="descubrir"};$("f").append(b)}
 fetch("directorio.json?t="+Date.now()).then(r=>r.json()).then(l=>{$("sitios").innerHTML=l.map(x=>{const u=urlSegura(x.url),img=urlSegura(x.imagen);if(!u)return"";
-return`<a class="sitio" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><div class="vista">${esc(x.nombre.split(" ").map(w=>w[0]).join("").slice(0,2))}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><div class="dat"><b>${esc(x.nombre)}${x.adulto?" · +18":""}</b><p>${esc(x.nota)}</p><small>${esc(new URL(u).hostname.replace(/^www\./,""))} ↗</small></div></a>`}).join("")}).catch(()=>{$("sitios").textContent="No se pudo cargar la lista. Recarga la página."});
+return`<a class="sitio" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><div class="vista">${esc(x.nombre.split(" ").map(w=>w[0]).join("").slice(0,2))}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><div class="dat"><b>${mini(x.icono||new URL("/favicon.ico",u).href)}${esc(x.nombre)}${x.adulto?" · +18":""}</b><p>${esc(x.nota)}</p><small>${esc(new URL(u).hostname.replace(/^www\./,""))} ↗</small></div></a>`}).join("")}).catch(()=>{$("sitios").textContent="No se pudo cargar la lista. Recarga la página."});
 ruta();
 $("vf").onclick=()=>{soloFav=!soloFav;$("vf").setAttribute("aria-pressed",soloFav);reiniciar()};
 $("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");const v=e.target.closest("[data-scan]");if(v){s=v.dataset.scan;marcarScan();reiniciar();scrollTo(0,0);return}if(!b)return;const o=T.find(x=>x.id===b.dataset.fav);if(o){alternar(o);pintar()}});
@@ -320,7 +324,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&estadoCar
 $("l").addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")e.target.remove()},true);
 $("o").onchange=$("q").oninput=$("g").onchange=$("k").onchange=$("x").onchange=reiniciar;$("r").onclick=limpiarFiltros;$("m").onclick=()=>{tope+=30;pintar()};
 const traer=a=>fetch(a+"?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
-Promise.all([traer("data.json"),traer("series.json"),traer("obras.json").catch(()=>({}))]).then(([c,d,u])=>{if(!Array.isArray(c)||!d||typeof d!=="object"||Array.isArray(d))throw new Error("datos");estadoCarga="ok";armar(c,d,u.grupos);pintar();ruta()}).catch(()=>{estadoCarga="error";T=[];pintar()});
+Promise.all([traer("data.json"),traer("series.json"),traer("obras.json").catch(()=>({})),traer("iconos.json").catch(()=>({}))]).then(([c,d,u,ic])=>{ICONOS=ic||{};[...$("f").children].forEach(b=>{if(ICONOS[b.textContent]&&!b.querySelector("img"))b.insertAdjacentHTML("afterbegin",mini(ICONOS[b.textContent]))});if(!Array.isArray(c)||!d||typeof d!=="object"||Array.isArray(d))throw new Error("datos");estadoCarga="ok";armar(c,d,u.grupos);pintar();ruta()}).catch(()=>{estadoCarga="error";T=[];pintar()});
 traer("estado.json").then(e=>{if(e&&Number.isFinite(e.hora))$("a").textContent="Última revisión hace "+hace(e.hora)+". 💎 es de pago en el scan."}).catch(()=>{});
 </script>
 </body>

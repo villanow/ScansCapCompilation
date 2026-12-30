@@ -293,18 +293,29 @@ def completar_series(lista, carpeta_prueba, caidos=()):
     print("series:", len(series), "fichas visitadas:", visitas)
     return series
 
+def icono_de(s, url):
+    """Dirección del icono que declara la web; si no declara ninguno, /favicon.ico."""
+    for selector in ('link[rel="apple-touch-icon"]', 'link[rel~="icon"]'):
+        nodo = s.select_one(selector)
+        if nodo and nodo.get("href"):
+            icono = urljoin(url, nodo["href"])
+            if icono.startswith("https://"):
+                return icono
+    return urljoin(url, "/favicon.ico")
+
 def vistas_directorio():
     """Imagen de vista previa (la que cada web publica para compartir). Solo lee la portada."""
     archivo = RAIZ / "web" / "directorio.json"
     sitios = json.loads(archivo.read_text())
     for sitio in sitios:
-        if not sitio.get("leer") or "imagen" in sitio:
+        if not sitio.get("leer") or ("imagen" in sitio and "icono" in sitio):
             continue
         try:
             s = BeautifulSoup(descargar(sitio["url"]), "html.parser")
             og = s.select_one('meta[property="og:image"], meta[name="twitter:image"]')
             imagen = urljoin(sitio["url"], og["content"]) if og and og.get("content") else ""
             sitio["imagen"] = imagen if imagen.startswith("https://") else ""
+            sitio["icono"] = icono_de(s, sitio["url"])
         except Exception as error:
             print(f"vista {sitio['nombre']}: {error}", file=sys.stderr)
     archivo.write_text(json.dumps(sitios, ensure_ascii=False, indent=1) + "\n")
@@ -314,6 +325,8 @@ def main(carpeta_prueba=None):
     viejos = json.loads(archivo.read_text()) if archivo.exists() else []
     todos = {(e["s"], e["t"], e["c"]): e for e in viejos}
     estado = {}
+    ruta_iconos = RAIZ / "web" / "iconos.json"
+    iconos = json.loads(ruta_iconos.read_text()) if ruta_iconos.exists() else {}
     for nombre, (url, leer) in SCANS.items():
         try:
             if carpeta_prueba:
@@ -321,7 +334,9 @@ def main(carpeta_prueba=None):
             else:
                 html = descargar(url)
             cuantos = 0
-            for titulo, cap, enlace, ts, pago in leer(BeautifulSoup(html, "html.parser")):
+            pagina = BeautifulSoup(html, "html.parser")
+            iconos[nombre] = icono_de(pagina, url)
+            for titulo, cap, enlace, ts, pago in leer(pagina):
                 num = re.search(r"\d+(\.\d+)?", cap)
                 enlace = urljoin(url, enlace)
                 if not titulo or not num or urlparse(enlace).netloc != urlparse(url).netloc:
@@ -348,6 +363,7 @@ def main(carpeta_prueba=None):
     archivo.write_text(json.dumps(lista, ensure_ascii=False, indent=0))
     if not carpeta_prueba:
         vistas_directorio()
+        ruta_iconos.write_text(json.dumps(iconos, ensure_ascii=False, indent=1) + "\n")
     (RAIZ / "web" / "estado.json").write_text(json.dumps({"hora": int(AHORA), "scans": estado}))
 
 if __name__ == "__main__":
