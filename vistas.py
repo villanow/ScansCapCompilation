@@ -9,12 +9,11 @@ sitios = json.loads(archivo.read_text())
 Path("web/vistas").mkdir(exist_ok=True)
 with sync_playwright() as p:
     nav = p.chromium.launch()
-    base = p.devices["Pixel 7"]
+    agente = f"Mozilla/5.0 (X11; Linux x86_64) Chrome/{nav.version} Safari/537.36 ScansCapCompilation/0.1"
     for sitio in sitios:
         if not sitio.get("leer"):
             continue
-        ctx = nav.new_context(user_agent=base["user_agent"] + " ScansCapCompilation/0.1",
-                              viewport={"width": 412, "height": 258}, device_scale_factor=2, is_mobile=True)
+        ctx = nav.new_context(user_agent=agente, viewport={"width": 1280, "height": 800})  # modo escritorio
         pagina = ctx.new_page()
         nombre = re.sub(r"[^a-z0-9]+", "-", sitio["nombre"].lower()).strip("-")
         try:

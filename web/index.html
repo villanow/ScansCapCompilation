@@ -142,6 +142,15 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 #barra svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #barra em{position:absolute;top:3px;left:calc(50% + 5px);font:700 9px Inter,sans-serif;font-style:normal;background:#fff;color:#000;border-radius:99px;padding:1px 5px}
 .vista{aspect-ratio:1.6}.vista img.cap-web{object-fit:cover;object-position:top}
+.avance{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.avance label{flex:1 1 150px;color:var(--fg)}.avance input{width:90px;margin:0;padding:6px 10px}
+#avance-info{flex:1 1 100%;margin:0!important;font-size:12px}
+.sec18{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.panel summary{font-weight:600;cursor:pointer;padding:4px 0}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:8px 0}
+.cifras div{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:11px;color:var(--mut)}.cifras b{display:block;font-size:18px;color:var(--fg)}
+#l .hist{display:block;margin:8px 0;font-size:12px;width:auto}#l .hist li{display:block;width:auto;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:var(--mut);line-height:1.5}#l .hist b{display:inline;color:var(--fg);font-weight:500}
 </style>
 </head>
 <body>
@@ -233,13 +242,13 @@ const mini=u=>urlSegura(u)?`<img class="mini" src="${esc(urlSegura(u))}" alt="" 
 const color=n=>Object.prototype.hasOwnProperty.call(K,n)?K[n]:"--acc";
 // Biblioteca: se guarda solo en este celular (clave "biblioteca", versión 1).
 const ESTADOS=["Leyendo","Por comenzar","En pausa","Completada","Abandonada"];
-let LIB={v:1,migrada:false,pendientes:[],obras:{}},libDeOtraVersion=false,soloLib=false;
+let LIB={v:1,migrada:false,pendientes:[],obras:{},historial:[]},libDeOtraVersion=false,soloLib=false,histAbierto=false;
 function leerBiblioteca(){
 let crudo=null;try{crudo=localStorage.getItem("biblioteca")}catch{}
 if(!crudo)return;
 try{const d=JSON.parse(crudo);if(!d||typeof d!=="object"||!d.obras||typeof d.obras!=="object")throw 0;
 if(d.v>1)libDeOtraVersion=true;
-LIB.migrada=!!d.migrada;LIB.pendientes=Array.isArray(d.pendientes)?d.pendientes.filter(Array.isArray):[];
+LIB.migrada=!!d.migrada;LIB.historial=Array.isArray(d.historial)?d.historial.filter(x=>x&&typeof x.t==="string"&&typeof x.q==="string"&&Number.isFinite(x.f)).slice(0,100):[];LIB.pendientes=Array.isArray(d.pendientes)?d.pendientes.filter(Array.isArray):[];
 for(const [id,e] of Object.entries(d.obras))if(id!=="__proto__"&&e&&typeof e.scan==="string"&&typeof e.t==="string")LIB.obras[id]={...e,estado:ESTADOS.includes(e.estado)?e.estado:"Por comenzar"}}
 catch{try{localStorage.setItem("biblioteca_respaldo",crudo)}catch{}}}
 leerBiblioteca();
@@ -247,8 +256,12 @@ const guardar=()=>{if(libDeOtraVersion)return;try{localStorage.setItem("bibliote
 const ahora=()=>Math.floor(Date.now()/1000);
 const ultimo=o=>o.caps.length?parseFloat(o.caps[0].c)||0:0;
 const guardada=id=>Object.prototype.hasOwnProperty.call(LIB.obras,id)?LIB.obras[id]:null;
+// Historial: solo lo que la web puede saber. Abrir un capítulo no es leerlo.
+function anotar(o,q){const u=LIB.historial[0];if(u&&u.t===o.t&&u.scan===o.s&&u.q===q&&ahora()-u.f<60)return;LIB.historial.unshift({f:ahora(),t:o.t,scan:o.s,q});LIB.historial.length=Math.min(LIB.historial.length,100)}
 function ponerEstado(o,estado){
-if(!estado){delete LIB.obras[o.id];return guardar()}
+const antes=guardada(o.id);
+if(!estado){if(antes){delete LIB.obras[o.id];anotar(o,"Quitada de la biblioteca");guardar()}return}
+if(!antes)anotar(o,`Añadida como ${estado}`);else if(antes.estado!==estado)anotar(o,`Cambiada a ${estado}`);
 const e=guardada(o.id)||{scan:o.s,agregada:ahora(),visto:ultimo(o)};
 LIB.obras[o.id]={...e,t:o.t,i:o.i,h:o.h,a:o.a,estado,modificada:ahora()};guardar()}
 // Pasa los favoritos anteriores (sin borrarlos) y mantiene al día los datos guardados.
@@ -257,7 +270,7 @@ if(!LIB.migrada){let f={};try{f=JSON.parse(localStorage.getItem("favoritos"))||{
 for(const [viejo,scans] of Object.entries(f&&typeof f==="object"?f:{}))for(const [scan,n] of Object.entries(scans&&typeof scans==="object"?scans:{}))LIB.pendientes.push([viejo.replace(/^obra-/,""),scan,Number(n)||0]);
 LIB.migrada=true}
 LIB.pendientes=LIB.pendientes.filter(([k,scan,n])=>{const o=T.find(x=>x.s===scan&&titulo(x.t)===k);if(!o)return true;
-if(!guardada(o.id)){ponerEstado(o,"Por comenzar");LIB.obras[o.id].visto=n}return false});
+if(!guardada(o.id)){ponerEstado(o,"Por comenzar");LIB.obras[o.id].visto=n;LIB.historial.shift()}return false});
 for(const [id,e] of Object.entries(LIB.obras)){let o=T.find(x=>x.id===id);
 if(!o){o=T.find(x=>x.s===e.scan&&titulo(x.t)===titulo(e.t)&&!guardada(x.id));if(o){delete LIB.obras[id];LIB.obras[o.id]=e}}
 if(o)Object.assign(e,{t:o.t,i:o.i,h:o.h,a:o.a})}
@@ -267,7 +280,15 @@ const deBiblioteca=id=>{const e=guardada(id);return e&&{id,s:e.scan,t:e.t,f:0,g:
 const buscar=id=>T.find(o=>o.id===id)||deBiblioteca(id);
 const esNuevo=o=>{const e=guardada(o.id);return!!e&&ultimo(o)>(e.visto??Infinity)};
 // Abrir un capítulo solo quita la etiqueta "Nuevo"; no lo marca como leído.
-function visto(ev){const a=ev.target.closest("a[data-o]");if(!a)return;const e=guardada(a.dataset.o);if(!e)return;const n=parseFloat(a.dataset.c)||0;if(!(e.visto>=n)){e.visto=n;guardar()}}
+function visto(ev){const a=ev.target.closest("a[data-o]");if(!a)return;const o=buscar(a.dataset.o);if(!o)return;const e=guardada(o.id),n=parseFloat(a.dataset.c)||0;
+if(e&&!(e.visto>=n))e.visto=n;anotar(o,`Abriste el capítulo ${a.dataset.c}`);guardar()}
+// Capítulo por el que va el lector (lo escribe él).
+const leido=o=>{const c=guardada(o.id)?.cap;return Number.isFinite(c)?c:null};
+function faltan(o){const c=leido(o);if(c===null||!o.caps.length)return null;return Math.max(0,Math.ceil(ultimo(o)-c))}
+function ponerCapitulo(o,n){
+if(n===null){const e=guardada(o.id);if(e&&e.cap!==undefined){delete e.cap;e.modificada=ahora();anotar(o,"Borraste tu progreso");guardar()}return}
+const e=guardada(o.id);if(!e||e.estado==="Por comenzar")ponerEstado(o,"Leyendo");
+const g=guardada(o.id);if(g.cap!==n){g.cap=n;g.modificada=ahora();anotar(o,`Vas en el capítulo ${n}`)}guardar()}
 document.addEventListener("click",visto);document.addEventListener("auxclick",visto);
 const estrella=o=>{const e=guardada(o.id);return`<button type="button" class="est" data-fav="${esc(o.id)}" aria-pressed="${!!e}" aria-label="${e?"En tu biblioteca: "+esc(e.estado):"Guardar en biblioteca"}: ${esc(o.t)}">${e?"★":"☆"}</button>`};
 function base(){
@@ -291,9 +312,14 @@ if(!o){F.hidden=true;document.body.style.overflow="";return}
 document.body.style.overflow="hidden";
 const img=urlSegura(o.i),ir=urlSegura(o.h);
 const caps=o.caps.map(c=>{const u=urlSegura(c.u);return u?`<a class="cap" data-o="${esc(o.id)}" data-c="${esc(c.c)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}<span>${hace(c.f)}</span></a>`:""}).join("");
-F.innerHTML=`<div class="hoja"><div class="ban">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<button type="button" id="volver">✕ Cerrar</button></div><div class="cuerpo"><h2>${esc(o.t)}</h2><div class="acc2"><select id="est" aria-label="Estado en tu biblioteca"></select><button type="button" id="com">Compartir</button></div><p>${esc([o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}<p>${mini(ICONOS[o.s])}${esc(o.s)}</p>${ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(o.s)}</a>`:""}<div id="caps">${caps||"<p>No hay capítulos recientes de esta obra en la lista.</p>"}</div></div></div>`;
+F.innerHTML=`<div class="hoja"><div class="ban">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<button type="button" id="volver">✕ Cerrar</button></div><div class="cuerpo"><h2>${esc(o.t)}</h2><div class="acc2"><select id="est" aria-label="Estado en tu biblioteca"></select><button type="button" id="com">Compartir</button></div><p>${esc([o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}<div class="avance"><label for="cap">Voy en el capítulo</label><input id="cap" type="number" inputmode="decimal" min="0" max="100000" step="any"><button type="button" id="gcap">Guardar</button><p id="avance-info" role="status"></p></div><p>${mini(ICONOS[o.s])}${esc(o.s)}</p>${ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(o.s)}</a>`:""}<div id="caps">${caps||"<p>No hay capítulos recientes de esta obra en la lista.</p>"}</div></div></div>`;
 const menu=()=>{const e=guardada(o.id);$("est").innerHTML=`<option value="">${e?"Quitar de mi biblioteca":"☆ Guardar en biblioteca"}</option>`+ESTADOS.map(n=>`<option>${n}</option>`).join("");$("est").value=e?e.estado:""};
-$("est").onchange=()=>{ponerEstado(o,$("est").value);menu();pintar()};menu();
+const avance=()=>{const c=leido(o),f=faltan(o);$("cap").value=c??"";
+if(c===null){$("avance-info").textContent="Escribe el número y toca Guardar.";return}
+const sig=[...o.caps].reverse().find(x=>parseFloat(x.c)>c&&parseFloat(x.c)<=Math.floor(c)+1&&urlSegura(x.u));
+$("avance-info").innerHTML=(f===null?`Guardado: capítulo ${c}.`:f===0?"Vas al día.":`Último: ${esc(o.caps[0].c)} · te faltan aprox. ${f}.`)+(sig?` <a class="cap" data-o="${esc(o.id)}" data-c="${esc(sig.c)}" href="${esc(urlSegura(sig.u))}" target="_blank" rel="noopener noreferrer">Abrir capítulo ${esc(sig.c)}</a>`:"")};
+$("est").onchange=()=>{const c=leido(o);if($("est").value||c===null||confirm(`Se perderá tu progreso (capítulo ${c}). ¿Quitar de tu biblioteca?`))ponerEstado(o,$("est").value);menu();avance();pintar()};menu();avance();
+$("gcap").onclick=()=>{const t=$("cap").value.trim(),n=Number(t);if($("cap").validity.badInput||t&&!(n>=0&&n<=100000)){$("avance-info").textContent="Escribe un número válido.";return}ponerCapitulo(o,t?n:null);menu();avance();pintar()};
 $("com").onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:o.t,url});else{await navigator.clipboard.writeText(url);$("com").textContent="Enlace copiado"}}catch(e){if(e.name!=="AbortError")$("com").textContent="Copia la dirección de arriba"}};
 $("volver").onclick=()=>{location.hash=""};
 F.hidden=false;F.scrollTop=0}
@@ -309,15 +335,30 @@ opciones($("k"),"Todo tipo",b.map(o=>o.k||"Sin tipo"));
 const q=limpio($("q").value),g=$("g").value,k=$("k").value;
 const x=b.filter(o=>limpio(o.t).includes(q)&&(!k||(k=="Sin tipo"?!o.k:o.k==k))&&(!g||(g=="Sin género"?!o.g.length:o.g.includes(g))));
 if($("o").value==="az")x.sort((a,b)=>a.t.replace(/^[^\p{L}\p{N}]+/u,"").localeCompare(b.t.replace(/^[^\p{L}\p{N}]+/u,""),"es"));
-const tarjeta=o=>{const c=o.caps[0],img=urlSegura(o.i);
-return`<div class="t" style="--k:var(${color(o.s)})"><a class="port" href="#${esc(o.id)}" aria-label="Ver ${esc(o.t)}">${esc(o.t.split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase())}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}${esNuevo(o)||c&&reciente(c)?`<span class="new">NUEVO</span>`:""}<span class="pill">${c?`Cap. ${esc(c.c)}${c.p?" 💎":""} · ${hace(c.f)}`:"Sin novedades"}</span></a>${estrella(o)}<div class="inf"><b>${esc(o.t)}</b><small>${esc(soloLib?o.s:[o.k,...o.g.slice(0,2)].filter(Boolean).join(" · "))}</small></div></div>`};
+const tarjeta=(o,modo)=>{const c=o.caps[0],img=urlSegura(o.i),va=leido(o),f=faltan(o);
+const pie=modo==="seguir"||soloLib&&va!==null?(va===null?"Sin capítulo anotado":`Vas en ${va}${f?` · faltan ${f}`:""}`):c?`Cap. ${c.c}${c.p?" 💎":""} · ${hace(c.f)}`:"Sin novedades";
+return`<div class="t" style="--k:var(${color(o.s)})"><a class="port" href="#${esc(o.id)}" aria-label="Ver ${esc(o.t)}">${esc(o.t.split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase())}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}${esNuevo(o)||c&&reciente(c)?`<span class="new">NUEVO</span>`:""}<span class="pill">${esc(pie)}</span></a>${estrella(o)}<div class="inf"><b>${esc(o.t)}</b><small>${esc(soloLib||modo?o.s:[o.k,...o.g.slice(0,2)].filter(Boolean).join(" · "))}</small></div></div>`};
 let grupos;
 if(soloLib){grupos=ESTADOS.map(n=>({n,l:x.filter(o=>guardada(o.id)?.estado===n)})).filter(v=>v.l.length);
-$("l").innerHTML=grupos.map(({n,l})=>`<section style="--k:var(--acc)"><div class="fh"><h2>${n}</h2><span class="n">${l.length}</span></div><div class="malla">${l.map(tarjeta).join("")}</div></section>`).join("")}
+const total=Object.values(LIB.obras),conCap=total.filter(e=>Number.isFinite(e.cap)).length;
+const cifras=[["Guardadas",total.length],...ESTADOS.map(n=>[n,total.filter(e=>e.estado===n).length]),["Con progreso",conCap]];
+const cuando=t=>new Date(t*1000).toLocaleString("es-MX",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+$("l").innerHTML=grupos.map(({n,l})=>`<section style="--k:var(--acc)"><div class="fh"><h2>${n}</h2><span class="n">${l.length}</span></div><div class="malla">${l.map(o=>tarjeta(o)).join("")}</div></section>`).join("")
++(total.length?`<details class="panel" id="cif"><summary>Tus números</summary><div class="cifras">${cifras.map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join("")}</div></details>`:"")
++(LIB.historial.length?`<details class="panel" id="his"${histAbierto?" open":""}><summary>Historial</summary><ul class="hist">${LIB.historial.slice(0,30).map(x=>`<li><b>${esc(x.t)}</b> · ${esc(x.scan)}<br>${esc(x.q)} · ${esc(cuando(x.f))}</li>`).join("")}</ul><button type="button" id="bhist">Borrar historial</button></details>`:"");
+if($("his"))$("his").ontoggle=e=>{histAbierto=e.target.open}}
 else{grupos=(s=="Todos"?Object.keys(K):[s]).map(n=>({n,l:x.filter(o=>o.s===n)})).filter(v=>v.l.length);
 $("l").innerHTML=grupos.map(({n,l})=>{let dom="",web="";const u=urlSegura(l[0].caps[0].u);if(u){const p=new URL(u);dom=p.hostname.replace(/^www\./,"");web=p.origin}
 const uno=s!="Todos",ver=l.slice(0,uno?tope:15);
-return`<section style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div><div class="${uno?"malla":"pista"}">${ver.map(tarjeta).join("")}</div></section>`}).join("")}
+return`<section style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div><div class="${uno?"malla":"pista"}">${ver.map(o=>tarjeta(o)).join("")}</div></section>`}).join("");
+const limpio18=!soloNov&&!q&&!g&&!k;
+// Scans que solo tienen obras +18: se avisa en vez de ocultarlos sin explicación.
+if(limpio18&&!$("x").checked)$("l").insertAdjacentHTML("beforeend",Object.keys(K).filter(n=>(s=="Todos"||s===n)&&T.some(o=>o.s===n)&&T.every(o=>o.s!==n||o.a)).map(n=>`<section style="--k:var(${color(n)})"><div class="sec18"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">+18</span></div><button type="button" data-18>Activar modo +18</button></div></section>`).join(""));
+if(limpio18){const mias=Object.keys(LIB.obras).map(buscar).filter(o=>(s=="Todos"||o.s===s)&&($("x").checked||!o.a));
+const seguir=mias.filter(o=>guardada(o.id).estado==="Leyendo").sort((a,b)=>(guardada(b.id).modificada||0)-(guardada(a.id).modificada||0));
+const nuevas=mias.filter(o=>esNuevo(o)&&!seguir.includes(o));
+const fila=(t,l,modo)=>l.length?`<section style="--k:var(--acc)"><div class="fh"><h2>${t}</h2><span class="n">${l.length}</span></div><div class="pista">${l.slice(0,15).map(o=>tarjeta(o,modo)).join("")}</div></section>`:"";
+$("l").insertAdjacentHTML("afterbegin",fila("Continuar leyendo",seguir,"seguir")+fila("Nuevo en tu biblioteca",nuevas,"nuevo"))}}
 const obras=`${x.length} ${x.length===1?"obra":"obras"}`;
 $("stats").hidden=false;$("stats").textContent=soloLib?`Tu biblioteca • ${obras} • se guarda solo en este teléfono`:(soloNov?(hayNuevas?"Desde tu última visita • ":"Últimas 24 horas • "):"")+`${obras} • ${grupos.length} ${grupos.length===1?"scan":"scans"}`;
 $("cnt").textContent="";
@@ -348,7 +389,9 @@ $("atras").onclick=()=>{location.hash=""};
 fetch("directorio.json?t="+Date.now()).then(r=>r.json()).then(l=>{$("sitios").innerHTML=l.map(x=>{const u=urlSegura(x.url),local=/^vistas\/[\w-]+\.jpg$/.test(x.vista||""),img=local?x.vista:urlSegura(x.imagen);if(!u)return"";
 return`<a class="sitio" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><div class="vista">${esc(x.nombre.split(" ").map(w=>w[0]).join("").slice(0,2))}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${local?"cap-web":""}" onerror="this.remove()">`:""}</div><div class="dat"><b>${mini(x.icono||new URL("/favicon.ico",u).href)}${esc(x.nombre)}${x.adulto?" · +18":""}</b><p>${esc(x.nota)}</p><small>${esc(new URL(u).hostname.replace(/^www\./,""))} ↗</small></div></a>`}).join("")}).catch(()=>{$("sitios").textContent="No se pudo cargar la lista. Recarga la página."});
 ruta();
-$("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");const v=e.target.closest("[data-scan]");if(v){s=v.dataset.scan;marcarScan();reiniciar();scrollTo(0,0);return}if(!b)return;const o=buscar(b.dataset.fav);if(!o)return;const g=guardada(o.id);
+$("l").addEventListener("click",e=>{if(e.target.closest("[data-18]")){$("m18").click();return}
+if(e.target.closest("#bhist")){if(confirm("¿Borrar todo tu historial? Tu biblioteca no cambia.")){LIB.historial=[];guardar();pintar()}return}
+const b=e.target.closest("[data-fav]");const v=e.target.closest("[data-scan]");if(v){s=v.dataset.scan;marcarScan();reiniciar();scrollTo(0,0);return}if(!b)return;const o=buscar(b.dataset.fav);if(!o)return;const g=guardada(o.id);
 if(g&&g.estado!=="Por comenzar"&&!confirm(`¿Quitar "${o.t}" de tu biblioteca? Está en "${g.estado}".`))return;
 ponerEstado(o,g?"":"Por comenzar");pintar()});
 // Al volver de leer, se actualiza la etiqueta "Nuevo".
