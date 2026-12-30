@@ -219,9 +219,10 @@ const K={Olympus:"--a",Raven:"--b",Ragna:"--c",MHScans:"--e",Samurai:"--s",Ikiga
 const DISCORD="https://discord.gg/MRB3YmvEEE";
 // Última visita: la marca solo avanza si pasaron 30 minutos, para que recargar no borre las novedades.
 let marca=0,soloNov=false;
-try{const v=JSON.parse(localStorage.getItem("visita"))||{},ahora=Math.floor(Date.now()/1000);
+function registrarVisita(){try{const v=JSON.parse(localStorage.getItem("visita"))||{},ahora=Math.floor(Date.now()/1000);
 marca=ahora-(v.visto||0)>1800?(v.visto||0):(v.marca||0);
-localStorage.setItem("visita",JSON.stringify({marca,visto:ahora}))}catch{}
+localStorage.setItem("visita",JSON.stringify({marca,visto:ahora}))}catch{}}
+registrarVisita();
 const reciente=c=>marca>0&&c.f>marca;
 const nuevosDe=o=>s=="Todos"||o.s===s?o.caps.filter(reciente).length:0;
 let T=[],s="Todos",tope=30,estadoCarga="cargando";
@@ -262,8 +263,8 @@ LIB.migrada=!!d.migrada;LIB.historial=Array.isArray(d.historial)?d.historial.fil
 for(const [id,e] of Object.entries(d.obras))if(id!=="__proto__"&&e&&typeof e.scan==="string"&&typeof e.t==="string")LIB.obras[id]={...e,estado:ESTADOS.includes(e.estado)?e.estado:"Por comenzar"}}
 catch{try{localStorage.setItem("biblioteca_respaldo",crudo)}catch{}}}
 // Si una restauración de copia se interrumpió, se recuperan los datos de antes.
-const CLAVES=["biblioteca","favoritos","modo18"];
-function reponer(foto){for(const k of CLAVES)localStorage.removeItem(k);for(const k of CLAVES)if(typeof foto[k]==="string")localStorage.setItem(k,foto[k])}
+const CLAVES=["biblioteca","favoritos","modo18","visita"];
+function reponer(foto){for(const k of CLAVES)if(k in foto)localStorage.removeItem(k);for(const k of CLAVES)if(typeof foto[k]==="string")localStorage.setItem(k,foto[k])}
 try{const t=localStorage.getItem("copia_temporal");if(t){reponer(JSON.parse(t));localStorage.removeItem("copia_temporal")}}catch{}
 leerBiblioteca();
 const guardar=()=>{if(libDeOtraVersion)return;try{localStorage.setItem("biblioteca",JSON.stringify(LIB))}catch{}};
@@ -416,6 +417,9 @@ const soloClaves=(o,claves)=>esObjeto(o)&&Object.keys(o).every(k=>claves.include
 const esPendiente=x=>Array.isArray(x)&&x.length===3&&typeof x[0]==="string"&&typeof x[1]==="string"&&Number.isFinite(x[2]);
 const esSuceso=x=>soloClaves(x,["f","t","scan","q"])&&numero(x.f)&&texto(500)(x.t)&&texto(60)(x.scan)&&texto(200)(x.q);
 const esFavoritos=f=>esObjeto(f)&&Object.entries(f).every(([k,v])=>!prohibida(k)&&esObjeto(v)&&Object.entries(v).every(([s,n])=>!prohibida(s)&&Number.isFinite(n)));
+// Última visita: solo se usa si es válida; si no, se ignora sin rechazar la copia.
+function visitaValida(v){const limite=Date.now()/1000+86400;
+return soloClaves(v,["marca","visto"])&&numero(v.marca)&&numero(v.visto)&&v.visto>0&&v.marca<=v.visto&&v.visto<=limite?{marca:v.marca,visto:v.visto}:null}
 // Devuelve los datos de la copia o lanza un error con el motivo, en español.
 function validarCopia(contenido){
 let c;try{c=JSON.parse(contenido)}catch{throw new Error("El archivo está dañado o incompleto: no es un JSON válido.")}
@@ -423,7 +427,7 @@ if(!esObjeto(c)||c.formato!==FORMATO)throw new Error("Este archivo no es una cop
 if(c.version!==1)throw new Error("Esta copia usa una versión que esta web no entiende. Recarga la página e inténtalo de nuevo.");
 const mal=()=>{throw new Error("La copia está incompleta o tiene datos que no corresponden. No se cambió nada.")};
 if(!soloClaves(c,["formato","version","exportado","datos"])||typeof c.exportado!=="string"||!Number.isFinite(Date.parse(c.exportado)))mal();
-const d=c.datos;if(!soloClaves(d,["biblioteca","favoritos","preferencias"]))mal();
+const d=c.datos;if(!soloClaves(d,["biblioteca","favoritos","preferencias","visita"]))mal();
 const b=d.biblioteca,p=d.preferencias;
 if(!soloClaves(b,["v","migrada","pendientes","obras","historial"])||b.v!==1||typeof b.migrada!=="boolean")mal();
 if(!Array.isArray(b.pendientes)||!b.pendientes.every(esPendiente)||!Array.isArray(b.historial)||b.historial.length>100||!b.historial.every(esSuceso)||!esObjeto(b.obras))mal();
@@ -431,7 +435,7 @@ for(const [id,e] of Object.entries(b.obras)){
 if(!texto(300,1)(id)||prohibida(id)||!soloClaves(e,Object.keys(CAMPOS))||!["scan","t","estado"].every(k=>k in e)||!Object.entries(e).every(([k,v])=>CAMPOS[k](v)))mal()}
 if(d.favoritos!==null&&!esFavoritos(d.favoritos))mal();
 if(!soloClaves(p,["modo18"])||typeof p.modo18!=="boolean")mal();
-return{exportado:c.exportado,biblioteca:b,favoritos:d.favoritos,preferencias:p}}
+return{exportado:c.exportado,biblioteca:b,favoritos:d.favoritos,preferencias:p,visita:visitaValida(d.visita)}}
 function crearCopia(){
 if(libDeOtraVersion)throw new Error("Tu biblioteca es de una versión más nueva. Recarga la página.");
 const obras={};
@@ -439,6 +443,7 @@ for(const [id,e] of Object.entries(LIB.obras))obras[id]=Object.fromEntries(Objec
 let favoritos=null;try{const f=JSON.parse(localStorage.getItem("favoritos"));
 if(esObjeto(f))favoritos=Object.fromEntries(Object.entries(f).filter(([k,v])=>!prohibida(k)&&esObjeto(v)).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).filter(([s])=>!prohibida(s)).map(([s,n])=>[s,Number(n)||0]))]))}catch{}
 const copia={formato:FORMATO,version:1,exportado:new Date().toISOString(),datos:{biblioteca:{v:1,migrada:LIB.migrada,pendientes:LIB.pendientes.filter(esPendiente),obras,historial:LIB.historial.filter(esSuceso).map(({f,t,scan,q})=>({f,t,scan,q}))},favoritos,preferencias:{modo18:$("x").checked}}};
+try{const v=visitaValida(JSON.parse(localStorage.getItem("visita")));if(v)copia.datos.visita=v}catch{}
 const contenido=JSON.stringify(copia,null,1);validarCopia(contenido);
 if(new Blob([contenido]).size>MAXIMO)throw new Error("La copia es demasiado grande para volver a importarla.");
 return contenido}
@@ -446,7 +451,7 @@ return contenido}
 function restaurarCopia(d){
 const foto={};for(const k of CLAVES)foto[k]=localStorage.getItem(k);
 localStorage.setItem("copia_temporal",JSON.stringify(foto));
-const nuevo={biblioteca:JSON.stringify(d.biblioteca),favoritos:d.favoritos?JSON.stringify(d.favoritos):null,modo18:d.preferencias.modo18?"1":"0"};
+const nuevo={biblioteca:JSON.stringify(d.biblioteca),favoritos:d.favoritos?JSON.stringify(d.favoritos):null,modo18:d.preferencias.modo18?"1":"0",visita:d.visita?JSON.stringify(d.visita):foto.visita};
 try{reponer(nuevo);for(const k of CLAVES)if(localStorage.getItem(k)!==nuevo[k])throw new Error("verificación")}
 catch(e){reponer(foto);localStorage.removeItem("copia_temporal");throw e}
 localStorage.removeItem("copia_temporal")}
@@ -489,7 +494,7 @@ $("restaurar").onclick=()=>{const d=copiaElegida;if(!d)return;
 if(d.preferencias.modo18&&!$("x").checked&&!confirm("La copia tiene activado el modo +18. ¿Confirmas que eres mayor de 18 años?"))return;
 cerrarResumen();
 try{restaurarCopia(d)}catch{avisoCopia("No se pudo restaurar: el navegador no permitió guardar. Tus datos anteriores siguen igual; recarga la página.",true);return}
-modo18(d.preferencias.modo18);recargarDatos();avisoCopia(`Copia restaurada: ${Object.keys(LIB.obras).length} obras guardadas.`)};
+modo18(d.preferencias.modo18);if(d.visita)registrarVisita();recargarDatos();avisoCopia(`Copia restaurada: ${Object.keys(LIB.obras).length} obras guardadas.`)};
 ruta();
 $("l").addEventListener("click",e=>{if(e.target.closest("[data-18]")){$("m18").click();return}
 if(e.target.closest("#bhist")){if(confirm("¿Borrar todo tu historial? Tu biblioteca no cambia.")){LIB.historial=[];guardar();pintar()}return}
