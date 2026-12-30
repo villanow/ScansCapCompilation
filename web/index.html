@@ -151,6 +151,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:8px 0}
 .cifras div{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:11px;color:var(--mut)}.cifras b{display:block;font-size:18px;color:var(--fg)}
 #l .hist{display:block;margin:8px 0;font-size:12px;width:auto}#l .hist li{display:block;width:auto;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:var(--mut);line-height:1.5}#l .hist b{display:inline;color:var(--fg);font-weight:500}
+.panel p{margin:6px 0;font-size:12px}#copia .acc2{margin:8px 0}#copia .acc2 button{min-height:40px}#copia-msg:empty{display:none}#copia-msg.mal{color:#fca5a5}#copia-resumen{border-top:1px solid var(--line);padding-top:6px}
 </style>
 </head>
 <body>
@@ -162,6 +163,14 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <div class="bar"><input type="checkbox" id="x" hidden><button type="button" id="m18" aria-pressed="false">Modo +18</button><button type="button" id="dens">Portadas pequeñas</button><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
 <span id="stats" hidden></span>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
+<details class="panel" id="copia" hidden><summary>Copia de seguridad</summary>
+<p>Tus datos se guardan solo en este navegador. Puedes perderlos si borras los datos del navegador, cambias de dispositivo o lo desinstalas.</p>
+<p id="copia-fecha"></p>
+<div class="acc2"><button type="button" id="exportar">Exportar copia de seguridad</button><button type="button" id="importar">Importar copia de seguridad</button></div>
+<input type="file" id="archivo" accept=".json,application/json" hidden>
+<p id="copia-msg" role="status"></p>
+<div id="copia-resumen" hidden><p id="copia-datos"></p><div class="acc2"><button type="button" id="restaurar">Reemplazar mis datos</button><button type="button" id="cancelar">Cancelar</button></div></div>
+<p>Exportar crea un archivo: guárdalo en un lugar seguro. No se sube a ningún servidor.</p></details>
 <div id="l"><div class="esq"></div></div><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
 <footer><p id="a"></p>
 <details id="info"><summary>Acerca de y aviso para scans</summary>
@@ -251,6 +260,10 @@ if(d.v>1)libDeOtraVersion=true;
 LIB.migrada=!!d.migrada;LIB.historial=Array.isArray(d.historial)?d.historial.filter(x=>x&&typeof x.t==="string"&&typeof x.q==="string"&&Number.isFinite(x.f)).slice(0,100):[];LIB.pendientes=Array.isArray(d.pendientes)?d.pendientes.filter(Array.isArray):[];
 for(const [id,e] of Object.entries(d.obras))if(id!=="__proto__"&&e&&typeof e.scan==="string"&&typeof e.t==="string")LIB.obras[id]={...e,estado:ESTADOS.includes(e.estado)?e.estado:"Por comenzar"}}
 catch{try{localStorage.setItem("biblioteca_respaldo",crudo)}catch{}}}
+// Si una restauración de copia se interrumpió, se recuperan los datos de antes.
+const CLAVES=["biblioteca","favoritos","modo18"];
+function reponer(foto){for(const k of CLAVES)localStorage.removeItem(k);for(const k of CLAVES)if(typeof foto[k]==="string")localStorage.setItem(k,foto[k])}
+try{const t=localStorage.getItem("copia_temporal");if(t){reponer(JSON.parse(t));localStorage.removeItem("copia_temporal")}}catch{}
 leerBiblioteca();
 const guardar=()=>{if(libDeOtraVersion)return;try{localStorage.setItem("biblioteca",JSON.stringify(LIB))}catch{}};
 const ahora=()=>Math.floor(Date.now()/1000);
@@ -327,6 +340,7 @@ addEventListener("hashchange",ruta);
 $("bf").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;$("bf").setAttribute("aria-expanded",!p.hidden)};
 function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloNov||soloLib||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value);$("r").disabled=estadoCarga!=="ok"||!hay}
 function pintar(){
+$("copia").hidden=!soloLib;
 if(estadoCarga==="error"){$("l").innerHTML="";$("cnt").textContent="";$("v").hidden=false;$("v").textContent="No se pudieron cargar los datos. Recarga la página.";$("m").hidden=true;actualizarBtnLimpiar();return}
 const hayNuevas=novedades();marcarBarra();
 const b=soloNov?base().filter(hayNuevas?nuevosDe:delDia):base();
@@ -389,6 +403,91 @@ $("m18").onclick=()=>{const v=!$("x").checked;if(v&&!confirm("El modo +18 muestr
 $("atras").onclick=()=>{location.hash=""};
 fetch("directorio.json?t="+Date.now()).then(r=>r.json()).then(l=>{$("sitios").innerHTML=l.map(x=>{const u=urlSegura(x.url),local=/^vistas\/[\w-]+\.jpg$/.test(x.vista||""),img=local?x.vista:urlSegura(x.imagen);if(!u)return"";
 return`<a class="sitio" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><div class="vista">${esc(x.nombre.split(" ").map(w=>w[0]).join("").slice(0,2))}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${local?"cap-web":""}" onerror="this.remove()">`:""}</div><div class="dat"><b>${mini(x.icono||new URL("/favicon.ico",u).href)}${esc(x.nombre)}${x.adulto?" · +18":""}</b><p>${esc(x.nota)}</p><small>${esc(new URL(u).hostname.replace(/^www\./,""))} ↗</small></div></a>`}).join("")}).catch(()=>{$("sitios").textContent="No se pudo cargar la lista. Recarga la página."});
+// Copia de seguridad: un archivo JSON con los datos personales. No sale del dispositivo.
+const FORMATO="scanscap-copia",MAXIMO=5*1024*1024;
+const esObjeto=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+const prohibida=k=>k==="__proto__"||k==="constructor"||k==="prototype";
+const texto=(max,min=0)=>v=>typeof v==="string"&&v.length>=min&&v.length<=max;
+const numero=v=>Number.isFinite(v)&&v>=0;
+const CAMPOS={scan:texto(60,1),t:texto(500),estado:v=>ESTADOS.includes(v),i:texto(2000),h:texto(2000),a:v=>typeof v==="boolean",agregada:numero,modificada:numero,visto:numero,cap:v=>numero(v)&&v<=100000};
+const soloClaves=(o,claves)=>esObjeto(o)&&Object.keys(o).every(k=>claves.includes(k));
+const esPendiente=x=>Array.isArray(x)&&x.length===3&&typeof x[0]==="string"&&typeof x[1]==="string"&&Number.isFinite(x[2]);
+const esSuceso=x=>soloClaves(x,["f","t","scan","q"])&&numero(x.f)&&texto(500)(x.t)&&texto(60)(x.scan)&&texto(200)(x.q);
+const esFavoritos=f=>esObjeto(f)&&Object.entries(f).every(([k,v])=>!prohibida(k)&&esObjeto(v)&&Object.entries(v).every(([s,n])=>!prohibida(s)&&Number.isFinite(n)));
+// Devuelve los datos de la copia o lanza un error con el motivo, en español.
+function validarCopia(contenido){
+let c;try{c=JSON.parse(contenido)}catch{throw new Error("El archivo está dañado o incompleto: no es un JSON válido.")}
+if(!esObjeto(c)||c.formato!==FORMATO)throw new Error("Este archivo no es una copia de seguridad de ScansCap.");
+if(c.version!==1)throw new Error("Esta copia usa una versión que esta web no entiende. Recarga la página e inténtalo de nuevo.");
+const mal=()=>{throw new Error("La copia está incompleta o tiene datos que no corresponden. No se cambió nada.")};
+if(!soloClaves(c,["formato","version","exportado","datos"])||typeof c.exportado!=="string"||!Number.isFinite(Date.parse(c.exportado)))mal();
+const d=c.datos;if(!soloClaves(d,["biblioteca","favoritos","preferencias"]))mal();
+const b=d.biblioteca,p=d.preferencias;
+if(!soloClaves(b,["v","migrada","pendientes","obras","historial"])||b.v!==1||typeof b.migrada!=="boolean")mal();
+if(!Array.isArray(b.pendientes)||!b.pendientes.every(esPendiente)||!Array.isArray(b.historial)||b.historial.length>100||!b.historial.every(esSuceso)||!esObjeto(b.obras))mal();
+for(const [id,e] of Object.entries(b.obras)){
+if(!texto(300,1)(id)||prohibida(id)||!soloClaves(e,Object.keys(CAMPOS))||!["scan","t","estado"].every(k=>k in e)||!Object.entries(e).every(([k,v])=>CAMPOS[k](v)))mal()}
+if(d.favoritos!==null&&!esFavoritos(d.favoritos))mal();
+if(!soloClaves(p,["modo18"])||typeof p.modo18!=="boolean")mal();
+return{exportado:c.exportado,biblioteca:b,favoritos:d.favoritos,preferencias:p}}
+function crearCopia(){
+if(libDeOtraVersion)throw new Error("Tu biblioteca es de una versión más nueva. Recarga la página.");
+const obras={};
+for(const [id,e] of Object.entries(LIB.obras))obras[id]=Object.fromEntries(Object.entries(CAMPOS).filter(([k,ok])=>ok(e[k])).map(([k])=>[k,e[k]]));
+let favoritos=null;try{const f=JSON.parse(localStorage.getItem("favoritos"));
+if(esObjeto(f))favoritos=Object.fromEntries(Object.entries(f).filter(([k,v])=>!prohibida(k)&&esObjeto(v)).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).filter(([s])=>!prohibida(s)).map(([s,n])=>[s,Number(n)||0]))]))}catch{}
+const copia={formato:FORMATO,version:1,exportado:new Date().toISOString(),datos:{biblioteca:{v:1,migrada:LIB.migrada,pendientes:LIB.pendientes.filter(esPendiente),obras,historial:LIB.historial.filter(esSuceso).map(({f,t,scan,q})=>({f,t,scan,q}))},favoritos,preferencias:{modo18:$("x").checked}}};
+const contenido=JSON.stringify(copia,null,1);validarCopia(contenido);
+if(new Blob([contenido]).size>MAXIMO)throw new Error("La copia es demasiado grande para volver a importarla.");
+return contenido}
+// Reemplaza los datos personales; si algo falla, deja todo como estaba.
+function restaurarCopia(d){
+const foto={};for(const k of CLAVES)foto[k]=localStorage.getItem(k);
+localStorage.setItem("copia_temporal",JSON.stringify(foto));
+const nuevo={biblioteca:JSON.stringify(d.biblioteca),favoritos:d.favoritos?JSON.stringify(d.favoritos):null,modo18:d.preferencias.modo18?"1":"0"};
+try{reponer(nuevo);for(const k of CLAVES)if(localStorage.getItem(k)!==nuevo[k])throw new Error("verificación")}
+catch(e){reponer(foto);localStorage.removeItem("copia_temporal");throw e}
+localStorage.removeItem("copia_temporal")}
+function recargarDatos(){LIB={v:1,migrada:false,pendientes:[],obras:{},historial:[]};libDeOtraVersion=false;leerBiblioteca();if(estadoCarga==="ok")ponerAlDia();pintar()}
+// Si la biblioteca cambia en otra pestaña, esta no debe pisarla con datos viejos.
+addEventListener("storage",e=>{if(e.key==="biblioteca")recargarDatos()});
+const avisoCopia=(t,mal)=>{$("copia-msg").textContent=t;$("copia-msg").className=mal?"mal":""};
+const diaHora=f=>new Date(f).toLocaleString("es-MX",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
+function fechaCopia(){let f=null;try{f=localStorage.getItem("copia_fecha")}catch{}
+$("copia-fecha").textContent=f&&Number.isFinite(Date.parse(f))?`Última copia exportada: ${diaHora(f)}.`:"Todavía no has creado una copia de seguridad."}
+fechaCopia();
+let copiaElegida=null,lectura=0;
+const cerrarResumen=()=>{copiaElegida=null;$("copia-resumen").hidden=true};
+$("exportar").onclick=()=>{cerrarResumen();try{
+const contenido=crearCopia(),h=new Date(),dos=n=>String(n).padStart(2,"0");
+const nombre=`ScansCap_Copia_de_seguridad_${h.getFullYear()}-${dos(h.getMonth()+1)}-${dos(h.getDate())}.json`;
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([contenido],{type:"application/json"}));a.download=nombre;document.body.append(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+try{localStorage.setItem("copia_fecha",h.toISOString())}catch{}fechaCopia();
+avisoCopia(`Copia creada: ${nombre}. Comprueba que esté en tus Descargas.`)}
+catch(e){avisoCopia("No se pudo crear la copia. "+(e.message||""),true)}};
+$("importar").onclick=()=>$("archivo").click();
+$("archivo").onchange=async()=>{const f=$("archivo").files[0],turno=++lectura;$("archivo").value="";if(!f)return;cerrarResumen();avisoCopia("");
+try{
+if(f.size>MAXIMO)throw new Error("El archivo es demasiado grande para ser una copia de ScansCap (máximo 5 MB).");
+let contenido;try{contenido=await f.text()}catch{throw new Error("No se pudo leer el archivo.")}
+if(turno!==lectura)return;
+const d=validarCopia(contenido),obras=Object.values(d.biblioteca.obras),pend=d.biblioteca.pendientes.length;
+copiaElegida=d;
+$("copia-datos").innerText=[`Copia del ${diaHora(d.exportado)}`,
+`Obras guardadas (favoritas ★): ${obras.length}`,`Con capítulo anotado: ${obras.filter(e=>"cap" in e).length}`,
+`Eventos de historial: ${d.biblioteca.historial.length}`,pend?`Favoritos antiguos por recuperar: ${pend}`:"",
+`Modo +18: ${d.preferencias.modo18?"encendido":"apagado"}`,"",
+`Reemplazará lo que tienes ahora (obras guardadas: ${Object.keys(LIB.obras).length}). No se mezclan.`,
+obras.length?"":"Atención: la copia no tiene obras; tu biblioteca quedará vacía."].filter((x,i)=>x||i===6).join("\n");
+$("copia-resumen").hidden=false}
+catch(e){avisoCopia(e.message||"No se pudo leer el archivo.",true)}};
+$("cancelar").onclick=()=>{cerrarResumen();avisoCopia("Importación cancelada. No se cambió nada.")};
+$("restaurar").onclick=()=>{const d=copiaElegida;if(!d)return;
+if(d.preferencias.modo18&&!$("x").checked&&!confirm("La copia tiene activado el modo +18. ¿Confirmas que eres mayor de 18 años?"))return;
+cerrarResumen();
+try{restaurarCopia(d)}catch{avisoCopia("No se pudo restaurar: el navegador no permitió guardar. Tus datos anteriores siguen igual; recarga la página.",true);return}
+modo18(d.preferencias.modo18);recargarDatos();avisoCopia(`Copia restaurada: ${Object.keys(LIB.obras).length} obras guardadas.`)};
 ruta();
 $("l").addEventListener("click",e=>{if(e.target.closest("[data-18]")){$("m18").click();return}
 if(e.target.closest("#bhist")){if(confirm("¿Borrar todo tu historial? Tu biblioteca no cambia.")){LIB.historial=[];guardar();pintar()}return}
