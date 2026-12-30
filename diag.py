@@ -1,21 +1,25 @@
-# Temporal: estructura de la portada de Ikigai (solo "/", permitida por robots.txt).
-import actualizar as a, re
+import actualizar as a, re, json, collections
 from bs4 import BeautifulSoup
-out=[]
-try:
-    h=a.descargar("https://visualikigai.cmpunjabrashancard.pk/")
-    s=BeautifulSoup(h,"html.parser")
-    out.append("largo %d"%len(h))
-    l=[x for x in s.select('a[href*="/series/"]')]
-    out.append("enlaces series %d, capitulos %d"%(len(l),len(s.select('a[href*="/capitulo/"]'))))
-    vistos=0
-    for x in s.select('a[href*="/capitulo/"]')[:1]+l[:1]+l[len(l)//2:len(l)//2+1]:
-        p=x
-        for i in range(3):
-            if p.parent and len(str(p.parent))<3500: p=p.parent
-        out.append("---- "+re.sub(r'\s(class|q:[a-z]+|on:[a-z]+)="[^"]*"','',str(p))[:2500])
-    for m in list(re.finditer(r"\+18|adult|mature|erotic",h,re.I))[:15]:
-        out.append("-- marca: "+h[max(0,m.start()-160):m.start()+120].replace("\n"," "))
-except Exception as e:
-    out.append("error %r"%e)
+h=a.descargar("https://visualikigai.cmpunjabrashancard.pk/")
+s=BeautifulSoup(h,"html.parser"); out=[]
+d=json.loads(s.select_one('script[type="qwik/json"]').string); o=d["objs"]
+def val(r,n=0):
+    if isinstance(r,str) and re.fullmatch(r"[0-9a-z]+!?~?\*?",r):
+        i=int(r.rstrip("!~*"),36)
+        if i<len(o):
+            v=o[i]
+            if isinstance(v,dict): return {k:val(x,n+1) for k,x in v.items()} if n<3 else "{..}"
+            if isinstance(v,list): return [val(x,n+1) for x in v[:4]] if n<3 else "[..]"
+            return v[:80] if isinstance(v,str) else v
+    return r
+formas=collections.Counter(tuple(sorted(v)) for v in o if isinstance(v,dict))
+for f,c in formas.most_common(30): out.append("%d %s"%(c,",".join(f)[:200]))
+vistos=set()
+for v in o:
+    if isinstance(v,dict) and ("slug" in v or "chapter_count" in v or "chapters" in v):
+        k=tuple(sorted(v))
+        if k in vistos: continue
+        vistos.add(k); out.append("EJ "+json.dumps({x:val(y,1) for x,y in v.items()},ensure_ascii=False)[:700])
+out.append("adulto: "+str([val(v.get("isAdultEnabled") or v.get("adultMode")) for v in o if isinstance(v,dict) and ("isAdultEnabled" in v or "adultMode" in v)]))
+for t in [x.get_text(" ",strip=True) for x in s.select("h2")]: out.append("H2 "+t)
 open("diag.txt","w").write("\n".join(out))
