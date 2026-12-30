@@ -86,7 +86,7 @@ header h1{margin:0;min-width:0;font-size:clamp(19px,6vw,30px)}
 #bien .pie{padding:12px 18px;border-top:1px solid var(--line)}#entrar{width:100%;padding:12px;font-size:15px}
 #ver{margin-top:10px}
 /* Negro AMOLED con vidrio y filas por scan */
-:root[data-theme="dark"]{--bg:#000;--card:#0a0a0d;--fg:#f4f4f5;--mut:#8b8b94;--line:rgb(255 255 255/.09);--acc:#f4f4f5;--on:#000;--a:#f59e0b;--b:#8b5cf6;--c:#ef4444;--e:#06b6d4}
+:root[data-theme="dark"]{--bg:#000;--card:#0a0a0d;--fg:#f4f4f5;--mut:#8b8b94;--line:rgb(255 255 255/.09);--acc:#f4f4f5;--on:#000;--a:#f59e0b;--b:#8b5cf6;--c:#ef4444;--e:#06b6d4;--s:#ec4899}
 body{font-family:Inter,system-ui,sans-serif;font-size:14px}
 h1,#bien h2,#bien h3,#ficha h2,.fh h2{font-family:"Space Grotesk",system-ui,sans-serif!important}
 #lista{max-width:1100px;padding-block:0 28px}
@@ -125,6 +125,8 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 #ficha .cuerpo{padding:0 16px 18px}#ficha h2{font-size:20px}
 #ficha .ir{background:#fff;color:#000}
 .aviso{background:rgb(255 255 255/.03)}#contacto{margin:0 0 12px;padding:8px 10px;font-size:12px;flex-wrap:nowrap}#contacto span{flex:1}#contacto a{font-size:12px;padding:6px 10px}.acc2 button{margin:0}#ficha .acc2{margin-bottom:10px}
+#mas{margin-top:24px}#mas h2{font:700 15px "Space Grotesk",system-ui,sans-serif;margin:0 0 4px}#mas p{font-size:12px;margin:0 0 10px}
+#mas a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none}#mas span{color:var(--mut);font-size:12px}
 </style>
 </head>
 <body>
@@ -139,6 +141,8 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 <span id="stats" hidden></span>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
 <div id="l"><div class="esq"></div></div><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
+<section id="mas"><h2>Más scans para descubrir</h2><p>Sus capítulos no se actualizan aquí. Visítalos en su web.</p>
+<a href="https://capibaratraductor.com/" target="_blank" rel="noopener"><b>Capibara Traductor</b><span>capibaratraductor.com ↗</span></a></section>
 <footer><p id="a"></p>
 <details id="info"><summary>Acerca de y aviso para scans</summary>
 <p>ScansCapCompilation avisa de capítulos nuevos y envía a los lectores a la web del scan que los publicó. Así cada scan recibe sus propias visitas.</p>
@@ -178,7 +182,7 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 <p><b>ScansCapCompilation</b><br>Un solo lugar. Diferentes fuentes. Una misma comunidad.</p>
 </div><div class="pie"><button type="button" id="entrar">Entrar a la web</button></div></dialog>
 <script>
-const K={Olympus:"--a",Raven:"--b",Ragna:"--c",MHScans:"--e"},$=i=>document.getElementById(i);
+const K={Olympus:"--a",Raven:"--b",Ragna:"--c",MHScans:"--e",Samurai:"--s"},$=i=>document.getElementById(i);
 // Enlace de invitación de Discord. Mientras esté vacío, no se muestra el contacto.
 const DISCORD="https://discord.gg/MRB3YmvEEE";
 // Última visita: la marca solo avanza si pasaron 30 minutos, para que recargar no borre las novedades.

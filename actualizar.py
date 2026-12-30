@@ -84,11 +84,35 @@ def mhscans(s):
             enlace = urllib.parse.unquote(enlace.split("redirect=")[1])
         yield titulo, texto(partes[0]), enlace, fecha(texto(partes[-1])), pago
 
+INFO = {}       # datos de la obra que ya vienen en la portada del scan
+
+def samurai(s):
+    # La portada trae los datos en "window.initial... = {...}".
+    for guion in s.find_all("script"):
+        t = guion.string or ""
+        if "seriesData" not in t:
+            continue
+        datos = json.JSONDecoder().raw_decode(t, t.index("{", t.index("window.initial")))[0]
+        for obra in datos.get("seriesData", []):
+            tipo = tipo_de(str(obra.get("type", "")))
+            if normal(str(obra.get("type", ""))) == "anime":   # son videos, no capítulos
+                continue
+            titulo, ficha = " ".join(obra["title"].split()), "/" + obra["slug"]
+            INFO[("Samurai", titulo)] = {
+                "generos": [g for g in [obra.get("genre"), *obra.get("tags", [])] if g],
+                "adulto": bool(obra.get("isAdult")), "tipo": tipo, "ficha": ficha,
+                "sinopsis": obra.get("synopsis") or "", "portada": f"/portadas/{obra['slug']}.jpg"}
+            for c in sorted(obra.get("chapters", []), key=lambda c: -float(c["chapterNumber"]))[:2]:
+                yield (titulo, str(c["chapterNumber"]), f"{ficha}/{c['slug']}",
+                       c.get("publishAt") or AHORA, bool(c.get("vipOnly")))
+        return
+
 SCANS = {
     "Olympus": ("https://olympusxyz.com/", olympus),
     "Raven": ("https://raventard.xyz/", raven),
     "Ragna": ("https://lector.ragnascan.xyz/index.php", ragna),
     "MHScans": ("https://mhscans.com/", mhscans),
+    "Samurai": ("https://samuraiscan.com/", samurai),
 }
 
 def descargar(url):
@@ -130,12 +154,15 @@ def leer_ficha(scan, html):
                 generos += [a.get_text(strip=True) for a in s.select('a[href^="/tag/"]') if normal(a.get_text()) in CONFIG["excluir"]]
                 portada = d.get("image") or portada
                 sinopsis = d.get("description", "")
-    sinopsis = " ".join(str(sinopsis).split())
-    if len(sinopsis) > 220:   # solo un extracto; el texto completo está en el scan
-        sinopsis = sinopsis[:220].rsplit(" ", 1)[0] + "…"
+    sinopsis = extracto(sinopsis)
     if not portada and not generos:
         raise ValueError("la ficha llegó vacía; se conservan los datos anteriores")
     return portada, generos, adulto, tipo, sinopsis
+
+def extracto(t):
+    """Solo un extracto; el texto completo está en el scan."""
+    t = " ".join(str(t).split())
+    return t[:220].rsplit(" ", 1)[0] + "…" if len(t) > 220 else t
 
 def clasificar(crudos):
     """Unifica nombres. Un género desconocido se muestra tal cual."""
@@ -204,6 +231,15 @@ def completar_series(lista, carpeta_prueba, caidos=()):
     for scan, titulo in dict.fromkeys((e["s"], e["t"]) for e in lista):
         clave = f"{scan}|{titulo}"
         d = series.get(clave, {"g": [], "i": "", "k": None, "a": False, "v": 0})
+        info = INFO.get((scan, titulo))
+        if info:
+            base = SCANS[scan][0]
+            g, k, a, x = clasificar(info["generos"])
+            d.update(g=g, k=info["tipo"] or k, a=a or info["adulto"], x=x, ver=2, v=int(AHORA),
+                     d=extracto(info["sinopsis"]), i=urljoin(base, info["portada"]),
+                     h=urljoin(base, info["ficha"]))
+            series[clave] = d
+            continue
         ficha = FICHAS.get((scan, titulo)) or d.get("h")
         portada = PORTADAS.get((scan, titulo))
         # Las portadas de Ragna caducan a las 6 horas.
