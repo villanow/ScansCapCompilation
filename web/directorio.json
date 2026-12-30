@@ -1,0 +1,5 @@
+[
+ {"nombre": "Capibara Traductor", "url": "https://capibaratraductor.com/", "nota": "Plataforma donde publican varios grupos de traducción.", "leer": false},
+ {"nombre": "Komiwa", "url": "https://www.komiwa.net/", "nota": "Lector de manga, manhwa y manhua con capítulos subidos por distintos grupos.", "leer": true},
+ {"nombre": "Imperio Manhwa", "url": "https://imperiomanhwa.com/", "nota": "Manhwa, manhua y manga en español, con traducciones propias. Tiene secciones +18.", "leer": true, "adulto": true}
+]

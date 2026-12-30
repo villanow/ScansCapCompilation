@@ -293,6 +293,22 @@ def completar_series(lista, carpeta_prueba, caidos=()):
     print("series:", len(series), "fichas visitadas:", visitas)
     return series
 
+def vistas_directorio():
+    """Imagen de vista previa (la que cada web publica para compartir). Solo lee la portada."""
+    archivo = RAIZ / "web" / "directorio.json"
+    sitios = json.loads(archivo.read_text())
+    for sitio in sitios:
+        if not sitio.get("leer") or "imagen" in sitio:
+            continue
+        try:
+            s = BeautifulSoup(descargar(sitio["url"]), "html.parser")
+            og = s.select_one('meta[property="og:image"], meta[name="twitter:image"]')
+            imagen = urljoin(sitio["url"], og["content"]) if og and og.get("content") else ""
+            sitio["imagen"] = imagen if imagen.startswith("https://") else ""
+        except Exception as error:
+            print(f"vista {sitio['nombre']}: {error}", file=sys.stderr)
+    archivo.write_text(json.dumps(sitios, ensure_ascii=False, indent=1) + "\n")
+
 def main(carpeta_prueba=None):
     archivo = RAIZ / "web" / "data.json"
     viejos = json.loads(archivo.read_text()) if archivo.exists() else []
@@ -330,6 +346,8 @@ def main(carpeta_prueba=None):
     series = completar_series(lista, carpeta_prueba, caidos)
     lista = [e for e in lista if not series.get(f"{e['s']}|{e['t']}", {}).get("x")]
     archivo.write_text(json.dumps(lista, ensure_ascii=False, indent=0))
+    if not carpeta_prueba:
+        vistas_directorio()
     (RAIZ / "web" / "estado.json").write_text(json.dumps({"hora": int(AHORA), "scans": estado}))
 
 if __name__ == "__main__":

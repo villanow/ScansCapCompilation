@@ -125,8 +125,13 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 #ficha .cuerpo{padding:0 16px 18px}#ficha h2{font-size:20px}
 #ficha .ir{background:#fff;color:#000}
 .aviso{background:rgb(255 255 255/.03)}#contacto{margin:0 0 12px;padding:8px 10px;font-size:12px;flex-wrap:nowrap}#contacto span{flex:1}#contacto a{font-size:12px;padding:6px 10px}.acc2 button{margin:0}#ficha .acc2{margin-bottom:10px}
-#mas{margin-top:24px}#mas h2{font:700 15px "Space Grotesk",system-ui,sans-serif;margin:0 0 4px}#mas p{font-size:12px;margin:0 0 10px}
-#mas a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--fg);text-decoration:none}#mas span{color:var(--mut);font-size:12px}
+#irdesc{display:block;width:100%;margin-top:20px;padding:12px;border-radius:12px;font-size:13px}
+#desc{max-width:1100px}#desc h2{font:700 20px "Space Grotesk",system-ui,sans-serif;margin:14px 0 4px}
+#sitios{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0}
+.sitio{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgb(255 255 255/.03);color:var(--fg);text-decoration:none}
+.vista{position:relative;aspect-ratio:1.9;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#27272a,#050507 75%);font:700 34px "Space Grotesk",sans-serif;color:#a1a1aa}
+.vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050507}
+.sitio div.dat{padding:10px 12px 12px}.sitio b{font-size:14px}.sitio p{font-size:12px;margin:4px 0 8px}.sitio small{color:var(--mut);font:11px ui-monospace,monospace;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -141,8 +146,7 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 <span id="stats" hidden></span>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
 <div id="l"><div class="esq"></div></div><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
-<section id="mas"><h2>Más scans para descubrir</h2><p>Sus capítulos no se actualizan aquí. Visítalos en su web.</p>
-<a href="https://capibaratraductor.com/" target="_blank" rel="noopener"><b>Capibara Traductor</b><span>capibaratraductor.com ↗</span></a></section>
+<button type="button" id="irdesc">Descubre más scans →</button>
 <footer><p id="a"></p>
 <details id="info"><summary>Acerca de y aviso para scans</summary>
 <p>ScansCapCompilation avisa de capítulos nuevos y envía a los lectores a la web del scan que los publicó. Así cada scan recibe sus propias visitas.</p>
@@ -150,6 +154,7 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 <p><b>¿Eres de un scan?</b> Si quieres corregir algo, sumarte o que quitemos tu web, <a id="dc2" href="https://github.com/villanow/ScansCapCompilation/issues" target="_blank" rel="noopener">escríbenos aquí</a>.</p>
 <p>Si puedes, apoya a los autores con las ediciones oficiales.</p></details><button type="button" id="ver">Ver mensaje de bienvenida</button></footer>
 </main>
+<main id="desc" hidden><button type="button" id="atras">← Volver</button><h2>Descubrir</h2><p>Más sitios de scans para visitar. Sus capítulos no se actualizan aquí.</p><div id="sitios"></div><p>¿Tienes un scan y quieres aparecer? <a id="dc4" style="color:var(--fg)" target="_blank" rel="noopener">Escríbenos en Discord</a>.</p></main>
 <main id="ficha" hidden></main>
 <dialog id="bien" aria-labelledby="bt"><div class="txt" tabindex="-1" autofocus>
 <h2 id="bt">🫂 ¡Bienvenido a ScansCapCompilation!</h2>
@@ -244,6 +249,8 @@ if(antes&&!n[antes])n[antes]=0;
 el.innerHTML=`<option value="">${esc(titulo)}</option>`+Object.keys(n).sort((a,b)=>a.localeCompare(b,"es")).map(v=>`<option value="${esc(v)}">${esc(v)} (${n[v]})</option>`).join("");el.value=antes}
 let scroll=0,enFicha=false;
 function ruta(){
+const enDesc=location.hash==="#descubrir";if(enDesc&&$("desc").hidden)scrollTo(0,0);
+$("desc").hidden=!enDesc;$("lista").hidden=enDesc;
 const o=T.find(x=>"#"+x.id===location.hash),F=$("ficha");
 if(!o){F.hidden=true;document.body.style.overflow="";return}
 document.body.style.overflow="hidden";
@@ -291,7 +298,7 @@ const limpiarFiltros=()=>{soloNov=false;soloFav=false;$("vf").setAttribute("aria
 ["Todos",...Object.keys(K)].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n==s);b.onclick=()=>{s=n;marcarScan();reiniciar()};$("f").append(b)});
 $("dens").onclick=()=>{const n=document.body.classList.toggle("normal");$("dens").textContent=n?"Grande":"Compacto"};
 $("novb").onclick=()=>{soloNov=!soloNov;if(soloNov){soloFav=false;$("vf").setAttribute("aria-pressed",false);$("q").value="";$("g").value="";$("k").value=""}reiniciar()};
-if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=DISCORD;$("dc2").textContent="escríbenos en Discord";$("contacto").hidden=false}
+if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=$("dc4").href=DISCORD;$("dc2").textContent="escríbenos en Discord";$("contacto").hidden=false}
 const bienvenida=()=>{const d=$("bien");if(d.showModal){d.showModal();d.querySelector(".txt").scrollTop=0}};
 $("entrar").onclick=()=>$("bien").close();$("ver").onclick=bienvenida;
 $("bien").addEventListener("close",()=>{try{localStorage.setItem("bienvenida","1")}catch{}});
@@ -301,6 +308,11 @@ if(!yaVista)bienvenida();
 const modo18=v=>{$("x").checked=v;$("m18").setAttribute("aria-pressed",v)};
 try{modo18(localStorage.getItem("modo18")==="1")}catch{}
 $("m18").onclick=()=>{const v=!$("x").checked;if(v&&!confirm("El modo +18 muestra contenido para adultos. ¿Confirmas que eres mayor de 18 años?"))return;modo18(v);try{localStorage.setItem("modo18",v?"1":"0")}catch{}reiniciar()};
+$("irdesc").onclick=()=>{location.hash="descubrir"};$("atras").onclick=()=>{location.hash=""};
+{const b=document.createElement("button");b.type="button";b.textContent="Descubrir →";b.onclick=()=>{location.hash="descubrir"};$("f").append(b)}
+fetch("directorio.json?t="+Date.now()).then(r=>r.json()).then(l=>{$("sitios").innerHTML=l.map(x=>{const u=urlSegura(x.url),img=urlSegura(x.imagen);if(!u)return"";
+return`<a class="sitio" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><div class="vista">${esc(x.nombre.split(" ").map(w=>w[0]).join("").slice(0,2))}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><div class="dat"><b>${esc(x.nombre)}${x.adulto?" · +18":""}</b><p>${esc(x.nota)}</p><small>${esc(new URL(u).hostname.replace(/^www\./,""))} ↗</small></div></a>`}).join("")}).catch(()=>{$("sitios").textContent="No se pudo cargar la lista. Recarga la página."});
+ruta();
 $("vf").onclick=()=>{soloFav=!soloFav;$("vf").setAttribute("aria-pressed",soloFav);reiniciar()};
 $("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");const v=e.target.closest("[data-scan]");if(v){s=v.dataset.scan;marcarScan();reiniciar();scrollTo(0,0);return}if(!b)return;const o=T.find(x=>x.id===b.dataset.fav);if(o){alternar(o);pintar()}});
 // Al volver de leer, se actualiza la etiqueta "Nuevo".
