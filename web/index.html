@@ -126,7 +126,7 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 #ficha .ir{background:#fff;color:#000}
 .aviso{background:rgb(255 255 255/.03)}#contacto{margin:0 0 12px;padding:8px 10px;font-size:12px;flex-wrap:nowrap}#contacto span{flex:1}#contacto a{font-size:12px;padding:6px 10px}.acc2 button{margin:0}#ficha .acc2{margin-bottom:10px}
 #irdesc{display:block;width:100%;margin-top:20px;padding:12px;border-radius:12px;font-size:13px}
-#desc{max-width:1100px}#desc h2{font:700 20px "Space Grotesk",system-ui,sans-serif;margin:14px 0 4px}
+#desc,#copias{max-width:1100px}#copias{max-width:520px}#copias h2{font:700 20px "Space Grotesk",system-ui,sans-serif;margin:14px 0 12px}#desc h2{font:700 20px "Space Grotesk",system-ui,sans-serif;margin:14px 0 4px}
 #sitios{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0}
 .sitio{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgb(255 255 255/.03);color:var(--fg);text-decoration:none}
 .vista{position:relative;aspect-ratio:1.9;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top,#27272a,#050507 75%);font:700 34px "Space Grotesk",sans-serif;color:#a1a1aa}
@@ -152,6 +152,7 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .cifras div{border:1px solid var(--line);border-radius:10px;padding:8px;font-size:11px;color:var(--mut)}.cifras b{display:block;font-size:18px;color:var(--fg)}
 #l .hist{display:block;margin:8px 0;font-size:12px;width:auto}#l .hist li{display:block;width:auto;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:var(--mut);line-height:1.5}#l .hist b{display:inline;color:var(--fg);font-weight:500}
 .panel p{margin:6px 0;font-size:12px}#copia .acc2{margin:8px 0}#copia .acc2 button{min-height:40px}#copia-msg:empty{display:none}#copia-msg.mal{color:#fca5a5}#copia-resumen{border-top:1px solid var(--line);padding-top:6px}
+@media (max-width:370px){#barra{left:8px;right:8px}#barra button,#barra button[aria-pressed="true"],#barra #vf[aria-pressed="true"]{font-size:10px;padding-inline:0}}
 </style>
 </head>
 <body>
@@ -163,14 +164,6 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <div class="bar"><input type="checkbox" id="x" hidden><button type="button" id="m18" aria-pressed="false">Modo +18</button><button type="button" id="dens">Portadas pequeñas</button><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
 <span id="stats" hidden></span>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
-<details class="panel" id="copia" hidden><summary>Copia de seguridad</summary>
-<p>Tus datos se guardan solo en este navegador. Puedes perderlos si borras los datos del navegador, cambias de dispositivo o lo desinstalas.</p>
-<p id="copia-fecha"></p>
-<div class="acc2"><button type="button" id="exportar">Exportar copia de seguridad</button><button type="button" id="importar">Importar copia de seguridad</button></div>
-<input type="file" id="archivo" accept=".json,application/json" hidden>
-<p id="copia-msg" role="status"></p>
-<div id="copia-resumen" hidden><p id="copia-datos"></p><div class="acc2"><button type="button" id="restaurar">Reemplazar mis datos</button><button type="button" id="cancelar">Cancelar</button></div></div>
-<p>Exportar crea un archivo: guárdalo en un lugar seguro. No se sube a ningún servidor.</p></details>
 <div id="l"><div class="esq"></div></div><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
 <footer><p id="a"></p>
 <details id="info"><summary>Acerca de y aviso para scans</summary>
@@ -180,8 +173,16 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <p>Si puedes, apoya a los autores con las ediciones oficiales.</p></details><button type="button" id="ver">Ver mensaje de bienvenida</button></footer>
 </main>
 <main id="desc" hidden><button type="button" id="atras">← Volver</button><h2>Descubrir</h2><p>Más sitios de scans para visitar. Sus capítulos no se actualizan aquí.</p><div id="sitios"></div><p>¿Tienes un scan y quieres aparecer? <a id="dc4" style="color:var(--fg)" target="_blank" rel="noopener">Escríbenos en Discord</a>.</p></main>
+<main id="copias" hidden><button type="button" id="atras2">← Volver</button><h2>Copia de seguridad</h2><div class="panel" id="copia">
+<p>Tus datos se guardan solo en este navegador. Puedes perderlos si borras los datos del navegador, cambias de dispositivo o lo desinstalas.</p>
+<p id="copia-fecha"></p>
+<div class="acc2"><button type="button" id="exportar">Exportar copia de seguridad</button><button type="button" id="importar">Importar copia de seguridad</button></div>
+<input type="file" id="archivo" accept=".json,application/json" hidden>
+<p id="copia-msg" role="status"></p>
+<div id="copia-resumen" hidden><p id="copia-datos"></p><div class="acc2"><button type="button" id="restaurar">Reemplazar mis datos</button><button type="button" id="cancelar">Cancelar</button></div></div>
+<p>Exportar crea un archivo: guárdalo en un lugar seguro. No se sube a ningún servidor.</p></div></main>
 <main id="ficha" hidden></main>
-<nav id="barra" aria-label="Secciones"><button type="button" id="ini" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Inicio</span></button><button type="button" id="novb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9M10 21h4"/></svg><span>Novedades</span><em id="novn" hidden></em></button><button type="button" id="vf" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v16M14.5 5l5 14.5"/></svg><span>Biblioteca</span></button><button type="button" id="bdes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Descubrir</span></button></nav>
+<nav id="barra" aria-label="Secciones"><button type="button" id="ini" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Inicio</span></button><button type="button" id="novb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9M10 21h4"/></svg><span>Novedades</span><em id="novn" hidden></em></button><button type="button" id="vf" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v16M14.5 5l5 14.5"/></svg><span>Biblioteca</span></button><button type="button" id="bdes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Descubrir</span></button><button type="button" id="bcop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg><span>Copia</span></button></nav>
 <dialog id="bien" aria-labelledby="bt"><div class="txt" tabindex="-1" autofocus>
 <h2 id="bt">🫂 ¡Bienvenido a ScansCapCompilation!</h2>
 <p><b>Un solo lugar. Diferentes fuentes. Una misma comunidad.</b></p>
@@ -309,15 +310,16 @@ if(soloLib)return Object.keys(LIB.obras).map(buscar).filter(o=>s=="Todos"||o.s==
 return T.filter(o=>(s=="Todos"||o.s===s)&&($("x").checked||!o.a))}
 const delDia=o=>Date.now()/1000-o.f<86400;
 function novedades(){const n=base().filter(nuevosDe).length;$("novn").hidden=!n;$("novn").textContent=n>99?"99+":n;return n}
-function marcarBarra(){const d=location.hash==="#descubrir";
-for(const [id,on] of [["ini",!d&&!soloNov&&!soloLib],["novb",!d&&soloNov],["vf",!d&&soloLib],["bdes",d]])$(id).setAttribute("aria-pressed",on)}
+function marcarBarra(){const d=location.hash==="#descubrir",c=location.hash==="#copia";
+for(const [id,on] of [["ini",!d&&!c&&!soloNov&&!soloLib],["novb",!d&&!c&&soloNov],["vf",!d&&!c&&soloLib],["bdes",d],["bcop",c]])$(id).setAttribute("aria-pressed",on)}
 function opciones(el,titulo,valores){const antes=el.value,n=Object.create(null);valores.forEach(v=>n[v]=(n[v]||0)+1);
 if(antes&&!n[antes])n[antes]=0;
 el.innerHTML=`<option value="">${esc(titulo)}</option>`+Object.keys(n).sort((a,b)=>a.localeCompare(b,"es")).map(v=>`<option value="${esc(v)}">${esc(v)} (${n[v]})</option>`).join("");el.value=antes}
 let scroll=0,enFicha=false;
 function ruta(){
 const enDesc=location.hash==="#descubrir";if(enDesc&&$("desc").hidden)scrollTo(0,0);
-$("desc").hidden=!enDesc;$("lista").hidden=enDesc;marcarBarra();
+const enCopia=location.hash==="#copia";if(enCopia&&$("copias").hidden){scrollTo(0,0);cerrarResumen();avisoCopia("")}
+$("desc").hidden=!enDesc;$("copias").hidden=!enCopia;$("lista").hidden=enDesc||enCopia;marcarBarra();
 // Enlaces compartidos antes de separar las obras por scan.
 if(location.hash.startsWith("#obra-")){const v=T.find(x=>titulo(x.t)===location.hash.slice(6));if(v)history.replaceState(null,"","#"+v.id)}
 const o=location.hash.length>1?buscar(location.hash.slice(1)):null,F=$("ficha");
@@ -340,7 +342,6 @@ addEventListener("hashchange",ruta);
 $("bf").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;$("bf").setAttribute("aria-expanded",!p.hidden)};
 function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloNov||soloLib||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value);$("r").disabled=estadoCarga!=="ok"||!hay}
 function pintar(){
-$("copia").hidden=!soloLib;
 if(estadoCarga==="error"){$("l").innerHTML="";$("cnt").textContent="";$("v").hidden=false;$("v").textContent="No se pudieron cargar los datos. Recarga la página.";$("m").hidden=true;actualizarBtnLimpiar();return}
 const hayNuevas=novedades();marcarBarra();
 const b=soloNov?base().filter(hayNuevas?nuevosDe:delDia):base();
@@ -390,6 +391,7 @@ const ir=(nov,fav)=>{soloNov=nov;soloLib=fav;if(location.hash){location.hash=""}
 $("ini").onclick=()=>{s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";ir(false,false)};
 $("novb").onclick=()=>ir(true,false);$("vf").onclick=()=>ir(false,true);
 $("bdes").onclick=()=>{location.hash="descubrir";scrollTo(0,0)};
+$("bcop").onclick=()=>{location.hash="copia";scrollTo(0,0)};$("atras2").onclick=()=>{location.hash=""};
 if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=$("dc4").href=DISCORD;$("dc2").textContent="escríbenos en Discord"}
 const bienvenida=()=>{const d=$("bien");if(d.showModal){d.showModal();d.querySelector(".txt").scrollTop=0}};
 $("entrar").onclick=()=>$("bien").close();$("ver").onclick=bienvenida;
