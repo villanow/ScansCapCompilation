@@ -2,7 +2,7 @@ name: Actualizar capitulos
 on:
   workflow_dispatch:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "3,13,23,33,43,53 * * * *"
   push:
     branches: [main]
 permissions:
