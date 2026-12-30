@@ -1,6 +1,6 @@
 """Lee los capítulos nuevos de cada scan y los guarda en web/data.json.
 No copia capítulos. De las portadas solo guarda la dirección de la imagen en el scan."""
-import json, re, sys, time, unicodedata, urllib.parse, urllib.request
+import hashlib, json, re, sys, time, unicodedata, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -251,6 +251,34 @@ def biblioteca(carpeta_prueba, caidos=()):
         except Exception as error:
             print(f"biblioteca {scan}: {error}", file=sys.stderr)
 
+def clave_enlace(scan, enlace):
+    """Parte del enlace que identifica a la obra dentro de su scan."""
+    if not enlace:
+        return ""
+    u = urlparse(enlace)
+    if scan == "Ragna":
+        m = re.search(r"\bid=(\d+)", u.query)
+        return m[1] if m else ""
+    ultimo = u.path.rstrip("/").split("/")[-1]
+    return re.sub(r"-\d{8}-\d+$", "", ultimo) if scan == "Olympus" else ultimo
+
+def asignar_ids(series):
+    """Identificador fijo por obra y scan. Se crea una vez y no se vuelve a calcular.
+    Si un scan cambia el título pero no el enlace, la obra conserva su identificador."""
+    conocidos = {}
+    for clave, d in series.items():
+        scan = clave.split("|")[0]
+        if d.get("id") and clave_enlace(scan, d.get("h")):
+            conocidos[(scan, clave_enlace(scan, d.get("h")))] = d["id"]
+    for clave, d in series.items():
+        if d.get("id"):
+            continue
+        scan = clave.split("|")[0]
+        e = clave_enlace(scan, d.get("h"))
+        d["id"] = (e and conocidos.get((scan, e))) or f"{scan.lower()}-{hashlib.sha1(clave.encode()).hexdigest()[:10]}"
+        if e:
+            conocidos[(scan, e)] = d["id"]
+
 def completar_series(lista, carpeta_prueba, caidos=()):
     archivo = RAIZ / "web" / "series.json"
     series = json.loads(archivo.read_text()) if archivo.exists() else {}
@@ -291,6 +319,7 @@ def completar_series(lista, carpeta_prueba, caidos=()):
         d["k"] = TIPOS.get((scan, titulo)) or d["k"]
         d["g"] = clasificar(d["g"])[0]   # aplica cambios de generos.json
         series[clave] = d
+    asignar_ids(series)
     archivo.write_text(json.dumps(series, ensure_ascii=False, indent=0))
     print("series:", len(series), "fichas visitadas:", visitas)
     return series
