@@ -357,8 +357,9 @@ if(limpio18&&!$("x").checked)$("l").insertAdjacentHTML("beforeend",Object.keys(K
 if(limpio18){const mias=Object.keys(LIB.obras).map(buscar).filter(o=>(s=="Todos"||o.s===s)&&($("x").checked||!o.a));
 const seguir=mias.filter(o=>guardada(o.id).estado==="Leyendo").sort((a,b)=>(guardada(b.id).modificada||0)-(guardada(a.id).modificada||0));
 const nuevas=mias.filter(o=>esNuevo(o)&&!seguir.includes(o));
+const porver=mias.filter(o=>guardada(o.id).estado==="Por comenzar"&&!nuevas.includes(o));
 const fila=(t,l,modo)=>l.length?`<section style="--k:var(--acc)"><div class="fh"><h2>${t}</h2><span class="n">${l.length}</span></div><div class="pista">${l.slice(0,15).map(o=>tarjeta(o,modo)).join("")}</div></section>`:"";
-$("l").insertAdjacentHTML("afterbegin",fila("Continuar leyendo",seguir,"seguir")+fila("Nuevo en tu biblioteca",nuevas,"nuevo"))}}
+$("l").insertAdjacentHTML("afterbegin",fila("Continuar leyendo",seguir,"seguir")+fila("Nuevo en tu biblioteca",nuevas,"nuevo")+fila("Por comenzar",porver))}}
 const obras=`${x.length} ${x.length===1?"obra":"obras"}`;
 $("stats").hidden=false;$("stats").textContent=soloLib?`Tu biblioteca • ${obras} • se guarda solo en este teléfono`:(soloNov?(hayNuevas?"Desde tu última visita • ":"Últimas 24 horas • "):"")+`${obras} • ${grupos.length} ${grupos.length===1?"scan":"scans"}`;
 $("cnt").textContent="";
