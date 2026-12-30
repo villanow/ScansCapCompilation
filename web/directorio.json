@@ -10,7 +10,8 @@
   "url": "https://www.komiwa.net/",
   "nota": "Lector de manga, manhwa y manhua con capítulos subidos por distintos grupos.",
   "leer": true,
-  "imagen": "https://www.komiwa.net/opengraph-image"
+  "imagen": "https://www.komiwa.net/opengraph-image",
+  "icono": "https://www.komiwa.net/apple-touch-icon.png"
  },
  {
   "nombre": "Imperio Manhwa",
@@ -18,6 +19,7 @@
   "nota": "Manhwa, manhua y manga en español, con traducciones propias. Tiene secciones +18.",
   "leer": true,
   "adulto": true,
-  "imagen": "https://imperiomanhwa.com/brand/imperio-manhwa/icon-512.png"
+  "imagen": "https://imperiomanhwa.com/brand/imperio-manhwa/icon-512.png",
+  "icono": "https://imperiomanhwa.com/brand/imperio-manhwa/apple-touch-icon.png"
  }
 ]
