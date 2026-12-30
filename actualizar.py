@@ -351,50 +351,12 @@ def vistas_directorio():
             print(f"vista {sitio['nombre']}: {error}", file=sys.stderr)
     archivo.write_text(json.dumps(sitios, ensure_ascii=False, indent=1) + "\n")
 
-MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
-
-def capitulos_ragna(html, ficha):
-    """Todos los capítulos de la página de una serie: (número, enlace, fecha)."""
-    for a in BeautifulSoup(html, "html.parser").select('a[href*="capitulo"]'):
-        t = texto(a)
-        num = re.search(r"cap[ií]tulo\s+(\d+(\.\d+)?)", t, re.I)
-        f = re.search(r"(\d{1,2})\s+([a-z]+),?\s+(\d{4})", normal(t + " " + texto(a.parent)))
-        if not num or not f or f[2] not in MESES:
-            continue
-        dia = datetime(int(f[3]), MESES.index(f[2]) + 1, int(f[1]), 12, tzinfo=timezone(timedelta(hours=-6)))
-        yield re.sub(r"\.0+$", "", num[1]), urljoin(ficha, a["href"]), min(dia.timestamp(), AHORA)
-
-def hay_hueco(numeros):
-    """¿Falta algún número entero entre los capítulos más nuevos?"""
-    n = sorted({int(float(x)) for x in numeros}, reverse=True)[:8]
-    return any(a - b > 1 for a, b in zip(n, n[1:]))
-
-def repasar_ragna(todos, nuevas):
-    """La portada solo enseña 3 capítulos por serie: se completa con la página de la serie."""
-    visitas = 0
-    for (scan, titulo), ficha in list(FICHAS.items()):
-        if scan != "Ragna" or visitas >= 15:
-            continue
-        numeros = [c for s, t, c in todos if s == scan and t == titulo]
-        if not numeros or not (titulo in nuevas or hay_hueco(numeros)):
-            continue
-        visitas += 1
-        base = SCANS[scan][0]
-        ficha = urljoin(base, ficha)
-        try:
-            for c, enlace, ts in capitulos_ragna(descargar(ficha), ficha):
-                if (scan, titulo, c) not in todos and AHORA - ts < 30 * 86400 and urlparse(enlace).netloc == urlparse(base).netloc:
-                    todos[(scan, titulo, c)] = {"s": scan, "t": titulo, "c": c, "u": enlace, "f": int(ts), "p": False}
-        except Exception as error:
-            print(f"repaso {titulo}: {error}", file=sys.stderr)
-        time.sleep(1)
-    print("Ragna: series repasadas:", visitas)
 
 def main(carpeta_prueba=None):
     archivo = RAIZ / "web" / "data.json"
     viejos = json.loads(archivo.read_text()) if archivo.exists() else []
     todos = {(e["s"], e["t"], e["c"]): e for e in viejos}
-    estado, nuevas = {}, set()
+    estado = {}
     ruta_iconos = RAIZ / "web" / "iconos.json"
     iconos = json.loads(ruta_iconos.read_text()) if ruta_iconos.exists() else {}
     for nombre, (url, leer) in SCANS.items():
@@ -414,8 +376,6 @@ def main(carpeta_prueba=None):
                 c = re.sub(r"\.0+$", "", num[0])
                 clave = (nombre, titulo, c)
                 previo = todos.get(clave)
-                if nombre == "Ragna" and not previo:
-                    nuevas.add(titulo)
                 # La fecha se fija la primera vez que se ve el capítulo.
                 todos[clave] = {"s": nombre, "t": titulo, "c": c, "u": enlace,
                                 "f": previo["f"] if previo else int(ts), "p": pago}
@@ -425,8 +385,6 @@ def main(carpeta_prueba=None):
             print(f"{nombre}: {error}", file=sys.stderr)
             estado[nombre] = 0
     print(estado)
-    if estado.get("Ragna") and not carpeta_prueba:
-        repasar_ragna(todos, nuevas)
     if not any(estado.values()):
         sys.exit("No se pudo leer ninguna web")
     lista = sorted(todos.values(), key=lambda e: (-e["f"], e["s"], e["t"]))[:3000]

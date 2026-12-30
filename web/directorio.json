@@ -18,10 +18,9 @@
   "nombre": "Imperio Manhwa",
   "url": "https://imperiomanhwa.com/",
   "nota": "Manhwa, manhua y manga en español, con traducciones propias. Tiene secciones +18.",
-  "leer": true,
+  "leer": false,
   "adulto": true,
   "imagen": "https://imperiomanhwa.com/brand/imperio-manhwa/icon-512.png",
-  "icono": "https://imperiomanhwa.com/brand/imperio-manhwa/apple-touch-icon.png",
-  "vista": "vistas/imperio-manhwa.jpg"
+  "icono": "https://imperiomanhwa.com/brand/imperio-manhwa/apple-touch-icon.png"
  }
 ]
