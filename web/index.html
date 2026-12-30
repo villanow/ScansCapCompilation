@@ -134,21 +134,26 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 .sitio div.dat{padding:10px 12px 12px}.sitio b{font-size:14px}.sitio p{font-size:12px;margin:4px 0 8px}.sitio small{color:var(--mut);font:11px ui-monospace,monospace;overflow-wrap:anywhere}
 .ico{position:relative;overflow:hidden}.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a0a0d}
 .mini{width:16px;height:16px;border-radius:4px;object-fit:contain;vertical-align:-3px;margin-right:6px}
+.disc{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid rgb(129 140 248/.5);color:#c7d2fe;text-decoration:none;flex:none}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#barra{position:fixed;z-index:10;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;display:flex;gap:4px;overflow:visible;padding:6px;border-radius:99px;background:rgb(30 30 34/.68);border:1px solid rgb(255 255 255/.16);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 10px 30px rgb(0 0 0/.6),inset 0 1px 0 rgb(255 255 255/.08)}
+#barra button,#barra button[aria-pressed="true"],#barra #vf[aria-pressed="true"]{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:0;border-radius:99px;background:none;color:#a1a1aa;font-size:11px}
+#barra button[aria-pressed="true"],#barra #vf[aria-pressed="true"]{background:rgb(255 255 255/.14);color:#fff}
+#barra svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#barra em{position:absolute;top:3px;left:calc(50% + 5px);font:700 9px Inter,sans-serif;font-style:normal;background:#fff;color:#000;border-radius:99px;padding:1px 5px}
+.vista{aspect-ratio:1.6}.vista img.cap-web{object-fit:cover;object-position:top}
 </style>
 </head>
 <body>
 <main id="lista">
-<div class="top"><header><img src="icono-192.png" alt=""><h1>ScansCap<span>Compilation</span></h1><button type="button" id="dens">Compacto</button></header>
-<div class="fila"><input id="q" type="search" placeholder="Buscar obra..." aria-label="Buscar obra"><button type="button" id="vf" aria-pressed="false" aria-label="Ver solo favoritos">★</button><button type="button" id="m18" aria-pressed="false" aria-label="Modo +18">+18</button><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
+<div class="top"><header><img src="icono-192.png" alt=""><h1>ScansCap<span>Compilation</span></h1><a id="dc" class="disc" target="_blank" rel="noopener" aria-label="Contacto por Discord">Discord</a></header>
+<div class="fila"><input id="q" type="search" placeholder="Buscar obra..." aria-label="Buscar obra"><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
 <nav id="f"></nav></div>
-<div class="aviso" id="contacto" hidden><span>¿Dudas, sugerencias o eres de un scan?</span><a id="dc" target="_blank" rel="noopener">Escríbeme en Discord</a></div>
 <div id="panel" hidden><div class="sel"><select id="o" aria-label="Orden"><option value="">Más recientes</option><option value="az">Nombre (A-Z)</option></select><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
-<div class="bar"><input type="checkbox" id="x" hidden><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
-<div class="aviso" id="nov" hidden><span id="novt" role="status"></span><button type="button" id="novb" aria-pressed="false">Ver novedades</button></div>
+<div class="bar"><input type="checkbox" id="x" hidden><button type="button" id="m18" aria-pressed="false">Modo +18</button><button type="button" id="dens">Portadas pequeñas</button><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
 <span id="stats" hidden></span>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
 <div id="l"><div class="esq"></div></div><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
-<button type="button" id="irdesc">Descubre más scans →</button>
 <footer><p id="a"></p>
 <details id="info"><summary>Acerca de y aviso para scans</summary>
 <p>ScansCapCompilation avisa de capítulos nuevos y envía a los lectores a la web del scan que los publicó. Así cada scan recibe sus propias visitas.</p>
@@ -158,6 +163,7 @@ button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;c
 </main>
 <main id="desc" hidden><button type="button" id="atras">← Volver</button><h2>Descubrir</h2><p>Más sitios de scans para visitar. Sus capítulos no se actualizan aquí.</p><div id="sitios"></div><p>¿Tienes un scan y quieres aparecer? <a id="dc4" style="color:var(--fg)" target="_blank" rel="noopener">Escríbenos en Discord</a>.</p></main>
 <main id="ficha" hidden></main>
+<nav id="barra" aria-label="Secciones"><button type="button" id="ini" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Inicio</span></button><button type="button" id="novb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9M10 21h4"/></svg><span>Novedades</span><em id="novn" hidden></em></button><button type="button" id="vf" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg><span>Favoritos</span></button><button type="button" id="bdes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Descubrir</span></button></nav>
 <dialog id="bien" aria-labelledby="bt"><div class="txt" tabindex="-1" autofocus>
 <h2 id="bt">🫂 ¡Bienvenido a ScansCapCompilation!</h2>
 <p><b>Un solo lugar. Diferentes fuentes. Una misma comunidad.</b></p>
@@ -244,17 +250,17 @@ const estrella=o=>`<button type="button" class="est" data-fav="${esc(o.id)}" ari
 function base(){
 if(soloFav)return T.filter(o=>FAV[o.id]&&(s=="Todos"||o.fuentes.has(s)));
 return T.filter(o=>(s=="Todos"||o.fuentes.has(s))&&($("x").checked||!o.a))}
-function novedades(){const l=T.filter(o=>(s=="Todos"||o.fuentes.has(s))&&($("x").checked||!o.a)&&nuevosDe(o));
-const n=l.reduce((t,o)=>t+nuevosDe(o),0);if(!n)soloNov=false;
-$("nov").hidden=!n;$("novt").textContent=n?`Desde tu última visita: ${n} ${n===1?"capítulo nuevo":"capítulos nuevos"} en ${l.length} ${l.length===1?"obra":"obras"}.`:"";
-$("novb").textContent=soloNov?"Ver todo":"Ver novedades";$("novb").setAttribute("aria-pressed",soloNov)}
+const delDia=o=>Date.now()/1000-o.f<86400;
+function novedades(){const n=base().filter(nuevosDe).length;$("novn").hidden=!n;$("novn").textContent=n>99?"99+":n;return n}
+function marcarBarra(){const d=location.hash==="#descubrir";
+for(const [id,on] of [["ini",!d&&!soloNov&&!soloFav],["novb",!d&&soloNov],["vf",!d&&soloFav],["bdes",d]])$(id).setAttribute("aria-pressed",on)}
 function opciones(el,titulo,valores){const antes=el.value,n=Object.create(null);valores.forEach(v=>n[v]=(n[v]||0)+1);
 if(antes&&!n[antes])n[antes]=0;
 el.innerHTML=`<option value="">${esc(titulo)}</option>`+Object.keys(n).sort((a,b)=>a.localeCompare(b,"es")).map(v=>`<option value="${esc(v)}">${esc(v)} (${n[v]})</option>`).join("");el.value=antes}
 let scroll=0,enFicha=false;
 function ruta(){
 const enDesc=location.hash==="#descubrir";if(enDesc&&$("desc").hidden)scrollTo(0,0);
-$("desc").hidden=!enDesc;$("lista").hidden=enDesc;
+$("desc").hidden=!enDesc;$("lista").hidden=enDesc;marcarBarra();
 const o=T.find(x=>"#"+x.id===location.hash),F=$("ficha");
 if(!o){F.hidden=true;document.body.style.overflow="";return}
 document.body.style.overflow="hidden";
@@ -276,8 +282,8 @@ $("bf").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;$("bf").setAttribute(
 function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloNov||soloFav||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value);$("r").disabled=estadoCarga!=="ok"||!hay}
 function pintar(){
 if(estadoCarga==="error"){$("l").innerHTML="";$("cnt").textContent="";$("v").hidden=false;$("v").textContent="No se pudieron cargar los datos. Recarga la página.";$("m").hidden=true;actualizarBtnLimpiar();return}
-novedades();
-const b=soloNov?base().filter(nuevosDe):base();
+const hayNuevas=novedades();marcarBarra();
+const b=soloNov?base().filter(hayNuevas?nuevosDe:delDia):base();
 opciones($("g"),"Todos los géneros",b.flatMap(o=>o.g.length?o.g:["Sin género"]));
 opciones($("k"),"Todo tipo",b.map(o=>o.k||"Sin tipo"));
 const q=limpio($("q").value),g=$("g").value,k=$("k").value;
@@ -289,7 +295,7 @@ const scans=(s=="Todos"?Object.keys(K):[s]).map(n=>({n,l:x.filter(o=>o.fuentes.h
 $("l").innerHTML=scans.map(({n,l})=>{let dom="",web="";const u=urlSegura(l[0].fuentes.get(n).caps[0].u);if(u){const p=new URL(u);dom=p.hostname.replace(/^www\./,"");web=p.origin}
 const uno=s!="Todos",ver=l.slice(0,uno?tope:15);
 return`<section style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div><div class="${uno?"malla":"pista"}">${ver.map(o=>tarjeta(o,n)).join("")}</div></section>`}).join("");
-$("stats").hidden=false;$("stats").textContent=`${x.length} ${x.length===1?"obra":"obras"} • ${scans.length} ${scans.length===1?"scan":"scans"}`;
+$("stats").hidden=false;$("stats").textContent=(soloNov?(hayNuevas?"Desde tu última visita • ":"Últimas 24 horas • "):soloFav?"Tus favoritos • ":"")+`${x.length} ${x.length===1?"obra":"obras"} • ${scans.length} ${scans.length===1?"scan":"scans"}`;
 const total=T.length;
 $("cnt").textContent="";
 $("v").hidden=x.length>0;
@@ -298,11 +304,14 @@ $("m").hidden=s=="Todos"||x.length<=tope;
 actualizarBtnLimpiar()}
 const reiniciar=()=>{tope=30;pintar()};
 const marcarScan=()=>{[...$("f").children].forEach(c=>c.setAttribute("aria-pressed",c.textContent===s))};
-const limpiarFiltros=()=>{soloNov=false;soloFav=false;$("vf").setAttribute("aria-pressed",false);s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";reiniciar()};
+const limpiarFiltros=()=>{soloNov=false;soloFav=false;s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";reiniciar()};
 ["Todos",...Object.keys(K)].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n==s);b.onclick=()=>{s=n;marcarScan();reiniciar()};$("f").append(b)});
-$("dens").onclick=()=>{const n=document.body.classList.toggle("normal");$("dens").textContent=n?"Grande":"Compacto"};
-$("novb").onclick=()=>{soloNov=!soloNov;if(soloNov){soloFav=false;$("vf").setAttribute("aria-pressed",false);$("q").value="";$("g").value="";$("k").value=""}reiniciar()};
-if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=$("dc4").href=DISCORD;$("dc2").textContent="escríbenos en Discord";$("contacto").hidden=false}
+$("dens").onclick=()=>{const n=document.body.classList.toggle("normal");$("dens").textContent=n?"Portadas grandes":"Portadas pequeñas"};
+const ir=(nov,fav)=>{soloNov=nov;soloFav=fav;if(location.hash){location.hash=""}reiniciar();scrollTo(0,0)};
+$("ini").onclick=()=>{s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";ir(false,false)};
+$("novb").onclick=()=>ir(true,false);$("vf").onclick=()=>ir(false,true);
+$("bdes").onclick=()=>{location.hash="descubrir";scrollTo(0,0)};
+if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=$("dc4").href=DISCORD;$("dc2").textContent="escríbenos en Discord"}
 const bienvenida=()=>{const d=$("bien");if(d.showModal){d.showModal();d.querySelector(".txt").scrollTop=0}};
 $("entrar").onclick=()=>$("bien").close();$("ver").onclick=bienvenida;
 $("bien").addEventListener("close",()=>{try{localStorage.setItem("bienvenida","1")}catch{}});
@@ -312,12 +321,10 @@ if(!yaVista)bienvenida();
 const modo18=v=>{$("x").checked=v;$("m18").setAttribute("aria-pressed",v)};
 try{modo18(localStorage.getItem("modo18")==="1")}catch{}
 $("m18").onclick=()=>{const v=!$("x").checked;if(v&&!confirm("El modo +18 muestra contenido para adultos. ¿Confirmas que eres mayor de 18 años?"))return;modo18(v);try{localStorage.setItem("modo18",v?"1":"0")}catch{}reiniciar()};
-$("irdesc").onclick=()=>{location.hash="descubrir"};$("atras").onclick=()=>{location.hash=""};
-{const b=document.createElement("button");b.type="button";b.textContent="Descubrir →";b.onclick=()=>{location.hash="descubrir"};$("f").append(b)}
-fetch("directorio.json?t="+Date.now()).then(r=>r.json()).then(l=>{$("sitios").innerHTML=l.map(x=>{const u=urlSegura(x.url),img=urlSegura(x.imagen);if(!u)return"";
-return`<a class="sitio" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><div class="vista">${esc(x.nombre.split(" ").map(w=>w[0]).join("").slice(0,2))}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><div class="dat"><b>${mini(x.icono||new URL("/favicon.ico",u).href)}${esc(x.nombre)}${x.adulto?" · +18":""}</b><p>${esc(x.nota)}</p><small>${esc(new URL(u).hostname.replace(/^www\./,""))} ↗</small></div></a>`}).join("")}).catch(()=>{$("sitios").textContent="No se pudo cargar la lista. Recarga la página."});
+$("atras").onclick=()=>{location.hash=""};
+fetch("directorio.json?t="+Date.now()).then(r=>r.json()).then(l=>{$("sitios").innerHTML=l.map(x=>{const u=urlSegura(x.url),local=/^vistas\/[\w-]+\.jpg$/.test(x.vista||""),img=local?x.vista:urlSegura(x.imagen);if(!u)return"";
+return`<a class="sitio" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><div class="vista">${esc(x.nombre.split(" ").map(w=>w[0]).join("").slice(0,2))}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${local?"cap-web":""}" onerror="this.remove()">`:""}</div><div class="dat"><b>${mini(x.icono||new URL("/favicon.ico",u).href)}${esc(x.nombre)}${x.adulto?" · +18":""}</b><p>${esc(x.nota)}</p><small>${esc(new URL(u).hostname.replace(/^www\./,""))} ↗</small></div></a>`}).join("")}).catch(()=>{$("sitios").textContent="No se pudo cargar la lista. Recarga la página."});
 ruta();
-$("vf").onclick=()=>{soloFav=!soloFav;$("vf").setAttribute("aria-pressed",soloFav);reiniciar()};
 $("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");const v=e.target.closest("[data-scan]");if(v){s=v.dataset.scan;marcarScan();reiniciar();scrollTo(0,0);return}if(!b)return;const o=T.find(x=>x.id===b.dataset.fav);if(o){alternar(o);pintar()}});
 // Al volver de leer, se actualiza la etiqueta "Nuevo".
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&estadoCarga==="ok")pintar()});
