@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://villanow.github.io/ScansCapCompilation/icono-512.png">
 <meta property="og:title" content="ScansCapCompilation">
 <meta property="og:description" content="Capítulos nuevos de manga, manhwa y manhua. Cada enlace lleva a la web del scan.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 body{margin:0}[hidden]{display:none!important}button{cursor:pointer}#m{display:block;margin:16px auto 0}
 /* layout: cabecera, buscador, filtros y lista de una columna */
@@ -85,19 +85,60 @@ header h1{margin:0;min-width:0;font-size:clamp(19px,6vw,30px)}
 #bien .ir{display:block;text-align:center;padding:12px;border-radius:10px;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none}
 #bien .pie{padding:12px 18px;border-top:1px solid var(--line)}#entrar{width:100%;padding:12px;font-size:15px}
 #ver{margin-top:10px}
+/* Negro AMOLED con vidrio y filas por scan */
+:root[data-theme="dark"]{--bg:#000;--card:#0a0a0d;--fg:#f4f4f5;--mut:#8b8b94;--line:rgb(255 255 255/.09);--acc:#f4f4f5;--on:#000;--a:#f59e0b;--b:#8b5cf6;--c:#ef4444;--e:#06b6d4}
+body{font-family:Inter,system-ui,sans-serif;font-size:14px}
+h1,#bien h2,#bien h3,#ficha h2,.fh h2{font-family:"Space Grotesk",system-ui,sans-serif!important}
+#lista{max-width:1100px;padding-block:0 28px}
+.top{position:sticky;top:0;z-index:5;margin:0 -16px 12px;padding:10px 16px;background:rgb(0 0 0/.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{gap:10px;margin:0}header img{width:32px;height:32px;border-radius:8px}header h1{font-size:clamp(14px,4.4vw,18px);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header h1 span{color:#71717a;font-weight:600}
+#dens{padding:6px 10px;border-radius:8px;font-size:12px}
+.fila{margin:9px 0}.fila input{padding:8px 12px;border-radius:12px;background:rgb(255 255 255/.04)}
+button{font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:12px;padding:6px 12px;background:rgb(255 255 255/.04)}
+button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#000}
+#f{margin:0;gap:6px}
+#stats{display:block;font-size:12px;margin:0 0 16px}
+#l{display:block}#l>section{position:relative;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#l>section::before{content:"";position:absolute;top:-24px;left:-20px;width:240px;height:110px;border-radius:99px;background:var(--k);filter:blur(64px);opacity:.16;pointer-events:none}
+.fh{display:flex;align-items:center;gap:8px;margin-bottom:10px;position:relative}
+.ico{width:32px;height:32px;flex:none;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--k);font:700 14px "Space Grotesk",sans-serif;box-shadow:0 0 14px -4px var(--k)}
+.fh h2{font-size:15px;margin:0}.fh .n{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.dom{font:11px ui-monospace,monospace;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 8px;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fh .todo{margin-left:auto;flex:none;color:var(--fg)}
+.pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px;position:relative}.pista::-webkit-scrollbar{display:none}
+.pista .t{flex:0 0 124px;scroll-snap-align:start}
+body.normal .pista .t{flex-basis:164px}
+.malla{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;position:relative}
+body.normal .malla{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.t{display:flex;flex-direction:column;min-width:0;position:relative;background:rgb(255 255 255/.03);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.port{background:radial-gradient(circle at top,color-mix(in srgb,var(--k,#6366f1) 36%,transparent),#050507 78%);color:var(--k,#f4f4f5);font:700 28px "Space Grotesk",sans-serif}
+.est{width:28px;height:28px;font-size:14px;right:5px;top:5px;background:rgb(0 0 0/.65);z-index:1}
+button.est[aria-pressed="true"]{background:rgb(0 0 0/.65);border-color:#fbbf24;color:#fbbf24}
+.new{position:absolute;left:5px;top:6px;z-index:1;font:700 9px Inter,sans-serif;letter-spacing:.08em;padding:2px 6px;border-radius:4px;background:rgb(6 78 59/.85);border:1px solid rgb(52 211 153/.4);color:#6ee7b7}
+.pill{position:absolute;left:5px;bottom:5px;z-index:1;font:600 10px Inter,sans-serif;color:#fff;background:rgb(0 0 0/.75);border:1px solid rgb(255 255 255/.15);border-left:2px solid var(--k);border-radius:6px;padding:2px 6px}
+.t .inf{padding:6px 8px 8px;gap:2px}.t .inf b{font-size:11.5px;font-weight:500;line-height:1.3;min-height:2.6em}.t .inf small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ficha{position:fixed;inset:0;z-index:20;max-width:none;margin:0;padding:12px;overflow-y:auto;background:rgb(0 0 0/.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#ficha .hoja{max-width:480px;margin:auto;background:#0a0a0d;border:1px solid rgb(255 255 255/.12);border-radius:18px;overflow:hidden}
+#ficha .ban{height:170px;position:relative;background:#09090b}#ficha .ban img{width:100%;height:100%;object-fit:cover;opacity:.6}
+#ficha .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#0a0a0d)}
+#ficha #volver{position:absolute;right:10px;top:10px;z-index:1;background:rgb(0 0 0/.75)}
+#ficha .cuerpo{padding:0 16px 18px}#ficha h2{font-size:20px}
+#ficha .ir{background:#fff;color:#000}
+.aviso{background:rgb(255 255 255/.03)}#contacto{margin:0 0 12px;padding:8px 10px;font-size:12px;flex-wrap:nowrap}#contacto span{flex:1}#contacto a{font-size:12px;padding:6px 10px}.acc2 button{margin:0}#ficha .acc2{margin-bottom:10px}
 </style>
 </head>
 <body>
 <main id="lista">
-<header><img src="icono-192.png" alt=""><h1>ScansCap<span>Compilation</span></h1></header><p>Los capítulos nuevos de tus scans en un solo lugar. Lees en la web de cada scan.</p>
+<div class="top"><header><img src="icono-192.png" alt=""><h1>ScansCap<span>Compilation</span></h1><button type="button" id="dens">Compacto</button></header>
+<div class="fila"><input id="q" type="search" placeholder="Buscar obra..." aria-label="Buscar obra"><button type="button" id="vf" aria-pressed="false" aria-label="Ver solo favoritos">★</button><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
+<nav id="f"></nav></div>
 <div class="aviso" id="contacto" hidden><span>¿Dudas, sugerencias o eres de un scan?</span><a id="dc" target="_blank" rel="noopener">Escríbeme en Discord</a></div>
-<div class="fila"><input id="q" type="search" placeholder="Buscar por título" aria-label="Buscar por título"><button type="button" id="vf" aria-pressed="false" aria-label="Ver solo favoritos">★</button><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
-<nav id="f"></nav>
 <div id="panel" hidden><div class="sel"><select id="o" aria-label="Orden"><option value="">Más recientes</option><option value="az">Nombre (A-Z)</option></select><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
 <div class="bar"><label><input type="checkbox" id="x"> Mostrar contenido +18</label><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
 <div class="aviso" id="nov" hidden><span id="novt" role="status"></span><button type="button" id="novb" aria-pressed="false">Ver novedades</button></div>
+<span id="stats" hidden></span>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
-<ul id="l"><li class="esq" aria-hidden="true"></li><li class="esq" aria-hidden="true"></li><li class="esq" aria-hidden="true"></li><li class="esq" aria-hidden="true"></li></ul><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
+<div id="l"><div class="esq"></div></div><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
 <footer><p id="a"></p>
 <details id="info"><summary>Acerca de y aviso para scans</summary>
 <p>ScansCapCompilation avisa de capítulos nuevos y envía a los lectores a la web del scan que los publicó. Así cada scan recibe sus propias visitas.</p>
@@ -200,10 +241,10 @@ el.innerHTML=`<option value="">${esc(titulo)}</option>`+Object.keys(n).sort((a,b
 let scroll=0,enFicha=false;
 function ruta(){
 const o=T.find(x=>"#"+x.id===location.hash),F=$("ficha");
-if(!o){F.hidden=true;$("lista").hidden=false;if(enFicha)scrollTo(0,scroll);enFicha=false;return}
-if(!enFicha)scroll=scrollY;enFicha=true;
+if(!o){F.hidden=true;document.body.style.overflow="";return}
+document.body.style.overflow="hidden";
 const img=urlSegura(o.i);
-F.innerHTML=`<button type="button" id="volver">← Volver</button><div class="port">${esc(Array.from(o.t)[0]||"?")}${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><h2>${esc(o.t)}</h2><div class="acc2"><button type="button" id="fav"></button><button type="button" id="com">Compartir</button></div><p>${esc([o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}<p>${o.fuentes.size>1?"¿Dónde quieres leerla?":"Disponible en:"}</p><nav id="donde"></nav><div id="caps"></div>`;
+F.innerHTML=`<div class="hoja"><div class="ban">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<button type="button" id="volver">✕ Cerrar</button></div><div class="cuerpo"><h2>${esc(o.t)}</h2><div class="acc2"><button type="button" id="fav"></button><button type="button" id="com">Compartir</button></div><p>${esc([o.k,...o.g].filter(Boolean).join(" · "))}</p>${o.d?`<p>${esc(o.d)}</p>`:""}<p>${o.fuentes.size>1?"¿Dónde quieres leerla?":"Disponible en:"}</p><nav id="donde"></nav><div id="caps"></div></div></div>`;
 const elegir=fu=>{
 [...$("donde").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===fu.s));
 const ir=urlSegura(fu.h);
@@ -214,7 +255,7 @@ const pf=()=>{$("fav").setAttribute("aria-pressed",!!FAV[o.id]);$("fav").textCon
 $("fav").onclick=()=>{alternar(o);pf();pintar()};pf();
 $("com").onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:o.t,url});else{await navigator.clipboard.writeText(url);$("com").textContent="Enlace copiado"}}catch(e){if(e.name!=="AbortError")$("com").textContent="Copia la dirección de arriba"}};
 $("volver").onclick=()=>{location.hash=""};
-$("lista").hidden=true;F.hidden=false;scrollTo(0,0)}
+F.hidden=false;F.scrollTop=0}
 addEventListener("hashchange",ruta);
 $("bf").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;$("bf").setAttribute("aria-expanded",!p.hidden)};
 function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value,$("x").checked].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloNov||soloFav||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value)||$("x").checked;$("r").disabled=estadoCarga!=="ok"||!hay}
@@ -227,23 +268,24 @@ opciones($("k"),"Todo tipo",b.map(o=>o.k||"Sin tipo"));
 const q=limpio($("q").value),g=$("g").value,k=$("k").value;
 const x=b.filter(o=>limpio(o.t).includes(q)&&(!k||(k=="Sin tipo"?!o.k:o.k==k))&&(!g||(g=="Sin género"?!o.g.length:o.g.includes(g))));
 if($("o").value==="az")x.sort((a,b)=>a.t.replace(/^[^\p{L}\p{N}]+/u,"").localeCompare(b.t.replace(/^[^\p{L}\p{N}]+/u,""),"es"));
-const visibles=x.slice(0,tope);
-$("l").innerHTML=visibles.map(o=>{
-const fu=mejor(o),init=Array.from(o.t)[0]||"?",imgUrl=urlSegura(o.i);
-const portInner=`${esc(init)}${imgUrl?`<img src="${esc(imgUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<em>${esc(o.fuentes.size>1?o.fuentes.size+" scans":fu.s)}</em>${Date.now()/1000-o.f<86400?`<small>● Actualizado hoy</small>`:""}`;
-const portHtml=`<a class="port" href="#${o.id}" aria-label="Ver ${esc(o.t)}">${portInner}</a>`;
-const caps=[fu.caps[0],fu.caps.find((c,i)=>i&&!c.p)||fu.caps[1]].filter(Boolean).map(c=>{const u=urlSegura(c.u),txt=`Cap. ${esc(c.c??"")}${c.p?" 💎":""}<span>${hace(c.f)}</span>`;return u?`<a class="cap" data-o="${esc(o.id)}" data-s="${esc(fu.s)}" data-c="${esc(c.c)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${txt}</a>`:`<span class="cap">${txt}</span>`}).join("");
-return`<li style="--k:var(${color(fu.s)})">${portHtml}${estrella(o)}<div class="inf">${esNuevo(o)?`<span class="nuevo">Nuevo</span>`:""}<b>${esc(o.t)}</b><small>${esc([o.k,...o.g.slice(0,3)].filter(Boolean).join(" · "))}</small>${caps}</div></li>`}).join("");
+const tarjeta=(o,n)=>{const fu=o.fuentes.get(n),c=fu.caps[0],img=urlSegura(o.i);
+return`<div class="t" style="--k:var(${color(n)})"><a class="port" href="#${o.id}" aria-label="Ver ${esc(o.t)}">${esc(o.t.split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase())}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}${esNuevo(o)||reciente(c)?`<span class="new">NUEVO</span>`:""}<span class="pill">Cap. ${esc(c.c)}${c.p?" 💎":""} · ${hace(c.f)}</span></a>${estrella(o)}<div class="inf"><b>${esc(o.t)}</b><small>${esc([o.k,...o.g.slice(0,2)].filter(Boolean).join(" · ")||(o.fuentes.size>1?o.fuentes.size+" scans":""))}</small></div></div>`};
+const scans=(s=="Todos"?Object.keys(K):[s]).map(n=>({n,l:x.filter(o=>o.fuentes.has(n))})).filter(v=>v.l.length);
+$("l").innerHTML=scans.map(({n,l})=>{let dom="",web="";const u=urlSegura(l[0].fuentes.get(n).caps[0].u);if(u){const p=new URL(u);dom=p.hostname.replace(/^www\./,"");web=p.origin}
+const uno=s!="Todos",ver=l.slice(0,uno?tope:15);
+return`<section style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div><div class="${uno?"malla":"pista"}">${ver.map(o=>tarjeta(o,n)).join("")}</div></section>`}).join("");
+$("stats").hidden=false;$("stats").textContent=`${x.length} ${x.length===1?"obra":"obras"} • ${scans.length} ${scans.length===1?"scan":"scans"}`;
 const total=T.length;
-$("cnt").textContent=visibles.length<x.length?`Mostrando ${visibles.length} de ${x.length} (${total} ${total===1?"serie":"series"} en total)`:`${x.length} de ${total} ${total===1?"serie":"series"}`;
+$("cnt").textContent="";
 $("v").hidden=x.length>0;
 $("v").textContent=x.length?"":(soloFav&&!Object.keys(FAV).length?"Aún no tienes favoritos. Toca ☆ en una obra para guardarla.":total===0?"No hay series disponibles todavía.":"No hay series que coincidan con los filtros. Prueba con otro género, tipo o scan.");
-$("m").hidden=x.length<=tope;
+$("m").hidden=s=="Todos"||x.length<=tope;
 actualizarBtnLimpiar()}
 const reiniciar=()=>{tope=30;pintar()};
 const marcarScan=()=>{[...$("f").children].forEach(c=>c.setAttribute("aria-pressed",c.textContent===s))};
 const limpiarFiltros=()=>{soloNov=false;soloFav=false;$("vf").setAttribute("aria-pressed",false);s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";$("x").checked=false;reiniciar()};
 ["Todos",...Object.keys(K)].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n==s);b.onclick=()=>{s=n;marcarScan();reiniciar()};$("f").append(b)});
+$("dens").onclick=()=>{const n=document.body.classList.toggle("normal");$("dens").textContent=n?"Grande":"Compacto"};
 $("novb").onclick=()=>{soloNov=!soloNov;if(soloNov){soloFav=false;$("vf").setAttribute("aria-pressed",false);$("q").value="";$("g").value="";$("k").value=""}reiniciar()};
 if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=DISCORD;$("dc2").textContent="escríbenos en Discord";$("contacto").hidden=false}
 const bienvenida=()=>{const d=$("bien");if(d.showModal){d.showModal();d.querySelector(".txt").scrollTop=0}};
@@ -252,7 +294,7 @@ $("bien").addEventListener("close",()=>{try{localStorage.setItem("bienvenida","1
 let yaVista=false;try{yaVista=!!localStorage.getItem("bienvenida")}catch{}
 if(!yaVista)bienvenida();
 $("vf").onclick=()=>{soloFav=!soloFav;$("vf").setAttribute("aria-pressed",soloFav);reiniciar()};
-$("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const o=T.find(x=>x.id===b.dataset.fav);if(o){alternar(o);pintar()}});
+$("l").addEventListener("click",e=>{const b=e.target.closest("[data-fav]");const v=e.target.closest("[data-scan]");if(v){s=v.dataset.scan;marcarScan();reiniciar();scrollTo(0,0);return}if(!b)return;const o=T.find(x=>x.id===b.dataset.fav);if(o){alternar(o);pintar()}});
 // Al volver de leer, se actualiza la etiqueta "Nuevo".
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&estadoCarga==="ok")pintar()});
 $("l").addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")e.target.remove()},true);
