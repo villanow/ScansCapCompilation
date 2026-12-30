@@ -107,12 +107,37 @@ def samurai(s):
                        c.get("publishAt") or AHORA, bool(c.get("vipOnly")))
         return
 
+# Ikigai no dice en su portada qué obras son +18 ni sus géneros (y su robots.txt no deja
+# visitar las fichas), así que todo va en el modo +18 y se descartan títulos sospechosos.
+TITULO_VETADO = re.compile(r"loli|shota|incest|herman(it|astr)|hijastr|madrastra|\bnin[ao]s?\b|colegial|primaria|secundaria")
+
+def ikigai(s):
+    objs = json.loads(s.select_one('script[type="qwik/json"]').string)["objs"]
+    def valor(ref):
+        v = objs[int(ref.rstrip("!~*"), 36)]
+        if isinstance(v, list):
+            return [valor(x) for x in v]
+        return {k: valor(x) for k, x in v.items()} if isinstance(v, dict) else v
+    for o in objs:
+        if not (isinstance(o, dict) and {"name", "slug", "last_chapters", "cover", "type"} <= set(o)):
+            continue
+        titulo = " ".join(str(valor(o["name"])).split())
+        if valor(o["type"]) != "comic" or TITULO_VETADO.search(normal(titulo)):
+            continue
+        ficha = f"/series/{valor(o['slug'])}/"
+        INFO[("Ikigai", titulo)] = {"generos": [], "adulto": True, "tipo": None, "ficha": ficha,
+                                    "sinopsis": "", "portada": valor(o["cover"])}
+        for c in valor(o["last_chapters"])[:2]:
+            hora = datetime.fromisoformat(c["published_at"]).replace(tzinfo=timezone.utc).timestamp()
+            yield titulo, str(c["name"]), ficha, min(hora, AHORA), False
+
 SCANS = {
     "Olympus": ("https://olympusxyz.com/", olympus),
     "Raven": ("https://raventard.xyz/", raven),
     "Ragna": ("https://lector.ragnascan.xyz/index.php", ragna),
     "MHScans": ("https://mhscans.com/", mhscans),
     "Samurai": ("https://samuraiscan.com/", samurai),
+    "Ikigai": ("https://visualikigai.cmpunjabrashancard.pk/", ikigai),
 }
 
 def descargar(url):
