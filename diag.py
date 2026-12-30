@@ -1,25 +1,30 @@
-# Temporal: muestra la estructura de Samurai Scan para escribir el lector.
-import actualizar as a, re
-from bs4 import BeautifulSoup
-def corta(t, n): return t[:n]
-out=[]
+import actualizar as a, re, json
 home=a.descargar("https://samuraiscan.com/")
-s=BeautifulSoup(home,"html.parser")
-out.append("== HOME largo %d" % len(home))
-links=[x for x in s.select("a[href]") if "/capitulo-" in x["href"]]
-out.append("enlaces cap: %d" % len(links))
-i=home.find("Capítulo"); out.append(home[max(0,i-1500):i+700])
-for m in list(re.finditer(r"\+18|adult",home,re.I))[:12]:
-    out.append("-- marca: "+home[max(0,m.start()-150):m.start()+150].replace("\n"," "))
-ser=a.descargar("https://samuraiscan.com/the-great-mage-returns-after-4000-years")
-s=BeautifulSoup(ser,"html.parser")
-out.append("== SERIE largo %d" % len(ser))
-for m in s.select("meta[property], meta[name=description], link[rel=canonical]"): out.append(str(m)[:300])
-for j in s.select('script[type="application/ld+json"]'): out.append((j.string or "")[:700])
-h=s.select_one("h1")
-if h:
-    p=h.parent.parent
-    out.append(re.sub(r"\n\s*\n","\n",str(p))[:3500])
-for m in list(re.finditer(r"\+18|data-adult|is_adult",ser,re.I))[:8]:
-    out.append("-- marca: "+ser[max(0,m.start()-150):m.start()+150].replace("\n"," "))
+dec=json.JSONDecoder()
+out=[]; hallados=[]
+def anda(v,ruta):
+    if isinstance(v,dict):
+        if "slug" in v and "title" in v: hallados.append((ruta,v))
+        else:
+            for k,x in v.items(): anda(x,ruta+"."+k)
+    elif isinstance(v,list):
+        for x in v: anda(x,ruta+"[]")
+fin=0
+for m in re.finditer(r'(?:\[|\{)\s*"',home):
+    if m.start()<fin: continue
+    try: v,f=dec.raw_decode(home,m.start())
+    except Exception: continue
+    if f-m.start()>5000:
+        out.append("JSON en %d largo %d antes: %r"%(m.start(),f-m.start(),home[max(0,m.start()-120):m.start()]))
+        anda(v,"r"); fin=f
+out.append("series halladas %d"%len(hallados))
+rutas={}
+for r,v in hallados: rutas[r]=rutas.get(r,0)+1
+out.append(str(rutas))
+def recorta(v):
+    if isinstance(v,dict): return {k:recorta(x) for k,x in v.items()}
+    if isinstance(v,list): return [recorta(x) for x in v[:3]]
+    return v[:120] if isinstance(v,str) else v
+for r,v in hallados[:2]: out.append(r+" "+json.dumps(recorta(v),ensure_ascii=False))
+out.append("adultas: %d"%sum(1 for r,v in hallados if v.get("isAdult")))
 open("diag.txt","w").write("\n".join(out))
