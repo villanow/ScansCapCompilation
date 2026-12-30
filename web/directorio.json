@@ -11,7 +11,8 @@
   "nota": "Lector de manga, manhwa y manhua con capítulos subidos por distintos grupos.",
   "leer": true,
   "imagen": "https://www.komiwa.net/opengraph-image",
-  "icono": "https://www.komiwa.net/apple-touch-icon.png"
+  "icono": "https://www.komiwa.net/apple-touch-icon.png",
+  "vista": "vistas/komiwa.jpg"
  },
  {
   "nombre": "Imperio Manhwa",
@@ -20,6 +21,7 @@
   "leer": true,
   "adulto": true,
   "imagen": "https://imperiomanhwa.com/brand/imperio-manhwa/icon-512.png",
-  "icono": "https://imperiomanhwa.com/brand/imperio-manhwa/apple-touch-icon.png"
+  "icono": "https://imperiomanhwa.com/brand/imperio-manhwa/apple-touch-icon.png",
+  "vista": "vistas/imperio-manhwa.jpg"
  }
 ]
