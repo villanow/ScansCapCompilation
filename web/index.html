@@ -245,11 +245,35 @@ section.sec18[data-marca]::before{display:none}
 [data-marca="Ikigai"]{--letra:"Zen Maru Gothic",sans-serif}
 section[data-marca] .fh h2,.origen[data-marca]{font-family:var(--letra,var(--titulo));letter-spacing:0}
 section[data-marca="Raven"] .fh h2{font-size:22px}
+
+/* Cuenta */
+#sesion{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px}
+#sesion svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#sesion i{display:none}
+#sesion.dentro{width:36px;padding:0;justify-content:center}
+#sesion.dentro svg,#sesion.dentro span{display:none}
+#sesion.dentro i{display:flex}
+#sesion i,#cta-foto{position:relative;overflow:hidden;align-items:center;justify-content:center;border-radius:99px;background:var(--velo);color:#ddd2ff;font-style:normal;font-weight:700}
+#sesion i{width:34px;height:34px}
+#sesion i img,#cta-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vcuenta{max-width:560px}
+#vcuenta h2{margin:16px 0;font-size:clamp(24px,7vw,32px);line-height:1.1}
+#atras3{background:none;color:var(--mut)}
+#cta{padding:16px}
+#cta p{margin:0 0 12px;font-size:13px;line-height:1.55}
+#cta p.nota{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--ter);font-size:12px}
+#cta p#cta-aviso{padding:10px 12px;border-radius:var(--r2);background:rgb(252 165 165/.1);color:var(--rojo)}
+#entrar-discord,#salir{width:100%;min-height:48px;border-radius:var(--r2);font-size:14px}
+#entrar-discord{background:#5865f2;border-color:#5865f2;color:#fff}
+.quien{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+#cta-foto{display:flex;flex:none;width:56px;height:56px;font-size:22px}
+.quien div{min-width:0}.quien b{display:block;font:600 17px var(--titulo);overflow-wrap:anywhere}.quien small{color:var(--mut);font-size:12px}
+@media (max-width:420px){header{gap:8px}#sesion{width:36px;padding:0;justify-content:center}#sesion span{display:none}}
 </style>
 </head>
 <body>
 <main id="lista">
-<div class="top"><header><img src="icono-192.png" alt=""><h1>ScansCap<span>Compilation</span></h1><a id="dc" class="disc" target="_blank" rel="noopener" aria-label="Contacto por Discord">Discord</a></header>
+<div class="top"><header><img src="icono-192.png" alt=""><h1>ScansCap<span>Compilation</span></h1><a id="dc" class="disc" target="_blank" rel="noopener" aria-label="Contacto por Discord">Discord</a><button type="button" id="sesion" aria-label="Iniciar sesión con Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Entrar</span><i id="sesion-foto"></i></button></header>
 <div class="fila"><input id="q" type="search" placeholder="Buscar obra..." aria-label="Buscar obra"><button type="button" id="bf" aria-expanded="false" aria-controls="panel">Filtros</button></div>
 <nav id="f"></nav></div>
 <div id="panel" hidden><div class="sel"><select id="o" aria-label="Orden"><option value="">Más recientes</option><option value="az">Nombre (A-Z)</option></select><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
@@ -273,6 +297,14 @@ section[data-marca="Raven"] .fh h2{font-size:22px}
 <p id="copia-msg" role="status"></p>
 <div id="copia-resumen" hidden><p id="copia-datos"></p><div class="acc2"><button type="button" id="restaurar">Reemplazar mis datos</button><button type="button" id="cancelar">Cancelar</button></div></div>
 <p>Exportar crea un archivo: guárdalo en un lugar seguro. No se sube a ningún servidor.</p></div></main>
+<main id="vcuenta" hidden><button type="button" id="atras3">← Volver</button><h2>Mi cuenta</h2><div class="panel" id="cta">
+<p id="cta-cargando" role="status">Comprobando tu sesión…</p>
+<p id="cta-aviso" role="alert" hidden></p>
+<div id="cta-fuera" hidden><p>No has iniciado sesión. No hace falta para usar la web.</p><button type="button" id="entrar-discord">Iniciar sesión con Discord</button></div>
+<div id="cta-dentro" hidden><div class="quien"><i id="cta-foto"></i><div><b id="cta-nombre"></b><small>Sesión iniciada con Discord</small></div></div><button type="button" id="salir">Cerrar sesión</button></div>
+<p class="nota"><b>Qué se guarda.</b> Al entrar, Discord entrega a Supabase (el servicio de cuentas) tu nombre, foto, correo e identificador de Discord. Supabase los guarda, junto con tu perfil de ScansCap Compilation (nombre y foto) y datos técnicos de la sesión, como la dirección IP y el navegador. Este navegador guarda la sesión iniciada.</p>
+<p class="nota">Tu biblioteca y tu progreso no se envían: quedan solo en este navegador y todavía no se sincronizan entre dispositivos.</p>
+<p class="nota"><b>Eliminar tus datos.</b> Pide que borren tu cuenta y perfil de ScansCap Compilation desde <a id="dc5" href="https://discord.gg/MRB3YmvEEE" target="_blank" rel="noopener">nuestro servidor de Discord</a>. No publiques tu correo en canales abiertos. Esto no elimina tu cuenta de Discord. Cerrar sesión, o quitar el permiso en Discord (Ajustes → Aplicaciones autorizadas), no borra los datos ya guardados.</p></div></main>
 <main id="ficha" hidden></main>
 <nav id="barra" aria-label="Secciones"><button type="button" id="ini" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Inicio</span></button><button type="button" id="novb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9M10 21h4"/></svg><span>Novedades</span><em id="novn" hidden></em></button><button type="button" id="vf" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v16M14.5 5l5 14.5"/></svg><span>Biblioteca</span></button><button type="button" id="bdes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Descubrir</span></button><button type="button" id="bcop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg><span>Copia</span></button></nav>
 <dialog id="bien" aria-labelledby="bt"><div class="txt" tabindex="-1" autofocus>
@@ -403,8 +435,8 @@ if(soloLib)return Object.keys(LIB.obras).map(buscar).filter(o=>s=="Todos"||o.s==
 return T.filter(o=>(s=="Todos"||o.s===s)&&($("x").checked||!o.a))}
 const delDia=o=>Date.now()/1000-o.f<86400;
 function novedades(){const n=base().filter(nuevosDe).length;$("novn").hidden=!n;$("novn").textContent=n>99?"99+":n;return n}
-function marcarBarra(){const d=location.hash==="#descubrir",c=location.hash==="#copia";
-for(const [id,on] of [["ini",!d&&!c&&!soloNov&&!soloLib],["novb",!d&&!c&&soloNov],["vf",!d&&!c&&soloLib],["bdes",d],["bcop",c]])$(id).setAttribute("aria-pressed",on)}
+function marcarBarra(){const d=location.hash==="#descubrir",c=location.hash==="#copia",u=location.hash==="#cuenta";
+for(const [id,on] of [["ini",!d&&!c&&!u&&!soloNov&&!soloLib],["novb",!d&&!c&&!u&&soloNov],["vf",!d&&!c&&!u&&soloLib],["bdes",d],["bcop",c]])$(id).setAttribute("aria-pressed",on)}
 function opciones(el,titulo,valores){const antes=el.value,n=Object.create(null);valores.forEach(v=>n[v]=(n[v]||0)+1);
 if(antes&&!n[antes])n[antes]=0;
 el.innerHTML=`<option value="">${esc(titulo)}</option>`+Object.keys(n).sort((a,b)=>a.localeCompare(b,"es")).map(v=>`<option value="${esc(v)}">${esc(v)} (${n[v]})</option>`).join("");el.value=antes}
@@ -412,7 +444,8 @@ let scroll=0,enFicha=false;
 function ruta(){
 const enDesc=location.hash==="#descubrir";if(enDesc&&$("desc").hidden)scrollTo(0,0);
 const enCopia=location.hash==="#copia";if(enCopia&&$("copias").hidden){scrollTo(0,0);cerrarResumen();avisoCopia("")}
-$("desc").hidden=!enDesc;$("copias").hidden=!enCopia;$("lista").hidden=enDesc||enCopia;marcarBarra();
+const enCuenta=location.hash==="#cuenta";if(enCuenta&&$("vcuenta").hidden)scrollTo(0,0);
+$("desc").hidden=!enDesc;$("copias").hidden=!enCopia;$("vcuenta").hidden=!enCuenta;$("lista").hidden=enDesc||enCopia||enCuenta;marcarBarra();
 // Enlaces compartidos antes de separar las obras por scan.
 if(location.hash.startsWith("#obra-")){const v=T.find(x=>titulo(x.t)===location.hash.slice(6));if(v)history.replaceState(null,"","#"+v.id)}
 const o=location.hash.length>1?buscar(location.hash.slice(1)):null,F=$("ficha");
@@ -486,7 +519,7 @@ $("ini").onclick=()=>{s="Todos";marcarScan();$("q").value="";$("g").value="";$("
 $("novb").onclick=()=>ir(true,false);$("vf").onclick=()=>ir(false,true);
 $("bdes").onclick=()=>{location.hash="descubrir";scrollTo(0,0)};
 $("bcop").onclick=()=>{location.hash="copia";scrollTo(0,0)};$("atras2").onclick=()=>{location.hash=""};
-if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=$("dc4").href=DISCORD;$("dc2").textContent="escríbenos en Discord"}
+if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=$("dc4").href=$("dc5").href=DISCORD;$("dc2").textContent="escríbenos en Discord"}
 const bienvenida=()=>{const d=$("bien");if(d.showModal){d.showModal();d.querySelector(".txt").scrollTop=0}};
 $("entrar").onclick=()=>$("bien").close();$("ver").onclick=bienvenida;
 $("bien").addEventListener("close",()=>{try{localStorage.setItem("bienvenida","1")}catch{}});
@@ -602,5 +635,6 @@ const traer=a=>fetch(a+"?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json
 Promise.all([traer("data.json"),traer("series.json"),traer("iconos.json").catch(()=>({}))]).then(([c,d,ic])=>{ICONOS=ic||{};[...$("f").children].forEach(b=>{if(ICONOS[b.textContent]&&!b.querySelector("img"))b.insertAdjacentHTML("afterbegin",mini(ICONOS[b.textContent]))});if(!Array.isArray(c)||!d||typeof d!=="object"||Array.isArray(d))throw new Error("datos");estadoCarga="ok";armar(c,d);ponerAlDia();pintar();ruta()}).catch(()=>{estadoCarga="error";T=[];pintar()});
 traer("estado.json").then(e=>{if(e&&Number.isFinite(e.hora))$("a").textContent="Última revisión hace "+hace(e.hora)+". 💎 es de pago en el scan."}).catch(()=>{});
 </script>
+<script src="cuenta.js"></script>
 </body>
 </html>
