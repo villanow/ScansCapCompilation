@@ -13,6 +13,7 @@
 <meta property="og:title" content="ScansCapCompilation">
 <meta property="og:description" content="Capítulos nuevos de manga, manhwa y manhua. Cada enlace lleva a la web del scan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Grenze+Gotisch:wght@700&family=Uncial+Antiqua&family=Orbitron:wght@700&family=Shojumaru&family=Zen+Maru+Gothic:wght@700&display=swap&text=OlympusRavenRagnaMHScansSamuraiIkigai">
 <style>
 /* ScansCap — Dark Editorial. Un solo tema oscuro. */
 :root{color-scheme:dark;
@@ -224,6 +225,26 @@ main{padding-top:24px}#lista{padding-top:0}
 #barra{width:max-content;max-width:none}#barra button{flex:none;flex-direction:row;gap:8px;padding:10px 16px;font-size:12.5px}#barra em{position:static;margin-left:-2px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Identidad de cada scan: color y letra propios */
+section[data-marca]{position:relative;isolation:isolate}
+section[data-marca]::before{content:"";position:absolute;z-index:-1;top:-26px;left:-16px;width:min(340px,100%);height:130px;background:radial-gradient(closest-side at 32% 50%,color-mix(in srgb,var(--k) 24%,transparent),transparent);pointer-events:none}
+section[data-marca] .ico{width:42px;height:42px;border:1.5px solid var(--k);box-shadow:0 0 16px -4px var(--k)}
+section[data-marca] .fh h2{color:color-mix(in srgb,var(--k) 62%,#fff)}
+section[data-marca] .dom{font:11px ui-monospace,monospace;color:color-mix(in srgb,var(--k) 45%,var(--mut))}
+section[data-marca] .fh .n{color:var(--fg);background:color-mix(in srgb,var(--k) 22%,var(--card))}
+section[data-marca] .fh .todo{border-color:color-mix(in srgb,var(--k) 45%,var(--line));color:color-mix(in srgb,var(--k) 55%,#fff)}
+section[data-marca] .t{border-color:color-mix(in srgb,var(--k) 24%,var(--line))}
+section.sec18[data-marca]::before{display:none}
+.origen[data-marca]{background:color-mix(in srgb,var(--k) 20%,var(--card));color:color-mix(in srgb,var(--k) 55%,#fff)}
+[data-marca="Olympus"]{--letra:"Cinzel",serif}
+[data-marca="Raven"]{--letra:"Grenze Gotisch",serif}
+[data-marca="Ragna"]{--letra:"Uncial Antiqua",serif}
+[data-marca="MHScans"]{--letra:"Orbitron",sans-serif}
+[data-marca="Samurai"]{--letra:"Shojumaru",serif}
+[data-marca="Ikigai"]{--letra:"Zen Maru Gothic",sans-serif}
+section[data-marca] .fh h2,.origen[data-marca]{font-family:var(--letra,var(--titulo));letter-spacing:0}
+section[data-marca="Raven"] .fh h2{font-size:22px}
 </style>
 </head>
 <body>
@@ -399,7 +420,7 @@ if(!o){F.hidden=true;document.body.style.overflow="";return}
 document.body.style.overflow="hidden";
 const img=urlSegura(o.i),ir=urlSegura(o.h);
 const caps=o.caps.map(c=>{const u=urlSegura(c.u);return u?`<a class="cap" data-o="${esc(o.id)}" data-c="${esc(c.c)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}<span>${hace(c.f)}</span></a>`:""}).join("");
-F.innerHTML=`<div class="hoja"><div class="ban">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<button type="button" id="volver">✕ Cerrar</button></div><div class="cuerpo"><div class="cab"><div class="caratula">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><div><h2>${esc(o.t)}</h2><span class="origen">${mini(ICONOS[o.s])}${esc(o.s)}</span></div></div><div class="acc2"><select id="est" aria-label="Estado en tu biblioteca"></select><button type="button" id="com">Compartir</button></div><div class="tags">${[o.k,...o.g].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>${o.d?`<p>${esc(o.d)}</p>`:""}<div class="avance"><label for="cap">Voy en el capítulo</label><input id="cap" type="number" inputmode="decimal" min="0" max="100000" step="any"><button type="button" id="gcap">Guardar</button><p id="avance-info" role="status"></p></div>${ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(o.s)}</a>`:""}<h3>Capítulos</h3><div id="caps">${caps||"<p>No hay capítulos recientes de esta obra en la lista.</p>"}</div></div></div>`;
+F.innerHTML=`<div class="hoja"><div class="ban">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<button type="button" id="volver">✕ Cerrar</button></div><div class="cuerpo"><div class="cab"><div class="caratula">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><div><h2>${esc(o.t)}</h2><span class="origen" data-marca="${esc(o.s)}" style="--k:var(${color(o.s)})">${mini(ICONOS[o.s])}${esc(o.s)}</span></div></div><div class="acc2"><select id="est" aria-label="Estado en tu biblioteca"></select><button type="button" id="com">Compartir</button></div><div class="tags">${[o.k,...o.g].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>${o.d?`<p>${esc(o.d)}</p>`:""}<div class="avance"><label for="cap">Voy en el capítulo</label><input id="cap" type="number" inputmode="decimal" min="0" max="100000" step="any"><button type="button" id="gcap">Guardar</button><p id="avance-info" role="status"></p></div>${ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(o.s)}</a>`:""}<h3>Capítulos</h3><div id="caps">${caps||"<p>No hay capítulos recientes de esta obra en la lista.</p>"}</div></div></div>`;
 const menu=()=>{const e=guardada(o.id);$("est").innerHTML=`<option value="">${e?"Quitar de mi biblioteca":"☆ Guardar en biblioteca"}</option>`+ESTADOS.map(n=>`<option>${n}</option>`).join("");$("est").value=e?e.estado:""};
 const avance=()=>{const c=leido(o),f=faltan(o);$("cap").value=c??"";
 if(c===null){$("avance-info").textContent="Escribe el número y toca Guardar.";return}
@@ -437,10 +458,10 @@ if($("his"))$("his").ontoggle=e=>{histAbierto=e.target.open}}
 else{grupos=(s=="Todos"?Object.keys(K):[s]).map(n=>({n,l:x.filter(o=>o.s===n)})).filter(v=>v.l.length);
 $("l").innerHTML=grupos.map(({n,l})=>{let dom="",web="";const u=urlSegura(l[0].caps[0].u);if(u){const p=new URL(u);dom=p.hostname.replace(/^www\./,"");web=p.origin}
 const uno=s!="Todos",ver=l.slice(0,uno?tope:15);
-return`<section style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div><div class="${uno?"malla":"pista"}">${ver.map(o=>tarjeta(o)).join("")}</div></section>`}).join("");
+return`<section data-marca="${esc(n)}" style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div><div class="${uno?"malla":"pista"}">${ver.map(o=>tarjeta(o)).join("")}</div></section>`}).join("");
 const limpio18=!soloNov&&!q&&!g&&!k;
 // Scans que solo tienen obras +18: se avisa en vez de ocultarlos sin explicación.
-if(limpio18&&!$("x").checked)$("l").insertAdjacentHTML("beforeend",Object.keys(K).filter(n=>(s=="Todos"||s===n)&&T.some(o=>o.s===n)&&T.every(o=>o.s!==n||o.a)).map(n=>`<section style="--k:var(${color(n)})"><div class="sec18"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">+18</span></div><button type="button" data-18>Activar modo +18</button></div></section>`).join(""));
+if(limpio18&&!$("x").checked)$("l").insertAdjacentHTML("beforeend",Object.keys(K).filter(n=>(s=="Todos"||s===n)&&T.some(o=>o.s===n)&&T.every(o=>o.s!==n||o.a)).map(n=>`<section data-marca="${esc(n)}" style="--k:var(${color(n)})"><div class="sec18"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">+18</span></div><button type="button" data-18>Activar modo +18</button></div></section>`).join(""));
 if(limpio18){const mias=Object.keys(LIB.obras).map(buscar).filter(o=>(s=="Todos"||o.s===s)&&($("x").checked||!o.a));
 const seguir=mias.filter(o=>guardada(o.id).estado==="Leyendo").sort((a,b)=>(guardada(b.id).modificada||0)-(guardada(a.id).modificada||0));
 const nuevas=mias.filter(o=>esNuevo(o)&&!seguir.includes(o));
