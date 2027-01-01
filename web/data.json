@@ -1,6 +1,30 @@
 [
 {
 "s": "Ikigai",
+"t": "Una Estrella Que No Está Sola",
+"c": "1",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/una-estrella-que-no-esta-sola/",
+"f": 1798766229,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Subespacio de un Abogado Extraordinario",
+"c": "57",
+"u": "https://mhscans.com/comics/subespacio-de-un-abogado-extraordinario",
+"f": 1798765769,
+"p": true
+},
+{
+"s": "Olympus",
+"t": "Un héroe que sabe lo que hace",
+"c": "54",
+"u": "https://olympusxyz.com/series/comic-un-heroe-que-sabe-lo-que-hace/capitulo/54",
+"f": 1798764456,
+"p": false
+},
+{
+"s": "Ikigai",
 "t": "Selvein",
 "c": "3",
 "u": "https://visualikigai.cmpunjabrashancard.pk/series/selvein/",
@@ -5035,9 +5059,9 @@
 "s": "MHScans",
 "t": "Venganza Del Futbolista Regresor",
 "c": "9",
-"u": "https://mhscans.com/comics/venganza-del-futbolista-regresor",
+"u": "https://mhscans.com/leer/njVWUHaclkJuCdcnwOh5s",
 "f": 1798430105,
-"p": true
+"p": false
 },
 {
 "s": "MHScans",
@@ -5701,6 +5725,14 @@
 "c": "32",
 "u": "https://raventard.xyz/hz2/una-dragon-comienza-a-disfrutar-la-vida/32",
 "f": 1798343705,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Un héroe que sabe lo que hace",
+"c": "53",
+"u": "https://olympusxyz.com/series/comic-un-heroe-que-sabe-lo-que-hace/capitulo/53",
+"f": 1798331037,
 "p": false
 },
 {
