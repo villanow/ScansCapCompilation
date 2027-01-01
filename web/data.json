@@ -1,5 +1,77 @@
 [
 {
+"s": "Ragna",
+"t": "La primera temporada",
+"c": "2",
+"u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=5157",
+"f": 1798830345,
+"p": false
+},
+{
+"s": "Ragna",
+"t": "La primera temporada",
+"c": "1",
+"u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=5156",
+"f": 1798830345,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Lagrimas En Las Flores Marchitas",
+"c": "134",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/lagrimas-en-las-flores-marchitas/",
+"f": 1798830000,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Salt friend",
+"c": "92",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/salt-friend/",
+"f": 1798829930,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "La belleza de la clase 8",
+"c": "36",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/la-belleza-de-la-clase-8/",
+"f": 1798829754,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Érase Una Vez",
+"c": "30",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/erase-una-vez/",
+"f": 1798829725,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Abismo de sombras",
+"c": "91",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/abismo-de-sombras/",
+"f": 1798829397,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Nací como la hija de una humilde concubina",
+"c": "104",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/naci-como-la-hija-de-una-humilde-concubina/",
+"f": 1798829380,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Guerra de Extinción",
+"c": "23",
+"u": "https://olympusxyz.com/series/comic-guerra-de-extincion/capitulo/23",
+"f": 1798827481,
+"p": false
+},
+{
 "s": "Ikigai",
 "t": "Érase Una Vez",
 "c": "25",
@@ -6349,6 +6421,14 @@
 "c": "22",
 "u": "https://olympusxyz.com/series/comic-el-guardaespaldas-asesino/capitulo/22",
 "f": 1798274337,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Guerra de Extinción",
+"c": "22",
+"u": "https://olympusxyz.com/series/comic-guerra-de-extincion/capitulo/22",
+"f": 1798268876,
 "p": false
 },
 {
