@@ -1,6 +1,142 @@
 [
 {
 "s": "Ikigai",
+"t": "Érase Una Vez",
+"c": "22",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/erase-una-vez/",
+"f": 1798770742,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Bajo El Pelaje",
+"c": "8",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/bajo-el-pelaje/",
+"f": 1798770660,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Park Sujin y Baek Seojeong",
+"c": "15",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/park-sujin-y-baek-seojeong/",
+"f": 1798768855,
+"p": false
+},
+{
+"s": "Ragna",
+"t": "Park Sujin y Baek Seojeong",
+"c": "15",
+"u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=5155",
+"f": 1798768846,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Invocador de Demonios, Yo Soy el Abismo",
+"c": "100",
+"u": "https://mhscans.com/comics/invocador-de-demonios-yo-soy-el-abismo",
+"f": 1798767946,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Emperador Marcial que Sube de Nivel",
+"c": "101",
+"u": "https://mhscans.com/comics/emperador-marcial-que-sube-de-nivel",
+"f": 1798767766,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Reencarnando Como El NPC Más Fuerte",
+"c": "179",
+"u": "https://mhscans.com/comics/reencarnando-como-el-npc-mas-fuerte",
+"f": 1798767766,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Reencarnando Como El NPC Más Fuerte",
+"c": "173",
+"u": "https://mhscans.com/leer/SZv-oHRrAHfND7qMXzEwO",
+"f": 1798767766,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "De Un Simple Plebeyo A Duque En Otro Mundo",
+"c": "176",
+"u": "https://mhscans.com/comics/de-un-simple-plebeyo-a-duque-en-otro-mundo",
+"f": 1798767706,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Emperador Marcial que Sube de Nivel",
+"c": "95",
+"u": "https://mhscans.com/leer/ZUk448IY8CiU-VJLT4PiW",
+"f": 1798767706,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Emperador Marcial que Sube de Nivel",
+"c": "94",
+"u": "https://mhscans.com/leer/Wlz8Txy91k2_ll8v9qMcS",
+"f": 1798767706,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "De Un Simple Plebeyo A Duque En Otro Mundo",
+"c": "170",
+"u": "https://mhscans.com/leer/Pb7cjDK78r0tyvq8C-zoN",
+"f": 1798767646,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Estoy con los Inmortales de la Música",
+"c": "106",
+"u": "https://mhscans.com/leer/acxsoJr4JuhT-7eegOIK4",
+"f": 1798767586,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "El Camino del Chamán",
+"c": "172",
+"u": "https://mhscans.com/leer/fBdZ6eCFAvUFuEa_Zu4U1",
+"f": 1798767526,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Actor Devorador de Guiones",
+"c": "46",
+"u": "https://mhscans.com/leer/1kN7L8NWL7FEZbWc_71kp",
+"f": 1798767466,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Convirtiéndose en el Maestro de Espadas de la Familia Tang",
+"c": "120.1",
+"u": "https://mhscans.com/leer/asC28p-ZqFXCy08sJ6qDO",
+"f": 1798767406,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Mantenga un perfil bajo, Líder de Secta",
+"c": "591",
+"u": "https://mhscans.com/leer/XfV01ke0xIJ2aMhNpUu_0",
+"f": 1798767406,
+"p": false
+},
+{
+"s": "Ikigai",
 "t": "Una Estrella Que No Está Sola",
 "c": "1",
 "u": "https://visualikigai.cmpunjabrashancard.pk/series/una-estrella-que-no-esta-sola/",
@@ -7472,6 +7608,30 @@
 "p": false
 },
 {
+"s": "MHScans",
+"t": "Actor Devorador de Guiones",
+"c": "45",
+"u": "https://mhscans.com/leer/9OQrGRBw9pjm4YyBEl9qQ",
+"f": 1797561166,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Convirtiéndose en el Maestro de Espadas de la Familia Tang",
+"c": "119",
+"u": "https://mhscans.com/leer/azza817sBRMnXl3RSMZTz",
+"f": 1797561166,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Mantenga un perfil bajo, Líder de Secta",
+"c": "590",
+"u": "https://mhscans.com/leer/IMUTEj5m01WTwebp59O9x",
+"f": 1797561166,
+"p": false
+},
+{
 "s": "Olympus",
 "t": "Empiezo con 13 Rasgos Ocultos",
 "c": "59",
@@ -7857,6 +8017,22 @@
 },
 {
 "s": "MHScans",
+"t": "El Camino del Chamán",
+"c": "171",
+"u": "https://mhscans.com/leer/TjUGQaEotq_LY7T9PnhTG",
+"f": 1796956366,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Estoy con los Inmortales de la Música",
+"c": "105",
+"u": "https://mhscans.com/leer/4frWUum4m9aDsmmqUZnaF",
+"f": 1796956366,
+"p": false
+},
+{
+"s": "MHScans",
 "t": "Artes Liberales X Ciencias",
 "c": "14",
 "u": "https://mhscans.com/leer/yTFmbz-rg4q2ccVW_dpjb",
@@ -8057,6 +8233,14 @@
 },
 {
 "s": "MHScans",
+"t": "Convirtiéndose en el Maestro de Espadas de la Familia Tang",
+"c": "118",
+"u": "https://mhscans.com/leer/oa1coSX8Z-7uxO85SSSbi",
+"f": 1795746766,
+"p": false
+},
+{
+"s": "MHScans",
 "t": "Subo de nivel comiendo!",
 "c": "208",
 "u": "https://mhscans.com/comics/subo-de-nivel-comiendo",
@@ -8113,6 +8297,14 @@
 },
 {
 "s": "MHScans",
+"t": "De Un Simple Plebeyo A Duque En Otro Mundo",
+"c": "170.5",
+"u": "https://mhscans.com/leer/hT25OU-rTNRk8xXC0i6C6",
+"f": 1795141966,
+"p": false
+},
+{
+"s": "MHScans",
 "t": "La hija menor de la legendaria familia de espadas y magia",
 "c": "31",
 "u": "https://mhscans.com/leer/a7Kemvcdx8PXCRlioPWYn",
@@ -8133,6 +8325,78 @@
 "c": "32",
 "u": "https://mhscans.com/comics/convirtiendome-en-el-mejor-inversor-con-mi-sistema-vip",
 "f": 1793244720,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "El Camino del Chamán",
+"c": "174.1",
+"u": "https://mhscans.com/comics/el-camino-del-chaman",
+"f": 1792722766,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "El Camino del Chamán",
+"c": "173",
+"u": "https://mhscans.com/comics/el-camino-del-chaman",
+"f": 1792722766,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Actor Devorador de Guiones",
+"c": "50",
+"u": "https://mhscans.com/comics/actor-devorador-de-guiones",
+"f": 1792117966,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Actor Devorador de Guiones",
+"c": "49",
+"u": "https://mhscans.com/comics/actor-devorador-de-guiones",
+"f": 1792117966,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Convirtiéndose en el Maestro de Espadas de la Familia Tang",
+"c": "120.2",
+"u": "https://mhscans.com/leer/ZP54-LOt_ZhC7txDj_e9y",
+"f": 1792117966,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Estoy con los Inmortales de la Música",
+"c": "108",
+"u": "https://mhscans.com/comics/estoy-con-los-inmortales-de-la-musica",
+"f": 1792117966,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Estoy con los Inmortales de la Música",
+"c": "107",
+"u": "https://mhscans.com/comics/estoy-con-los-inmortales-de-la-musica",
+"f": 1792117966,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Mantenga un perfil bajo, Líder de Secta",
+"c": "594",
+"u": "https://mhscans.com/comics/mantenga-un-perfil-bajo-lider-de-secta",
+"f": 1792117966,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Mantenga un perfil bajo, Líder de Secta",
+"c": "593",
+"u": "https://mhscans.com/comics/mantenga-un-perfil-bajo-lider-de-secta",
+"f": 1792117966,
 "p": true
 },
 {
