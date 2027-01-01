@@ -61,6 +61,8 @@ if(nuevo&&usuario&&nuevo.id===usuario.id){usuario=nuevo;return}
 const mio=++turno;usuario=nuevo;perfil=null;ocupado=false;estado=nuevo?"dentro":"fuera";
 if(nuevo)aviso="";
 pintarCuenta();
+// sincro.js cambia entre la biblioteca local y la de la cuenta.
+dispatchEvent(new CustomEvent("cuenta",{detail:{id:nuevo?.id||null,cliente}}));
 // Fuera del aviso de Supabase, para no bloquear su gestión de la sesión.
 if(nuevo)setTimeout(()=>leerPerfil(nuevo.id,mio),0)}
 
@@ -103,5 +105,7 @@ if(error&&usuario)aviso="No se pudo cerrar la sesión. Revisa tu conexión e int
 pintarCuenta()};
 // Si se vuelve atrás desde Discord, el botón no debe quedarse bloqueado.
 addEventListener("pageshow",e=>{if(e.persisted){ocupado=false;pintarCuenta()}});
+// Si no había conexión al abrir, se vuelve a comprobar la sesión al recuperarla.
+addEventListener("online",()=>{if(!cliente&&!ocupado)iniciar()});
 iniciar();
 })();

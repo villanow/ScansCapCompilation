@@ -97,6 +97,13 @@ body.normal .malla{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .new{position:absolute;left:6px;top:8px;z-index:1;padding:2px 6px;border-radius:6px;background:rgb(6 46 34/.9);color:var(--menta);font:700 9px var(--texto);letter-spacing:.09em}
 .est{position:absolute;right:5px;top:5px;z-index:1;width:32px;height:32px;min-height:0;padding:0;font-size:15px;line-height:1;background:rgb(11 11 13/.7);border-color:transparent;color:#d4d4da}
 button.est[aria-pressed="true"]{background:rgb(11 11 13/.8);border-color:transparent;color:#fbbf24}
+.cor{position:absolute;right:5px;top:41px;z-index:1;width:32px;height:32px;min-height:0;padding:0;font-size:15px;line-height:1;background:rgb(11 11 13/.7);border-color:transparent;color:#d4d4da}
+button.cor[aria-pressed="true"]{background:rgb(11 11 13/.8);border-color:transparent;color:#fb7185}
+#flib{align-items:center;margin-bottom:18px}#flib select{flex:1 1 160px;max-width:240px}
+.sinc-franja{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:-8px 0 18px;padding:10px 12px;border:1px solid var(--acc);border-radius:var(--r2);background:var(--card);font-size:12.5px}
+#sinc{margin:0 0 14px}#sinc button{width:100%;min-height:44px;border-radius:var(--r2);margin-bottom:8px}
+#sinc-subir{padding:12px;border:1px solid var(--acc);border-radius:var(--r2);margin-bottom:8px}
+.choque{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--ambar);border-radius:var(--r2);margin-bottom:8px;font-size:12.5px}.choque .acc2 button{flex:1 1 140px;margin:0}
 .inf{display:flex;flex-direction:column;gap:3px;flex:1;padding:8px 9px 10px}
 .inf b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;font-size:12.5px;font-weight:600;line-height:1.35}
 .inf small{font-size:11px;color:var(--ter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -279,6 +286,8 @@ section[data-marca="Raven"] .fh h2{font-size:22px}
 <div id="panel" hidden><div class="sel"><select id="o" aria-label="Orden"><option value="">Más recientes</option><option value="az">Nombre (A-Z)</option></select><select id="g" aria-label="Género"></select><select id="k" aria-label="Tipo"></select></div>
 <div class="bar"><input type="checkbox" id="x" hidden><button type="button" id="m18" aria-pressed="false">Modo +18</button><button type="button" id="dens">Portadas pequeñas</button><button type="button" id="r" disabled>Limpiar filtros</button></div></div>
 <h2 id="titulo" hidden></h2><span id="stats" hidden></span>
+<div id="sinc-franja" class="sinc-franja" hidden><span id="sinc-franja-txt"></span><button type="button" id="sinc-ir">Ver en Mi cuenta</button></div>
+<div id="flib" class="bar" hidden><select id="fe" aria-label="Estado"><option value="">Todos los estados</option><option>Leyendo</option><option>Por comenzar</option><option>En pausa</option><option>Completada</option><option>Abandonada</option></select><button type="button" id="ffav" aria-pressed="false">♥ Favoritas</button></div>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
 <div id="l"><div class="esq"></div></div><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
 <footer><p id="a"></p>
@@ -290,20 +299,20 @@ section[data-marca="Raven"] .fh h2{font-size:22px}
 </main>
 <main id="desc" hidden><button type="button" id="atras">← Volver</button><h2>Descubrir</h2><p>Más sitios de scans para visitar. Sus capítulos no se actualizan aquí.</p><div id="sitios"></div><p>¿Tienes un scan y quieres aparecer? <a id="dc4" style="color:var(--fg)" target="_blank" rel="noopener">Escríbenos en Discord</a>.</p></main>
 <main id="copias" hidden><button type="button" id="atras2">← Volver</button><h2>Copia de seguridad</h2><div class="panel" id="copia">
-<p>Tus datos se guardan solo en este navegador. Puedes perderlos si borras los datos del navegador, cambias de dispositivo o lo desinstalas.</p>
+<p>Sin sesión, tus datos se guardan solo en este navegador y puedes perderlos si borras sus datos o cambias de dispositivo. Con sesión, la biblioteca, favoritas, estados y capítulos también se guardan en tu cuenta; el historial no.</p>
 <p id="copia-fecha"></p>
 <div class="acc2"><button type="button" id="exportar">Exportar copia de seguridad</button><button type="button" id="importar">Importar copia de seguridad</button></div>
 <input type="file" id="archivo" accept=".json,application/json" hidden>
 <p id="copia-msg" role="status"></p>
-<div id="copia-resumen" hidden><p id="copia-datos"></p><div class="acc2"><button type="button" id="restaurar">Reemplazar mis datos</button><button type="button" id="cancelar">Cancelar</button></div></div>
-<p>Exportar crea un archivo: guárdalo en un lugar seguro. No se sube a ningún servidor.</p></div></main>
+<div id="copia-resumen" hidden><p id="copia-datos"></p><div class="acc2"><button type="button" id="restaurar">Combinar con mis datos</button><button type="button" id="restaurar2" hidden>Combinar usando los datos de la copia</button><button type="button" id="cancelar">Cancelar</button></div></div>
+<p>Exportar crea un archivo en tu dispositivo: guárdalo en un lugar seguro. Importar combina la copia con lo que ya tienes, sin borrar nada; con sesión, lo combinado se guarda en tu cuenta.</p></div></main>
 <main id="vcuenta" hidden><button type="button" id="atras3">← Volver</button><h2>Mi cuenta</h2><div class="panel" id="cta">
 <p id="cta-cargando" role="status">Comprobando tu sesión…</p>
 <p id="cta-aviso" role="alert" hidden></p>
 <div id="cta-fuera" hidden><p>No has iniciado sesión. No hace falta para usar la web.</p><button type="button" id="entrar-discord">Iniciar sesión con Discord</button></div>
-<div id="cta-dentro" hidden><div class="quien"><i id="cta-foto"></i><div><b id="cta-nombre"></b><small>Sesión iniciada con Discord</small></div></div><button type="button" id="salir">Cerrar sesión</button></div>
+<div id="cta-dentro" hidden><div class="quien"><i id="cta-foto"></i><div><b id="cta-nombre"></b><small>Sesión iniciada con Discord</small></div></div><div id="sinc" hidden><p id="sinc-estado" role="status"></p><div id="sinc-subir" hidden><p id="sinc-subir-txt"></p><button type="button" id="sinc-agregar">Agregar a mi cuenta</button><button type="button" id="sinc-preferir" hidden>Usar los datos de este teléfono</button></div><p id="sinc-resultado" role="status" hidden></p><div id="sinc-lista"></div><button type="button" id="sinc-ahora">Sincronizar ahora</button></div><button type="button" id="salir">Cerrar sesión</button></div>
 <p class="nota"><b>Qué se guarda.</b> Al entrar, Discord entrega a Supabase (el servicio de cuentas) tu nombre, foto, correo e identificador de Discord. Supabase los guarda, junto con tu perfil de ScansCap Compilation (nombre y foto) y datos técnicos de la sesión, como la dirección IP y el navegador. Este navegador guarda la sesión iniciada.</p>
-<p class="nota">Tu biblioteca y tu progreso no se envían: quedan solo en este navegador y todavía no se sincronizan entre dispositivos.</p>
+<p class="nota"><b>Tu biblioteca.</b> Sin sesión se guarda solo en este navegador. Con sesión, tus obras guardadas, favoritas, estados y capítulos se guardan también en Supabase, asociados a tu cuenta, para verlos en otros dispositivos. Lo que ya tenías sin sesión solo se sube si tocas «Agregar a mi cuenta». El historial no se sube: queda en este navegador. Al cerrar sesión deja de mostrarse lo de tu cuenta; los cambios sin enviar se conservan en este navegador hasta que vuelvas a entrar.</p>
 <p class="nota"><b>Eliminar tus datos.</b> Pide que borren tu cuenta y perfil de ScansCap Compilation desde <a id="dc5" href="https://discord.gg/MRB3YmvEEE" target="_blank" rel="noopener">nuestro servidor de Discord</a>. No publiques tu correo en canales abiertos. Esto no elimina tu cuenta de Discord. Cerrar sesión, o quitar el permiso en Discord (Ajustes → Aplicaciones autorizadas), no borra los datos ya guardados.</p></div></main>
 <main id="ficha" hidden></main>
 <nav id="barra" aria-label="Secciones"><button type="button" id="ini" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span>Inicio</span></button><button type="button" id="novb" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 7 3 7 3 9H3c0-2 3-2 3-9M10 21h4"/></svg><span>Novedades</span><em id="novn" hidden></em></button><button type="button" id="vf" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v16M14.5 5l5 14.5"/></svg><span>Biblioteca</span></button><button type="button" id="bdes" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Descubrir</span></button><button type="button" id="bcop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg><span>Copia</span></button></nav>
@@ -375,26 +384,32 @@ T.sort((a,b)=>b.f-a.f)}
 let ICONOS={};
 const mini=u=>urlSegura(u)?`<img class="mini" src="${esc(urlSegura(u))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
 const color=n=>Object.prototype.hasOwnProperty.call(K,n)?K[n]:"--acc";
-// Biblioteca: se guarda solo en este celular (clave "biblioteca", versión 1).
+// Biblioteca: sin sesión vive en este navegador (clave "biblioteca"). Con sesión la gestiona sincro.js.
+// obras = guardadas (con estado); favs = favoritas. Son independientes.
 const ESTADOS=["Leyendo","Por comenzar","En pausa","Completada","Abandonada"];
-let LIB={v:1,migrada:false,pendientes:[],obras:{},historial:[]},libDeOtraVersion=false,soloLib=false,histAbierto=false;
+let LIB={v:1,migrada:false,pendientes:[],obras:{},favs:{},historial:[]},libDeOtraVersion=false,soloLib=false,histAbierto=false;
 function leerBiblioteca(){
 let crudo=null;try{crudo=localStorage.getItem("biblioteca")}catch{}
 if(!crudo)return;
 try{const d=JSON.parse(crudo);if(!d||typeof d!=="object"||!d.obras||typeof d.obras!=="object")throw 0;
 if(d.v>1)libDeOtraVersion=true;
 LIB.migrada=!!d.migrada;LIB.historial=Array.isArray(d.historial)?d.historial.filter(x=>x&&typeof x.t==="string"&&typeof x.q==="string"&&Number.isFinite(x.f)).slice(0,100):[];LIB.pendientes=Array.isArray(d.pendientes)?d.pendientes.filter(Array.isArray):[];
-for(const [id,e] of Object.entries(d.obras))if(id!=="__proto__"&&e&&typeof e.scan==="string"&&typeof e.t==="string")LIB.obras[id]={...e,estado:ESTADOS.includes(e.estado)?e.estado:"Por comenzar"}}
+for(const [id,e] of Object.entries(d.obras))if(id!=="__proto__"&&e&&typeof e.scan==="string"&&typeof e.t==="string")LIB.obras[id]={...e,estado:ESTADOS.includes(e.estado)?e.estado:"Por comenzar"};
+for(const [id,e] of Object.entries(d.favs||{}))if(id!=="__proto__"&&e&&typeof e.scan==="string"&&typeof e.t==="string")LIB.favs[id]=e}
 catch{try{localStorage.setItem("biblioteca_respaldo",crudo)}catch{}}}
 // Si una restauración de copia se interrumpió, se recuperan los datos de antes.
 const CLAVES=["biblioteca","favoritos","modo18","visita"];
 function reponer(foto){for(const k of CLAVES)if(k in foto)localStorage.removeItem(k);for(const k of CLAVES)if(typeof foto[k]==="string")localStorage.setItem(k,foto[k])}
 try{const t=localStorage.getItem("copia_temporal");if(t){reponer(JSON.parse(t));localStorage.removeItem("copia_temporal")}}catch{}
 leerBiblioteca();
-const guardar=()=>{if(libDeOtraVersion)return;try{localStorage.setItem("biblioteca",JSON.stringify(LIB))}catch{}};
+const guardar=()=>{if(window.SINCRO?.activo()){SINCRO.registrar();return}if(libDeOtraVersion)return;try{localStorage.setItem("biblioteca",JSON.stringify(LIB))}catch{}};
 const ahora=()=>Math.floor(Date.now()/1000);
 const ultimo=o=>o.caps.length?parseFloat(o.caps[0].c)||0:0;
 const guardada=id=>Object.prototype.hasOwnProperty.call(LIB.obras,id)?LIB.obras[id]:null;
+const favorita=id=>Object.prototype.hasOwnProperty.call(LIB.favs,id)?LIB.favs[id]:null;
+function ponerFav(o,v){if(v===!!favorita(o.id))return;
+if(v)LIB.favs[o.id]={scan:o.s,t:o.t,i:o.i,h:o.h,a:o.a};else delete LIB.favs[o.id];
+anotar(o,v?"Marcada como favorita":"Quitada de favoritas");guardar()}
 // Historial: solo lo que la web puede saber. Abrir un capítulo no es leerlo.
 function anotar(o,q){const u=LIB.historial[0];if(u&&u.t===o.t&&u.scan===o.s&&u.q===q&&ahora()-u.f<60)return;LIB.historial.unshift({f:ahora(),t:o.t,scan:o.s,q});LIB.historial.length=Math.min(LIB.historial.length,100)}
 function ponerEstado(o,estado){
@@ -405,6 +420,8 @@ const e=guardada(o.id)||{scan:o.s,agregada:ahora(),visto:ultimo(o)};
 LIB.obras[o.id]={...e,t:o.t,i:o.i,h:o.h,a:o.a,estado,modificada:ahora()};guardar()}
 // Pasa los favoritos anteriores (sin borrarlos) y mantiene al día los datos guardados.
 function ponerAlDia(){
+// Con sesión no se cambian identificadores: solo se refrescan título y portada en pantalla.
+if(window.SINCRO?.activo()){for(const lista of [LIB.obras,LIB.favs])for(const [id,e] of Object.entries(lista)){const o=T.find(x=>x.id===id);if(o)Object.assign(e,{t:o.t,i:o.i,h:o.h,a:o.a})}return}
 if(!LIB.migrada){let f={};try{f=JSON.parse(localStorage.getItem("favoritos"))||{}}catch{}
 for(const [viejo,scans] of Object.entries(f&&typeof f==="object"?f:{}))for(const [scan,n] of Object.entries(scans&&typeof scans==="object"?scans:{}))LIB.pendientes.push([viejo.replace(/^obra-/,""),scan,Number(n)||0]);
 LIB.migrada=true}
@@ -413,9 +430,12 @@ if(!guardada(o.id)){ponerEstado(o,"Por comenzar");LIB.obras[o.id].visto=n;LIB.hi
 for(const [id,e] of Object.entries(LIB.obras)){let o=T.find(x=>x.id===id);
 if(!o){o=T.find(x=>x.s===e.scan&&titulo(x.t)===titulo(e.t)&&!guardada(x.id));if(o){delete LIB.obras[id];LIB.obras[o.id]=e}}
 if(o)Object.assign(e,{t:o.t,i:o.i,h:o.h,a:o.a})}
+for(const [id,e] of Object.entries(LIB.favs)){let o=T.find(x=>x.id===id);
+if(!o){o=T.find(x=>x.s===e.scan&&titulo(x.t)===titulo(e.t)&&!favorita(x.id));if(o){delete LIB.favs[id];LIB.favs[o.id]=e}}
+if(o)Object.assign(e,{t:o.t,i:o.i,h:o.h,a:o.a})}
 guardar()}
 // Una obra guardada que ya no está en la lista se muestra con los datos que se guardaron.
-const deBiblioteca=id=>{const e=guardada(id);return e&&{id,s:e.scan,t:e.t,f:0,g:[],k:null,a:!!e.a,i:e.i||"",d:"",h:e.h||"",caps:[]}};
+const deBiblioteca=id=>{const e=guardada(id)||favorita(id);return e&&{id,s:e.scan,t:e.t,f:0,g:[],k:null,a:!!e.a,i:e.i||"",d:"",h:e.h||"",caps:[]}};
 const buscar=id=>T.find(o=>o.id===id)||deBiblioteca(id);
 const esNuevo=o=>{const e=guardada(o.id);return!!e&&ultimo(o)>(e.visto??Infinity)};
 // Abrir un capítulo solo quita la etiqueta "Nuevo"; no lo marca como leído.
@@ -429,9 +449,10 @@ if(n===null){const e=guardada(o.id);if(e&&e.cap!==undefined){delete e.cap;e.modi
 const e=guardada(o.id);if(!e||e.estado==="Por comenzar")ponerEstado(o,"Leyendo");
 const g=guardada(o.id);if(g.cap!==n){g.cap=n;g.modificada=ahora();anotar(o,`Vas en el capítulo ${n}`)}guardar()}
 document.addEventListener("click",visto);document.addEventListener("auxclick",visto);
-const estrella=o=>{const e=guardada(o.id);return`<button type="button" class="est" data-fav="${esc(o.id)}" aria-pressed="${!!e}" aria-label="${e?"En tu biblioteca: "+esc(e.estado):"Guardar en biblioteca"}: ${esc(o.t)}">${e?"★":"☆"}</button>`};
+const estrella=o=>{const e=guardada(o.id),fv=!!favorita(o.id);return`<button type="button" class="cor" data-cor="${esc(o.id)}" aria-pressed="${fv}" aria-label="${fv?"Quitar de favoritas":"Marcar como favorita"}: ${esc(o.t)}">${fv?"♥":"♡"}</button><button type="button" class="est" data-fav="${esc(o.id)}" aria-pressed="${!!e}" aria-label="${e?"En tu biblioteca: "+esc(e.estado):"Guardar en biblioteca"}: ${esc(o.t)}">${e?"★":"☆"}</button>`};
 function base(){
-if(soloLib)return Object.keys(LIB.obras).map(buscar).filter(o=>s=="Todos"||o.s===s).sort((a,b)=>b.f-a.f);
+if(soloLib){const fe=$("fe").value,ff=$("ffav").getAttribute("aria-pressed")==="true";
+return[...new Set([...Object.keys(LIB.obras),...Object.keys(LIB.favs)])].map(buscar).filter(o=>(s=="Todos"||o.s===s)&&(!fe||guardada(o.id)?.estado===fe)&&(!ff||favorita(o.id))).sort((a,b)=>b.f-a.f)}
 return T.filter(o=>(s=="Todos"||o.s===s)&&($("x").checked||!o.a))}
 const delDia=o=>Date.now()/1000-o.f<86400;
 function novedades(){const n=base().filter(nuevosDe).length;$("novn").hidden=!n;$("novn").textContent=n>99?"99+":n;return n}
@@ -453,7 +474,7 @@ if(!o){F.hidden=true;document.body.style.overflow="";return}
 document.body.style.overflow="hidden";
 const img=urlSegura(o.i),ir=urlSegura(o.h);
 const caps=o.caps.map(c=>{const u=urlSegura(c.u);return u?`<a class="cap" data-o="${esc(o.id)}" data-c="${esc(c.c)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}<span>${hace(c.f)}</span></a>`:""}).join("");
-F.innerHTML=`<div class="hoja"><div class="ban">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<button type="button" id="volver">✕ Cerrar</button></div><div class="cuerpo"><div class="cab"><div class="caratula">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><div><h2>${esc(o.t)}</h2><span class="origen" data-marca="${esc(o.s)}" style="--k:var(${color(o.s)})">${mini(ICONOS[o.s])}${esc(o.s)}</span></div></div><div class="acc2"><select id="est" aria-label="Estado en tu biblioteca"></select><button type="button" id="com">Compartir</button></div><div class="tags">${[o.k,...o.g].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>${o.d?`<p>${esc(o.d)}</p>`:""}<div class="avance"><label for="cap">Voy en el capítulo</label><input id="cap" type="number" inputmode="decimal" min="0" max="100000" step="any"><button type="button" id="gcap">Guardar</button><p id="avance-info" role="status"></p></div>${ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(o.s)}</a>`:""}<h3>Capítulos</h3><div id="caps">${caps||"<p>No hay capítulos recientes de esta obra en la lista.</p>"}</div></div></div>`;
+F.innerHTML=`<div class="hoja"><div class="ban">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<button type="button" id="volver">✕ Cerrar</button></div><div class="cuerpo"><div class="cab"><div class="caratula">${img?`<img src="${esc(img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div><div><h2>${esc(o.t)}</h2><span class="origen" data-marca="${esc(o.s)}" style="--k:var(${color(o.s)})">${mini(ICONOS[o.s])}${esc(o.s)}</span></div></div><div class="acc2"><select id="est" aria-label="Estado en tu biblioteca"></select><button type="button" id="fav2"></button><button type="button" id="com">Compartir</button></div><div class="tags">${[o.k,...o.g].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>${o.d?`<p>${esc(o.d)}</p>`:""}<div class="avance"><label for="cap">Voy en el capítulo</label><input id="cap" type="number" inputmode="decimal" min="0" max="100000" step="any"><button type="button" id="gcap">Guardar</button><p id="avance-info" role="status"></p></div>${ir?`<a class="ir" href="${esc(ir)}" target="_blank" rel="noopener noreferrer">Ver la obra en ${esc(o.s)}</a>`:""}<h3>Capítulos</h3><div id="caps">${caps||"<p>No hay capítulos recientes de esta obra en la lista.</p>"}</div></div></div>`;
 const menu=()=>{const e=guardada(o.id);$("est").innerHTML=`<option value="">${e?"Quitar de mi biblioteca":"☆ Guardar en biblioteca"}</option>`+ESTADOS.map(n=>`<option>${n}</option>`).join("");$("est").value=e?e.estado:""};
 const avance=()=>{const c=leido(o),f=faltan(o);$("cap").value=c??"";
 if(c===null){$("avance-info").textContent="Escribe el número y toca Guardar.";return}
@@ -461,15 +482,17 @@ const sig=[...o.caps].reverse().find(x=>parseFloat(x.c)>c&&parseFloat(x.c)<=Math
 $("avance-info").innerHTML=(f===null?`Guardado: capítulo ${c}.`:f===0?"Vas al día.":`Último: ${esc(o.caps[0].c)} · te faltan aprox. ${f}.`)+(sig?` <a class="cap" data-o="${esc(o.id)}" data-c="${esc(sig.c)}" href="${esc(urlSegura(sig.u))}" target="_blank" rel="noopener noreferrer">Abrir capítulo ${esc(sig.c)}</a>`:"")};
 $("est").onchange=()=>{const c=leido(o);if($("est").value||c===null||confirm(`Se perderá tu progreso (capítulo ${c}). ¿Quitar de tu biblioteca?`))ponerEstado(o,$("est").value);menu();avance();pintar()};menu();avance();
 $("gcap").onclick=()=>{const t=$("cap").value.trim(),n=Number(t);if($("cap").validity.badInput||t&&!(n>=0&&n<=100000)){$("avance-info").textContent="Escribe un número válido.";return}ponerCapitulo(o,t?n:null);menu();avance();pintar()};
+const corazon=()=>{const v=!!favorita(o.id);$("fav2").textContent=v?"♥ Favorita":"♡ Favorita";$("fav2").setAttribute("aria-pressed",v)};corazon();
+$("fav2").onclick=()=>{ponerFav(o,!favorita(o.id));corazon();pintar()};
 $("com").onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:o.t,url});else{await navigator.clipboard.writeText(url);$("com").textContent="Enlace copiado"}}catch(e){if(e.name!=="AbortError")$("com").textContent="Copia la dirección de arriba"}};
 $("volver").onclick=()=>{location.hash=""};
 F.hidden=false;F.scrollTop=0}
 addEventListener("hashchange",ruta);
 $("bf").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;$("bf").setAttribute("aria-expanded",!p.hidden)};
-function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloNov||soloLib||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value);$("r").disabled=estadoCarga!=="ok"||!hay}
+function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloNov||soloLib||Boolean($("fe").value)||$("ffav").getAttribute("aria-pressed")==="true"||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value);$("r").disabled=estadoCarga!=="ok"||!hay}
 function pintar(){
 if(estadoCarga==="error"){$("l").innerHTML="";$("cnt").textContent="";$("v").hidden=false;$("v").textContent="No se pudieron cargar los datos. Recarga la página.";$("m").hidden=true;actualizarBtnLimpiar();return}
-const hayNuevas=novedades();marcarBarra();
+const hayNuevas=novedades();marcarBarra();$("flib").hidden=!soloLib;
 const b=soloNov?base().filter(hayNuevas?nuevosDe:delDia):base();
 opciones($("g"),"Todos los géneros",b.flatMap(o=>o.g.length?o.g:["Sin género"]));
 opciones($("k"),"Todo tipo",b.map(o=>o.k||"Sin tipo"));
@@ -480,12 +503,12 @@ const tarjeta=(o,modo)=>{const c=o.caps[0],img=urlSegura(o.i),va=leido(o),f=falt
 const pie=modo==="seguir"||soloLib&&va!==null?(va===null?"Sin capítulo anotado":`Vas en ${va}${f?` · faltan ${f}`:""}`):c?`Cap. ${c.c}${c.p?" 💎":""} · ${hace(c.f)}`:"Sin novedades";
 return`<div class="t" style="--k:var(${color(o.s)})"><a class="port" href="#${esc(o.id)}" aria-label="Ver ${esc(o.t)}">${esc(o.t.split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase())}${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}${esNuevo(o)||c&&reciente(c)?`<span class="new">NUEVO</span>`:""}<span class="pill">${esc(pie)}</span></a>${estrella(o)}<div class="inf"><b>${esc(o.t)}</b><small>${soloLib||modo?mini(ICONOS[o.s])+esc(o.s):esc([o.k,...o.g.slice(0,2)].filter(Boolean).join(" · "))}</small></div></div>`};
 let grupos;
-if(soloLib){grupos=ESTADOS.map(n=>({n,l:x.filter(o=>guardada(o.id)?.estado===n)})).filter(v=>v.l.length);
+if(soloLib){grupos=[...ESTADOS.map(n=>({n,l:x.filter(o=>guardada(o.id)?.estado===n)})),{n:"Favoritas sin guardar",l:x.filter(o=>!guardada(o.id))}].filter(v=>v.l.length);
 const total=Object.values(LIB.obras),conCap=total.filter(e=>Number.isFinite(e.cap)).length;
-const cifras=[["Guardadas",total.length],...ESTADOS.map(n=>[n,total.filter(e=>e.estado===n).length]),["Con progreso",conCap]];
+const cifras=[["Guardadas",total.length],...ESTADOS.map(n=>[n,total.filter(e=>e.estado===n).length]),["Con progreso",conCap],["Favoritas",Object.keys(LIB.favs).length]];
 const cuando=t=>new Date(t*1000).toLocaleString("es-MX",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
 $("l").innerHTML=grupos.map(({n,l})=>`<section data-estado="${n}" style="--k:var(--acc)"><div class="fh"><h2>${n}</h2><span class="n">${l.length}</span></div><div class="malla">${l.map(o=>tarjeta(o)).join("")}</div></section>`).join("")
-+(total.length?`<details class="panel" id="cif"><summary>Tus números</summary><div class="cifras">${cifras.map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join("")}</div></details>`:"")
++(total.length||Object.keys(LIB.favs).length?`<details class="panel" id="cif"><summary>Tus números</summary><div class="cifras">${cifras.map(([n,v])=>`<div><b>${v}</b>${n}</div>`).join("")}</div></details>`:"")
 +(LIB.historial.length?`<details class="panel" id="his"${histAbierto?" open":""}><summary>Historial</summary><ul class="hist">${LIB.historial.slice(0,30).map(x=>`<li><b>${esc(x.t)}</b> · ${esc(x.scan)}<br>${esc(x.q)} · ${esc(cuando(x.f))}</li>`).join("")}</ul><button type="button" id="bhist">Borrar historial</button></details>`:"");
 if($("his"))$("his").ontoggle=e=>{histAbierto=e.target.open}}
 else{grupos=(s=="Todos"?Object.keys(K):[s]).map(n=>({n,l:x.filter(o=>o.s===n)})).filter(v=>v.l.length);
@@ -503,19 +526,20 @@ const fila=(t,l,modo)=>l.length?`<section style="--k:var(--acc)"><div class="fh"
 $("l").insertAdjacentHTML("afterbegin",fila("Continuar leyendo",seguir,"seguir")+fila("Nuevo en tu biblioteca",nuevas,"nuevo")+fila("Por comenzar",porver))}}
 const obras=`${x.length} ${x.length===1?"obra":"obras"}`;
 $("titulo").hidden=false;$("titulo").textContent=soloLib?"Tu biblioteca":soloNov?"Novedades":"Últimos capítulos";
-$("stats").hidden=false;$("stats").textContent=soloLib?`${obras} • se guarda solo en este teléfono`:(soloNov?(hayNuevas?"Desde tu última visita • ":"Últimas 24 horas • "):"")+`${obras} • ${grupos.length} ${grupos.length===1?"scan":"scans"}`;
+$("stats").hidden=false;$("stats").textContent=soloLib?`${obras} • ${window.SINCRO?.activo()?SINCRO.textoEstado():"se guarda solo en este teléfono"}`:(soloNov?(hayNuevas?"Desde tu última visita • ":"Últimas 24 horas • "):"")+`${obras} • ${grupos.length} ${grupos.length===1?"scan":"scans"}`;
 $("cnt").textContent="";
 $("v").hidden=x.length>0;
-$("v").textContent=x.length?"":(soloLib&&!Object.keys(LIB.obras).length?"Tu biblioteca está vacía. Toca ☆ en una obra para guardarla.":!soloLib&&!T.length?"No hay series disponibles todavía.":!soloLib&&!$("x").checked&&T.some(o=>o.a&&o.s===s)&&!b.length?"Activa el modo +18 para ver las obras de "+s+".":"No hay series que coincidan con los filtros. Prueba con otro género, tipo o scan.");
+$("v").textContent=x.length?"":(soloLib&&window.SINCRO?.activo()&&!SINCRO.cargado()&&!Object.keys(LIB.obras).length?"Cargando la biblioteca de tu cuenta…":soloLib&&!Object.keys(LIB.obras).length&&!Object.keys(LIB.favs).length?"Tu biblioteca está vacía. Toca ☆ en una obra para guardarla.":!soloLib&&!T.length?"No hay series disponibles todavía.":!soloLib&&!$("x").checked&&T.some(o=>o.a&&o.s===s)&&!b.length?"Activa el modo +18 para ver las obras de "+s+".":"No hay series que coincidan con los filtros. Prueba con otro género, tipo, estado o scan.");
 $("m").hidden=soloLib||s=="Todos"||x.length<=tope;
 actualizarBtnLimpiar()}
 const reiniciar=()=>{tope=30;pintar()};
 const marcarScan=()=>{[...$("f").children].forEach(c=>c.setAttribute("aria-pressed",c.textContent===s))};
-const limpiarFiltros=()=>{soloNov=false;soloLib=false;s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";reiniciar()};
+const limpiarLib=()=>{$("fe").value="";$("ffav").setAttribute("aria-pressed","false")};
+const limpiarFiltros=()=>{soloNov=false;soloLib=false;s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";limpiarLib();reiniciar()};
 ["Todos",...Object.keys(K)].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n==s);b.onclick=()=>{s=n;marcarScan();reiniciar()};$("f").append(b)});
 $("dens").onclick=()=>{const n=document.body.classList.toggle("normal");$("dens").textContent=n?"Portadas grandes":"Portadas pequeñas"};
 const ir=(nov,fav)=>{soloNov=nov;soloLib=fav;if(location.hash){location.hash=""}reiniciar();scrollTo(0,0)};
-$("ini").onclick=()=>{s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";ir(false,false)};
+$("ini").onclick=()=>{s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";limpiarLib();ir(false,false)};
 $("novb").onclick=()=>ir(true,false);$("vf").onclick=()=>ir(false,true);
 $("bdes").onclick=()=>{location.hash="descubrir";scrollTo(0,0)};
 $("bcop").onclick=()=>{location.hash="copia";scrollTo(0,0)};$("atras2").onclick=()=>{location.hash=""};
@@ -539,6 +563,7 @@ const prohibida=k=>k==="__proto__"||k==="constructor"||k==="prototype";
 const texto=(max,min=0)=>v=>typeof v==="string"&&v.length>=min&&v.length<=max;
 const numero=v=>Number.isFinite(v)&&v>=0;
 const CAMPOS={scan:texto(60,1),t:texto(500),estado:v=>ESTADOS.includes(v),i:texto(2000),h:texto(2000),a:v=>typeof v==="boolean",agregada:numero,modificada:numero,visto:numero,cap:v=>numero(v)&&v<=100000};
+const CAMPOS_FAV=["scan","t","i","h","a"];
 const soloClaves=(o,claves)=>esObjeto(o)&&Object.keys(o).every(k=>claves.includes(k));
 const esPendiente=x=>Array.isArray(x)&&x.length===3&&typeof x[0]==="string"&&typeof x[1]==="string"&&Number.isFinite(x[2]);
 const esSuceso=x=>soloClaves(x,["f","t","scan","q"])&&numero(x.f)&&texto(500)(x.t)&&texto(60)(x.scan)&&texto(200)(x.q);
@@ -555,10 +580,12 @@ const mal=()=>{throw new Error("La copia está incompleta o tiene datos que no c
 if(!soloClaves(c,["formato","version","exportado","datos"])||typeof c.exportado!=="string"||!Number.isFinite(Date.parse(c.exportado)))mal();
 const d=c.datos;if(!soloClaves(d,["biblioteca","favoritos","preferencias","visita"]))mal();
 const b=d.biblioteca,p=d.preferencias;
-if(!soloClaves(b,["v","migrada","pendientes","obras","historial"])||b.v!==1||typeof b.migrada!=="boolean")mal();
+if(!soloClaves(b,["v","migrada","pendientes","obras","favs","historial"])||b.v!==1||typeof b.migrada!=="boolean")mal();
 if(!Array.isArray(b.pendientes)||!b.pendientes.every(esPendiente)||!Array.isArray(b.historial)||b.historial.length>100||!b.historial.every(esSuceso)||!esObjeto(b.obras))mal();
 for(const [id,e] of Object.entries(b.obras)){
 if(!texto(300,1)(id)||prohibida(id)||!soloClaves(e,Object.keys(CAMPOS))||!["scan","t","estado"].every(k=>k in e)||!Object.entries(e).every(([k,v])=>CAMPOS[k](v)))mal()}
+if(b.favs!==undefined){if(!esObjeto(b.favs))mal();
+for(const [id,e] of Object.entries(b.favs))if(!texto(300,1)(id)||prohibida(id)||!soloClaves(e,CAMPOS_FAV)||!["scan","t"].every(k=>k in e)||!Object.entries(e).every(([k,v])=>CAMPOS[k](v)))mal()}
 if(d.favoritos!==null&&!esFavoritos(d.favoritos))mal();
 if(!soloClaves(p,["modo18"])||typeof p.modo18!=="boolean")mal();
 return{exportado:c.exportado,biblioteca:b,favoritos:d.favoritos,preferencias:p,visita:visitaValida(d.visita)}}
@@ -568,12 +595,39 @@ const obras={};
 for(const [id,e] of Object.entries(LIB.obras))obras[id]=Object.fromEntries(Object.entries(CAMPOS).filter(([k,ok])=>ok(e[k])).map(([k])=>[k,e[k]]));
 let favoritos=null;try{const f=JSON.parse(localStorage.getItem("favoritos"));
 if(esObjeto(f))favoritos=Object.fromEntries(Object.entries(f).filter(([k,v])=>!prohibida(k)&&esObjeto(v)).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).filter(([s])=>!prohibida(s)).map(([s,n])=>[s,Number(n)||0]))]))}catch{}
+const favs={};for(const [id,e] of Object.entries(LIB.favs))favs[id]=Object.fromEntries(CAMPOS_FAV.filter(k=>CAMPOS[k](e[k])).map(k=>[k,e[k]]));
 const copia={formato:FORMATO,version:1,exportado:new Date().toISOString(),datos:{biblioteca:{v:1,migrada:LIB.migrada,pendientes:LIB.pendientes.filter(esPendiente),obras,historial:LIB.historial.filter(esSuceso).map(({f,t,scan,q})=>({f,t,scan,q}))},favoritos,preferencias:{modo18:$("x").checked}}};
 try{const v=visitaValida(JSON.parse(localStorage.getItem("visita")));if(v)copia.datos.visita=v}catch{}
+if(Object.keys(favs).length)copia.datos.biblioteca.favs=favs;
 const contenido=JSON.stringify(copia,null,1);validarCopia(contenido);
 if(new Blob([contenido]).size>MAXIMO)throw new Error("La copia es demasiado grande para volver a importarla.");
 return contenido}
-// Reemplaza los datos personales; si algo falla, deja todo como estaba.
+// Combina dos bibliotecas sin borrar nada. Cada obra es su propio id (y su propio scan).
+function mezclar(actual,extra,preferir){
+const obras={...actual.obras},favs={...actual.favs};let nuevas=0,iguales=0,distintas=0;
+// Identificadores antiguos: se buscan solo dentro del mismo scan.
+const idDe=(id,e,lista)=>{if(lista[id]||T.some(o=>o.id===id))return id;const o=T.find(x=>x.s===e.scan&&titulo(x.t)===titulo(e.t));return o&&!lista[o.id]&&!extra.obras[o.id]?o.id:id};
+for(const [antes,e] of Object.entries(extra.obras)){
+const id=idDe(antes,e,obras),a=Object.prototype.hasOwnProperty.call(obras,id)?obras[id]:null;
+if(!a){obras[id]={...e,estado:ESTADOS.includes(e.estado)?e.estado:"Por comenzar"};nuevas++;continue}
+const m={...e,...a};
+const difiere=a.estado!==e.estado||Number.isFinite(a.cap)&&Number.isFinite(e.cap)&&a.cap!==e.cap;
+if(preferir){if(ESTADOS.includes(e.estado))m.estado=e.estado;if(Number.isFinite(e.cap))m.cap=e.cap}
+const visto=Math.max(a.visto||0,e.visto||0);if(visto)m.visto=visto;
+difiere?distintas++:iguales++;obras[id]=m}
+for(const [antes,e] of Object.entries(extra.favs||{})){const id=idDe(antes,e,favs);if(!Object.prototype.hasOwnProperty.call(favs,id))favs[id]={...e}}
+const vistos=new Set(),historial=[...(actual.historial||[]),...(extra.historial||[])].filter(x=>{const k=JSON.stringify([x.f,x.t,x.scan,x.q]);return!vistos.has(k)&&vistos.add(k)}).sort((a,b)=>b.f-a.f).slice(0,100);
+return{obras,favs,historial,nuevas,iguales,distintas}}
+// Los favoritos antiguos de una copia se convierten en obras si se encuentran en el catálogo.
+function prepararCopia(d){
+const b=d.biblioteca,obras={...b.obras},pendientes=[...b.pendientes];
+if(!b.migrada)for(const [viejo,scans] of Object.entries(d.favoritos||{}))for(const [scan,n] of Object.entries(scans))pendientes.push([viejo.replace(/^obra-/,""),scan,n]);
+const sin=pendientes.filter(([k,scan,n])=>{const o=T.find(x=>x.s===scan&&titulo(x.t)===k);if(!o)return true;
+if(!obras[o.id])obras[o.id]={scan:o.s,t:o.t,i:o.i,h:o.h,a:o.a,estado:"Por comenzar",visto:n};return false});
+return{obras,favs:b.favs||{},historial:b.historial,pendientes:sin}}
+function aplicarEnCuenta(extra,preferir){
+const r=mezclar(LIB,extra,preferir);LIB.obras=r.obras;LIB.favs=r.favs;LIB.historial=r.historial;guardar();pintar();return r}
+// Escribe los datos locales; si algo falla, deja todo como estaba.
 function restaurarCopia(d){
 const foto={};for(const k of CLAVES)foto[k]=localStorage.getItem(k);
 localStorage.setItem("copia_temporal",JSON.stringify(foto));
@@ -581,9 +635,9 @@ const nuevo={biblioteca:JSON.stringify(d.biblioteca),favoritos:d.favoritos?JSON.
 try{reponer(nuevo);for(const k of CLAVES)if(localStorage.getItem(k)!==nuevo[k])throw new Error("verificación")}
 catch(e){reponer(foto);localStorage.removeItem("copia_temporal");throw e}
 localStorage.removeItem("copia_temporal")}
-function recargarDatos(){LIB={v:1,migrada:false,pendientes:[],obras:{},historial:[]};libDeOtraVersion=false;leerBiblioteca();if(estadoCarga==="ok")ponerAlDia();pintar()}
+function recargarDatos(){LIB={v:1,migrada:false,pendientes:[],obras:{},favs:{},historial:[]};libDeOtraVersion=false;leerBiblioteca();if(estadoCarga==="ok")ponerAlDia();pintar()}
 // Si la biblioteca cambia en otra pestaña, esta no debe pisarla con datos viejos.
-addEventListener("storage",e=>{if(e.key==="biblioteca")recargarDatos()});
+addEventListener("storage",e=>{if(e.key==="biblioteca"&&!window.SINCRO?.activo())recargarDatos()});
 const avisoCopia=(t,mal)=>{$("copia-msg").textContent=t;$("copia-msg").className=mal?"mal":""};
 const diaHora=f=>new Date(f).toLocaleString("es-MX",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
 function fechaCopia(){let f=null;try{f=localStorage.getItem("copia_fecha")}catch{}
@@ -607,34 +661,59 @@ let contenido;try{contenido=await f.text()}catch{throw new Error("No se pudo lee
 if(turno!==lectura)return;
 const d=validarCopia(contenido),obras=Object.values(d.biblioteca.obras),pend=d.biblioteca.pendientes.length;
 copiaElegida=d;
+const extra=prepararCopia(d),previo=mezclar(LIB,extra,false);
+$("restaurar2").hidden=!previo.distintas;
 $("copia-datos").innerText=[`Copia del ${diaHora(d.exportado)}`,
-`Obras guardadas (favoritas ★): ${obras.length}`,`Con capítulo anotado: ${obras.filter(e=>"cap" in e).length}`,
+`Obras guardadas: ${obras.length}`,`Favoritas: ${Object.keys(d.biblioteca.favs||{}).length}`,`Con capítulo anotado: ${obras.filter(e=>"cap" in e).length}`,
 `Eventos de historial: ${d.biblioteca.historial.length}`,pend?`Favoritos antiguos por recuperar: ${pend}`:"",
 `Modo +18: ${d.preferencias.modo18?"encendido":"apagado"}`,"",
-`Reemplazará lo que tienes ahora (obras guardadas: ${Object.keys(LIB.obras).length}). No se mezclan.`,
-obras.length?"":"Atención: la copia no tiene obras; tu biblioteca quedará vacía."].filter((x,i)=>x||i===6).join("\n");
+`Se combinará con lo que tienes ahora. No se borra nada.`,`Nuevas: ${previo.nuevas} · Ya las tienes: ${previo.iguales}`,previo.distintas?`Con estado o capítulo distinto: ${previo.distintas}. Elige cuál conservar.`:""].filter(Boolean).join("\n");
 $("copia-resumen").hidden=false}
 catch(e){avisoCopia(e.message||"No se pudo leer el archivo.",true)}};
 $("cancelar").onclick=()=>{cerrarResumen();avisoCopia("Importación cancelada. No se cambió nada.")};
-$("restaurar").onclick=()=>{const d=copiaElegida;if(!d)return;
+const importar=preferir=>{const d=copiaElegida;if(!d)return;
+if(estadoCarga!=="ok"){avisoCopia("Espera a que cargue el catálogo e inténtalo de nuevo.",true);return}
+if(window.SINCRO?.activo()&&!SINCRO.cargado()){avisoCopia("Espera a que cargue tu cuenta e inténtalo de nuevo.",true);return}
 if(d.preferencias.modo18&&!$("x").checked&&!confirm("La copia tiene activado el modo +18. ¿Confirmas que eres mayor de 18 años?"))return;
-cerrarResumen();
-try{restaurarCopia(d)}catch{avisoCopia("No se pudo restaurar: el navegador no permitió guardar. Tus datos anteriores siguen igual; recarga la página.",true);return}
-modo18(d.preferencias.modo18);if(d.visita)registrarVisita();recargarDatos();avisoCopia(`Copia restaurada: ${Object.keys(LIB.obras).length} obras guardadas.`)};
+cerrarResumen();const extra=prepararCopia(d);let r;
+try{
+if(window.SINCRO?.activo()){r=aplicarEnCuenta(extra,preferir);
+localStorage.setItem("modo18",d.preferencias.modo18?"1":"0");if(d.visita)localStorage.setItem("visita",JSON.stringify(d.visita))}
+else{if(libDeOtraVersion)throw 0;r=mezclar(LIB,extra,preferir);
+const vistos=new Set(),pendientes=[...LIB.pendientes,...extra.pendientes].filter(x=>{const k=JSON.stringify(x);return!vistos.has(k)&&vistos.add(k)});
+let favoritos=null;try{favoritos=JSON.parse(localStorage.getItem("favoritos"))}catch{}
+restaurarCopia({biblioteca:{v:1,migrada:LIB.migrada||d.biblioteca.migrada,pendientes,obras:r.obras,favs:r.favs,historial:r.historial},favoritos:favoritos||d.favoritos,preferencias:d.preferencias,visita:d.visita});
+recargarDatos()}}
+catch{avisoCopia("No se pudo importar: el navegador no permitió guardar. Recarga la página.",true);return}
+modo18(d.preferencias.modo18);if(d.visita)registrarVisita();pintar();
+avisoCopia(`Copia combinada: ${r.nuevas} obras nuevas, ${r.iguales+r.distintas} que ya tenías.${window.SINCRO?.activo()?" Se están guardando en tu cuenta; en Mi cuenta verás cuándo quede confirmado.":""}`)};
+$("restaurar").onclick=()=>importar(false);$("restaurar2").onclick=()=>importar(true);
 ruta();
 $("l").addEventListener("click",e=>{if(e.target.closest("[data-18]")){$("m18").click();return}
 if(e.target.closest("#bhist")){if(confirm("¿Borrar todo tu historial? Tu biblioteca no cambia.")){LIB.historial=[];guardar();pintar()}return}
+const c=e.target.closest("[data-cor]");if(c){const o=buscar(c.dataset.cor);if(o){ponerFav(o,!favorita(o.id));pintar()}return}
 const b=e.target.closest("[data-fav]");const v=e.target.closest("[data-scan]");if(v){s=v.dataset.scan;marcarScan();reiniciar();scrollTo(0,0);return}if(!b)return;const o=buscar(b.dataset.fav);if(!o)return;const g=guardada(o.id);
 if(g&&g.estado!=="Por comenzar"&&!confirm(`¿Quitar "${o.t}" de tu biblioteca? Está en "${g.estado}".`))return;
 ponerEstado(o,g?"":"Por comenzar");pintar()});
 // Al volver de leer, se actualiza la etiqueta "Nuevo".
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&estadoCarga==="ok")pintar()});
 $("l").addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")e.target.remove()},true);
+$("fe").onchange=reiniciar;$("ffav").onclick=()=>{$("ffav").setAttribute("aria-pressed",$("ffav").getAttribute("aria-pressed")!=="true");reiniciar()};
+$("sinc-ir").onclick=()=>{location.hash="cuenta";scrollTo(0,0)};
+$("sinc-ahora").onclick=()=>window.SINCRO?.ahora();
+// Agregar a la cuenta lo que se guardó sin sesión. La copia local no se toca.
+const agregarLocal=preferir=>{if(!window.SINCRO?.cargado())return;
+let local;try{const d=JSON.parse(localStorage.getItem("biblioteca"));local={obras:d.obras||{},favs:d.favs||{},historial:d.historial||[],pendientes:[]}}catch{return}
+const r=aplicarEnCuenta(local,preferir);SINCRO.marcarMigrado();
+$("sinc-preferir").hidden=preferir||!r.distintas;
+$("sinc-resultado").hidden=false;$("sinc-resultado").textContent=`Por agregar: ${r.nuevas}. Ya estaban: ${r.iguales}.${r.nuevas||preferir&&r.distintas?" Se están guardando en tu cuenta; arriba verás cuándo quede confirmado.":""}${r.distintas?(preferir?` Con datos distintos: ${r.distintas}, se usaron los de este teléfono.`:` Con datos distintos: ${r.distintas}, se conservaron los de tu cuenta.`):""}`};
+$("sinc-agregar").onclick=()=>agregarLocal(false);$("sinc-preferir").onclick=()=>agregarLocal(true);
 $("o").onchange=$("q").oninput=$("g").onchange=$("k").onchange=$("x").onchange=reiniciar;$("r").onclick=limpiarFiltros;$("m").onclick=()=>{tope+=30;pintar()};
 const traer=a=>fetch(a+"?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([traer("data.json"),traer("series.json"),traer("iconos.json").catch(()=>({}))]).then(([c,d,ic])=>{ICONOS=ic||{};[...$("f").children].forEach(b=>{if(ICONOS[b.textContent]&&!b.querySelector("img"))b.insertAdjacentHTML("afterbegin",mini(ICONOS[b.textContent]))});if(!Array.isArray(c)||!d||typeof d!=="object"||Array.isArray(d))throw new Error("datos");estadoCarga="ok";armar(c,d);ponerAlDia();pintar();ruta()}).catch(()=>{estadoCarga="error";T=[];pintar()});
 traer("estado.json").then(e=>{if(e&&Number.isFinite(e.hora))$("a").textContent="Última revisión hace "+hace(e.hora)+". 💎 es de pago en el scan."}).catch(()=>{});
 </script>
+<script src="sincro.js"></script>
 <script src="cuenta.js"></script>
 </body>
 </html>
