@@ -135,8 +135,8 @@ def ikigai(s):
 
 # ---- Webs que publican +18 o capítulos de varios grupos ----
 NUEVOS = {"LectorXD", "ManhwaWeb", "ManhwaShot", "LeerManhwas"}
-# En estas, una obra +18 que mencione menores o ambiente escolar no se muestra.
-MENORES = re.compile(r"loli|shota|incest|\bnin[ao]s?\b|colegial|escolar|escuela|school|\bgrado\b|\bclase\b|alumn|estudiant|adolescen|jovencit|\bteen|infantil|\b[0-9] anos\b|primaria|secundaria|preparatoria|instituto|menor de edad|\b1[0-7] anos\b")
+# En estas, una obra +18 que mencione menores, ambiente escolar, violación o incesto no se muestra.
+MENORES = re.compile(r"loli|shota|incest|\bnin[ao]s?\b|colegial|escolar|escuela|school|\brape\b|violacion|violada|madre e hija|padre e hija|\bgrado\b|\bclase\b|alumn|estudiant|adolescen|jovencit|\bteen|infantil|\b[0-9] anos\b|primaria|secundaria|preparatoria|instituto|menor de edad|\b1[0-7] anos\b")
 VISTOS = set()  # (scan, título) que ya estaban en data.json
 
 def sin_fecha(scan, titulo):
