@@ -1,9 +1,2 @@
-ficha LectorXD Me Confundieron con un Genio del Futbol: HTTP Error 403: Forbidden
-ficha LectorXD Sobrevivir al frente norte con gukbap: HTTP Error 403: Forbidden
-ficha LectorXD La Comedia Romántica del Héroe y la Reina Demonio: HTTP Error 403: Forbidden
-ficha LectorXD El Santo que sube de nivel como Nigromante: HTTP Error 403: Forbidden
-ficha LectorXD Me convertí en un hombre casado en otro mundo.: HTTP Error 403: Forbidden
-ficha LectorXD Viaje de hielo y hierro: HTTP Error 403: Forbidden
-ficha LectorXD El apóstol rebelde de la Diosa de la abundancia.: HTTP Error 403: Forbidden
 {'Olympus': 30, 'Raven': 40, 'Ragna': 0, 'MHScans': 200, 'Ikigai': 28, 'LectorXD': 69, 'ManhwaWeb': 23, 'ManhwaShot': 58, 'LeerManhwas': 48}
 series: 647 fichas visitadas: 0
