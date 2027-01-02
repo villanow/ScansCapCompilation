@@ -133,13 +133,149 @@ def ikigai(s):
             hora = datetime.fromisoformat(c["published_at"]).replace(tzinfo=timezone.utc).timestamp()
             yield titulo, str(c["name"]), ficha, min(hora, AHORA), False
 
+# ---- Webs que publican +18 o capítulos de varios grupos ----
+NUEVOS = {"LectorXD", "ManhwaWeb", "ManhwaShot", "LeerManhwas"}
+# En estas, una obra +18 que mencione menores, ambiente escolar, violación o incesto no se muestra.
+MENORES = re.compile(r"loli|shota|incest|\bnin[ao]s?\b|colegial|escolar|escuela|school|\brape\b|violacion|violada|madre e hija|padre e hija|\bgrado\b|\bclase\b|alumn|estudiant|adolescen|jovencit|\bteen|infantil|\b[0-9] anos\b|primaria|secundaria|preparatoria|instituto|menor de edad|\b1[0-7] anos\b")
+VISTOS = set()  # (scan, título) que ya estaban en data.json
+
+def sin_fecha(scan, titulo):
+    """Sin hora publicada: lo de una obra que no conocíamos no cuenta como recién salido."""
+    return AHORA if (scan, titulo) in VISTOS else AHORA - 86400
+
+def anotar_obra(scan, titulo, ficha, portada="", adulto=False, generos=(), tipo=None):
+    i = INFO.setdefault((scan, titulo), {"generos": [], "adulto": False, "tipo": None, "ficha": ficha, "sinopsis": "", "portada": ""})
+    i["adulto"] = i["adulto"] or adulto
+    i["tipo"] = i["tipo"] or tipo
+    i["portada"] = i["portada"] or portada
+    i["generos"] += [g for g in generos if g not in i["generos"]]
+
+def lectorxd(s):
+    portadas = {}
+    for img in s.select('img[src*="/covers/"]'):
+        portadas[img["src"].rsplit("/", 1)[-1].rsplit(".", 1)[0]] = img["src"]
+    for seccion, adulto in (("updates-safe", False), ("updates-adult", True)):
+        for a in s.select(f'#{seccion} a[href*="/leer/"]'):
+            ficha = a["href"].split("/leer/")[0]
+            carta = a.parent
+            while carta and not carta.select_one("h3"):
+                carta = carta.parent
+            if not carta or ficha.startswith("/novela"):
+                continue
+            titulo = texto(carta.select_one("h3"))
+            partes = a.find_all("span", recursive=False)
+            if len(partes) < 2:
+                continue
+            anotar_obra("LectorXD", titulo, ficha, portadas.get(ficha.rsplit("/", 1)[-1], ""), adulto,
+                        [texto(x) for x in carta.select('a[href*="tags="]')], tipo_de(ficha.split("/")[1]))
+            yield titulo, texto(partes[0]), a["href"], fecha(texto(partes[-1]).lower().replace("hace ", "")), False
+
+def manhwaweb(datos):
+    for lista in ("_manhwas", "manhwas_esp"):   # "manhwas_raw" está en coreano
+        for o in datos["manhwas"].get(lista, []):
+            titulo = " ".join(str(o["name_manhwa"]).split())
+            ficha = f"/manhwa/{o['id_manhwa']}"
+            anotar_obra("ManhwaWeb", titulo, ficha, o.get("img") or "", False, (), tipo_de(o.get("_tipo") or ""))
+            yield titulo, str(o["chapter"]), ficha, min(o["create"] / 1000, AHORA), False
+
+def manhwashox(s):
+    datos = json.loads(s.select_one("script#initial-data").string)
+    for o in datos["list"]:
+        titulo = " ".join(o["title"].split())
+        ficha = f"/manga/{o['slug']}/"
+        anotar_obra("ManhwaShot", titulo, ficha, o.get("cover") or "", True)
+        for n in o.get("recentChapters", []):
+            hora = (o.get("recentDates") or {}).get(str(n)) or o.get("updatedAt") or AHORA
+            yield titulo, str(n), f"{ficha}capitulo-{n}/", min(hora, AHORA), False
+
+def leermanhwas(s):
+    for nombre in s.select("div.mm-name"):
+        a = nombre.select_one("a[href]")
+        caja = nombre.parent
+        titulo, ficha = texto(nombre.select_one("h3")), a["href"]
+        tarjeta = caja
+        while tarjeta and not tarjeta.select_one('img[src*="/thumbnails/"]'):
+            tarjeta = tarjeta.parent
+        img = tarjeta.select_one('img[src*="/thumbnails/"]') if tarjeta else None
+        if not img or ficha.rstrip("/").rsplit("/", 1)[-1] not in img["src"]:
+            img = s.select_one(f'img[src*="/thumbnails/{ficha.rstrip("/").rsplit("/", 1)[-1]}-"]')
+        anotar_obra("LeerManhwas", titulo, ficha, img["src"] if img else "", True, (), "Manhwa")
+        for li in caja.select("li"):
+            enlace = li.select_one("a[href]")
+            cuando = texto(li.select_one("span"))
+            hora = fecha(cuando) if re.search(r"\d", cuando) else sin_fecha("LeerManhwas", titulo)
+            yield titulo, texto(enlace), enlace["href"], hora, False
+
+def ficha_nueva(scan, ficha):
+    """Géneros, sinopsis, portada y si es +18, tal como los dice la ficha."""
+    if scan == "ManhwaWeb":
+        d = json.loads(descargar("https://api.manhwaweb.com/manhwa/see/" + ficha.rstrip("/").rsplit("/", 1)[-1]))
+        generos = [v for c in d.get("_categoris", []) for v in c.values()]
+        return generos, d.get("_sinopsis") or "", d.get("_imagen") or "", d.get("_erotico") == "si"
+    s = BeautifulSoup(descargar(urljoin(SCANS[scan][0], ficha)), "html.parser")
+    dato = s.select_one("script#initial-data")
+    if scan == "ManhwaShot" and dato:
+        m = json.loads(dato.string)["m"]
+        return [g["name"] for g in m.get("genres") or []], m.get("description") or "", m.get("cover") or "", True
+    og = s.select_one('meta[property="og:image"]')
+    od = s.select_one('meta[property="og:description"]')
+    generos = [texto(a) for a in s.select('a[href*="/genero/"], a[href*="tags="]') if texto(a) and normal(texto(a)) not in ("generos", "genero")]
+    sinopsis = od["content"] if od else ""
+    if not generos and not sinopsis:
+        raise ValueError("la ficha llegó vacía")
+    return generos, sinopsis, og["content"] if og else "", False
+
+def completar_nueva(scan, titulo, d, visitar):
+    """Devuelve True si gastó una visita."""
+    info = INFO.get((scan, titulo))
+    base, visito = SCANS[scan][0], False
+    if info:
+        d["h"] = urljoin(base, info["ficha"])
+        d["a"] = d["a"] or info["adulto"]
+        d["k"] = info["tipo"] or d["k"]
+        if info["portada"]:
+            d["p"] = urljoin(base, info["portada"])
+        g, k, a, x = clasificar(info["generos"])
+        d["g"] = list(dict.fromkeys(d["g"] + g))
+        d["a"], d["k"], d["xg"] = d["a"] or a, d["k"] or k, d.get("xg", False) or x
+    # LectorXD rechaza la lectura de sus fichas: no se insiste.
+    if visitar and scan != "LectorXD" and d.get("h") and d.get("ver") != 2 and AHORA - d["v"] > 21600:
+        d["v"], visito = int(AHORA), True
+        try:
+            crudos, sinopsis, imagen, adulto = ficha_nueva(scan, urlparse(d["h"]).path)
+            g, k, a, x = clasificar(crudos)
+            d["g"] = list(dict.fromkeys(d["g"] + g))
+            d.update(k=d["k"] or k, a=d["a"] or a or adulto, xg=d.get("xg", False) or x, ver=2, d=extracto(sinopsis), rs=bool(sinopsis.strip()),
+                     me=bool(MENORES.search(normal(" ".join(crudos) + " " + sinopsis))))
+            if imagen:
+                d["p"] = urljoin(base, imagen)
+        except Exception as error:
+            print(f"ficha {scan} {titulo}: {error}", file=sys.stderr)
+        time.sleep(1)
+    # Una obra +18 solo se muestra si se pudo revisar su ficha y trae sinopsis.
+    revisada = d.get("ver") == 2 and (bool(d.get("rs")) or not d["a"])
+    # ManhwaWeb solo dice en la ficha si una obra es +18: sin revisarla no se muestra ninguna.
+    vetada = ((d["a"] or scan == "ManhwaWeb") and not revisada) or (d["a"] and (
+        d.get("me") or bool(MENORES.search(normal(titulo + " " + " ".join(d["g"])))) or bool(TITULO_VETADO.search(normal(titulo)))))
+    d["x"] = bool(d.get("xg") or vetada)
+    if d["a"]:
+        d["d"] = ""   # no se repiten descripciones de obras +18
+    d["i"] = "" if d["x"] else d.get("p", "")
+    return visito
+
 SCANS = {
     "Olympus": ("https://olympusxyz.com/", olympus),
     "Raven": ("https://raventard.xyz/", raven),
     "Ragna": ("https://lector.ragnascan.xyz/index.php", ragna),
     "MHScans": ("https://mhscans.com/", mhscans),
     "Ikigai": ("https://visualikigai.cmpunjabrashancard.pk/", ikigai),
+    "LectorXD": ("https://lectorxd.com/", lectorxd),
+    "ManhwaWeb": ("https://manhwaweb.com/", manhwaweb),
+    "ManhwaShot": ("https://manhwashox.org/", manhwashox),
+    "LeerManhwas": ("https://leermanhwas.com/", leermanhwas),
 }
+# ManhwaWeb entrega sus datos aparte de la página.
+DATOS = {"ManhwaWeb": "https://api.manhwaweb.com/manhwa/nuevos"}
 
 def descargar(url):
     pedido = urllib.request.Request(url, headers={"User-Agent": AGENTE})
@@ -282,9 +418,15 @@ def completar_series(lista, carpeta_prueba, caidos=()):
     archivo = RAIZ / "web" / "series.json"
     series = json.loads(archivo.read_text()) if archivo.exists() else {}
     visitas = 0
+    nuevas_visitas = 0
     for scan, titulo in dict.fromkeys((e["s"], e["t"]) for e in lista):
         clave = f"{scan}|{titulo}"
         d = series.get(clave, {"g": [], "i": "", "k": None, "a": False, "v": 0})
+        if scan in NUEVOS:
+            if completar_nueva(scan, titulo, d, nuevas_visitas < 60 and scan not in caidos and not carpeta_prueba):
+                nuevas_visitas += 1
+            series[clave] = d
+            continue
         info = INFO.get((scan, titulo))
         if info:
             base = SCANS[scan][0]
@@ -356,6 +498,7 @@ def main(carpeta_prueba=None):
     viejos = json.loads(archivo.read_text()) if archivo.exists() else []
     todos = {(e["s"], e["t"], e["c"]): e for e in viejos}
     estado = {}
+    VISTOS.update((e["s"], e["t"]) for e in viejos)
     ruta_iconos = RAIZ / "web" / "iconos.json"
     iconos = json.loads(ruta_iconos.read_text()) if ruta_iconos.exists() else {}
     for nombre, (url, leer) in SCANS.items():
@@ -363,10 +506,12 @@ def main(carpeta_prueba=None):
             if carpeta_prueba:
                 html = (Path(carpeta_prueba) / f"{nombre.lower()}.html").read_text(errors="replace")
             else:
-                html = descargar(url)
+                html = descargar(DATOS.get(nombre, url))
             cuantos = 0
-            pagina = BeautifulSoup(html, "html.parser")
+            pagina = BeautifulSoup("" if nombre in DATOS else html, "html.parser")
             iconos[nombre] = icono_de(pagina, url)
+            if nombre in DATOS:
+                pagina = json.loads(html)
             for titulo, cap, enlace, ts, pago in leer(pagina):
                 num = re.search(r"\d+(\.\d+)?", cap)
                 enlace = urljoin(url, enlace)
