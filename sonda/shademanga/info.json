@@ -1,0 +1,186 @@
+{
+ "url": "https://shademanga.com/",
+ "paginas": [
+  {
+   "url": "https://shademanga.com/",
+   "estado": 200,
+   "bytes": 17963
+  },
+  {
+   "url": "https://shademanga.com/",
+   "archivo": "inicio_visto.html"
+  },
+  {
+   "url": "https://shademanga.com/adultos/manga",
+   "archivo": "lista0.html"
+  },
+  {
+   "url": "https://shademanga.com/anime/catalogo",
+   "archivo": "lista1.html"
+  }
+ ],
+ "peticiones": [
+  {
+   "url": "https://shademanga.com/cdn-cgi/challenge-platform/h/g/jsd/oneshot/17ee31ac63b7/0.7597011221976522:1798917024:ZMZSakSNdJyaY_4D4pCLwQVeg18QR6M563ILmcALd7E/a73c6150a8ee7c74",
+   "estado": 200,
+   "archivo": "dato0.txt"
+  },
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-482YEC1NX8&gtm=45je6ch0h2v9253821951za208zd9253821951xf1&_p=1798920343560&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=2013452928.1798920344&frm=0&ngs=1&pscdl=noapi&rcb=8&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938465~115938469~120213116~120385422~125040403~125040411&sid=1798920343&sct=1&seg=0&dl=https%3A%2F%2Fshademanga.com%2F&dt=Leer%20manga%20online%20gratis%20y%20ver%20anime%20en%20espa%C3%B1ol%20%7C%20Shademanga&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=750",
+   "estado": 204,
+   "archivo": "dato1.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/site-config",
+   "estado": 200,
+   "archivo": "dato2.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/game/temporada",
+   "estado": 403,
+   "archivo": "dato3.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/grupos-scan/destacados?limit=50",
+   "estado": 403,
+   "archivo": "dato4.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/series-locales/novedades-recientes?limit=40",
+   "estado": 403,
+   "archivo": "dato5.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/listas?seccion=manga",
+   "estado": 403,
+   "archivo": "dato6.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/comunidad/portada",
+   "estado": 403,
+   "archivo": "dato7.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/recomendaciones/home",
+   "estado": 403,
+   "archivo": "dato8.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/rankings/home",
+   "estado": 403,
+   "archivo": "dato9.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/game/tops",
+   "estado": 403,
+   "archivo": "dato10.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/fo/1687982019:1798917018:euzHr3uQuFbJ3zdr70ZZc_0kmkrk83_opDnNGQqvrsg/a73c6155eba2c5fb/Cgk192mKd3XontuAvmIoYhcnt3IVbNNDn9Tz6XEco2KaH5vEFEAIQ9jmcPiZH_0PC1UDe-ECP0y5_IdZw08wAGAzIZ5kpEHGKbX-YaK2vfSSigks6IkyrG2eiSFn_vyfbw",
+   "estado": 200,
+   "archivo": "dato11.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/fo/1687982019:1798917018:euzHr3uQuFbJ3zdr70ZZc_0kmkrk83_opDnNGQqvrsg/a73c6156dbcec5fb/Cu_OBs5IGT6r4sDdk-7fU95XXzqeDUiDYi_ifvUmGwJLscL46c2GjYXMmkxq9dvtuRCJ4PO9_n4J-vs_Rh8Cf0kU75StdjZZ3f5jSyDzOPLmZqsZ0G75eaKUdm1AmRZeGg",
+   "estado": 200,
+   "archivo": "dato12.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a73c6155eba2c5fb/1798920344432/5da97e8cb37c519cb7518e103f7eee1aa29075630336be4e40b615ef0d82c0a2/Cnl6Ptjrap2HAmFNqhLmyv4EWQo_CQhezRT9jKgQ1sRlElpN3ke_8pD_39gOeqalzR7B723IymYzseBR-SZ9akFc1NEXG7Udh3nPkQY1X3qW6SDDcZwYxhyQI-MqGI5OqLksuDsnjfKc2X1lkfVJ_uogJuYZhXbyMqnQ_CroieI8Xj73GyGfeGEflTawjXburSUklK9I4trFkEt-6NS1ypq7kds_u5mkCvmBHxKe68gaOQLArNa8gVfHZa0TXND9xG2J0qiNvKvG5FiL9fi2D0Cg3QFSBpjvaQjnUj6WQMZ60euBdRPUU_EzptqAaGf1PaLtB8AcV3Z4kU02ja--2JCW7pZQ3Xc9yo-N2sua0OMsd5NKngktHb6M4ufJlneUUsRKSckDNNE7adiAUrcIDbSiZBx5VAffh9zIYpH7uq8cc-E13d0KH9MjfRNDFrfL80pC-Zk2LWqgQ2HFyf54kftSqEd29fOkdMpUaVhkyBWVRCvitCWnSqfKBVjO2ByzqSrl7ly7GqQMFuqDvOqfIOI7fCWV3_Q8BO6a_6hLfhg-WDukZwDEcvY4dBK0hRUf0r-1yiA2oeEydpUtKesZx_3kvT1exBFpn2niiM0PxPnL0DLGhaPeMTWuD_H1_LCOo5q3GcgIEbLOrFxcioI",
+   "estado": 401,
+   "archivo": "dato13.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a73c6156dbcec5fb/1798920344650/5bce41fb0b291f49ad5e5689bc199c639dd9aa125dbf85246e6a1e785bc267a5/CglYERQxzK0jIymEJjcYjO2_hODh6NuIjCEO5qxjQgqYNiOL082uPUIvt-dcLx2c7SVvRCpXAgHA4yGuwqKYlUIDHKN2OXxAWCYX6ZNJ5vAg7_hK5fPwdIEm2rbkOuG0mZVQXprSWUmFupi_VSJtCGxLDv0FKqhX7OARX57i3ch7lNFuiCEePTeitOX2K-nUKxjnkx5GS2Y2SHKwsHqFg0qU70ukQmgPWMwz5MQahSjU_6qcYSiFOZR8ZMqzWBjiQQjsDryempad9MezG3dxFN6JNQ2ZdkbCTZtJF6Qcm2sVFJvI3lEGeCIVocsrqja-xtO7Ny12SSJJec0O614ucFrnnQYbc_yShKCAaIaos6gJZizLI0rEk1LClLhJZw2nlzoxH97JxT1ZB8oDBPPguNQSbsovtkJdJ4emvHGsJs97LggJRLzhMMKRTnuZrdrUizrU_xTGU4GAbU7tC5QpzXyjs6hd3owfTEfzzQvUnezW6WqyVAJHzf3d7jG1e46xHm1yloNbdu-S1H007xzjF5zCiRtzIfr8VsopyO7hN3_ngVs-zSMlLOIhncimIYfFTX2-7NZ9HerodeWc0_GPfHPK8imuy4H7pjvjlTkBAzK4QrV3GDov4M2Gj_7mgN2vIVGiBdPfhjTAYnSMrkLJ",
+   "estado": 401,
+   "archivo": "dato14.txt"
+  },
+  {
+   "url": "https://shademanga.com/api/premium/paypal/config",
+   "estado": 403,
+   "archivo": "dato15.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/fo/1687982019:1798917018:euzHr3uQuFbJ3zdr70ZZc_0kmkrk83_opDnNGQqvrsg/a73c6156dbcec5fb/Cu_OBs5IGT6r4sDdk-7fU95XXzqeDUiDYi_ifvUmGwJLscL46c2GjYXMmkxq9dvtuRCJ4PO9_n4J-vs_Rh8Cf0kU75StdjZZ3f5jSyDzOPLmZqsZ0G75eaKUdm1AmRZeGg",
+   "estado": 200,
+   "archivo": "dato16.txt"
+  },
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-482YEC1NX8&gtm=45je6ch0h2v9253821951za200zd9253821951xf1&_p=1798920343560&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=2013452928.1798920344&frm=0&ngs=1&pscdl=noapi&rcb=8&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=&uaw=0&ul=en-us&_s=2&tag_exp=115616985~115938465~115938469~120213116~120385422~125040403~125040411&sid=1798920343&sct=1&seg=0&dl=https%3A%2F%2Fshademanga.com%2F&dt=Leer%20manga%20online%20gratis%20y%20ver%20anime%20en%20espa%C3%B1ol%20%7C%20Shademanga&en=scroll&epn.percent_scrolled=90&_et=4&tfd=5756",
+   "estado": 204,
+   "archivo": "dato17.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/fo/1687982019:1798917018:euzHr3uQuFbJ3zdr70ZZc_0kmkrk83_opDnNGQqvrsg/a73c6155eba2c5fb/Cgk192mKd3XontuAvmIoYhcnt3IVbNNDn9Tz6XEco2KaH5vEFEAIQ9jmcPiZH_0PC1UDe-ECP0y5_IdZw08wAGAzIZ5kpEHGKbX-YaK2vfSSigks6IkyrG2eiSFn_vyfbw",
+   "estado": 200,
+   "archivo": "dato18.txt"
+  },
+  {
+   "url": "https://shademanga.com/cdn-cgi/challenge-platform/h/g/fo/3413912990:1798917014:y7X3wb86B31CSvR_9UJJAkH_HiO0fLnvHt0ebbGLkjY/a73c618adc2db842/CliGqJLCwktRVsbz2W8hi5ylajoCDadEwwoIZLBtVhngMdjA4aARaHPw4CSBMU6WzYQm3yj5RC6T5TacXacyFRIHSxlkL7SvP59zdTGQzO47tHw-n5a9n6hWahvmbvoj_A",
+   "estado": 200,
+   "archivo": "dato19.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/fo/1687982019:1798917018:euzHr3uQuFbJ3zdr70ZZc_0kmkrk83_opDnNGQqvrsg/a73c618d3e6bc5fb/CvmlDzjT_ZsZXsps8k4ts4js5z4sIrQonWkOeZLjn0rsQKPGZ2aRqulvByHMF99NBX0YlgKMnYbp4ybiU6g9fKfQaVqGgnFeVnVL1e7elup8PnA5wbi3kblpQ9QWBsE_dA",
+   "estado": 200,
+   "archivo": "dato20.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a73c618d3e6bc5fb/1798920353434/d44d90dd4a997b25f2f7c338eb118bb83c983eb17501e08a5fdd48dcd800e50c/Ch7dzPUXWUyph57_m3KaEDwQalrrYK99enm8SpsBdtGV4R1V8bCPEOCDtj6VOnFtXKZkdKc4B5HslmWKhJsO6TevgtCzifuIVZdvfymxHpDGxdxBS0The1B-cOpWJck2hN8YnzciBznTrXasiwAq6SaAHABjBFg7-mb_khN2FaXVIPISzGAXLEa6y0fkBqkA4MQ5IrdoVEn_16iCNNxZ8viN4UEMTvqCWsSKWqMbQcgypnR_uAw6UZtEzeUeInAfB4aojJIzw77wVgnBR7_oNBrU_3OLrMF9HvRkRkNNSw87lb0_E2FXn0hPqunQZWnOynQLbq_S5TMctVRKnRCiI2_NyRE5acvd5GLfAQ4qICl8c2cADZqZ98-2CYJAM9SMkdxqexcVfVMeoDBphZ5fLuSTbNXDP9SUQvQ8H1I57CcFHkeI4SnDW1rEQVvzhQwtknHYcPTT3_4blqhSoVPYl14MIR7Z9VqYLYSl0HWaoWRgf3zRUOJCiOlIjHwOjzLZGrPVitxQn1TViDFtPZE27znHT1JsAhSmgCAzBeEvjPOoKxs2DM_Aj0-2d_ZqzhjQSySgN0wy06cYX5S5TiKmdj918h3iLhvG-hhcq4g5oqrk50FtCeaWeQvqBo2kBNtVgB8AUZtMf_hyTYg8ng",
+   "estado": 401,
+   "archivo": "dato21.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/fo/1687982019:1798917018:euzHr3uQuFbJ3zdr70ZZc_0kmkrk83_opDnNGQqvrsg/a73c618d3e6bc5fb/CvmlDzjT_ZsZXsps8k4ts4js5z4sIrQonWkOeZLjn0rsQKPGZ2aRqulvByHMF99NBX0YlgKMnYbp4ybiU6g9fKfQaVqGgnFeVnVL1e7elup8PnA5wbi3kblpQ9QWBsE_dA",
+   "estado": 200,
+   "archivo": "dato22.txt"
+  },
+  {
+   "url": "https://shademanga.com/cdn-cgi/challenge-platform/h/g/fo/3413912990:1798917014:y7X3wb86B31CSvR_9UJJAkH_HiO0fLnvHt0ebbGLkjY/a73c61c1cc93b842/CoQaU0xYOeq3hjHwhuoI06BjW-DUKYxgVkBGBIxsKRDHc8iUtKpWzQeqv65gFTbDoxYDLhyXNy7CXn1922rtq0EHG6vo0urs9j9jZSe-zdH4n-NS_qVAcnv9VOdWseAJyQ",
+   "estado": 200,
+   "archivo": "dato23.txt"
+  },
+  {
+   "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/fo/1687982019:1798917018:euzHr3uQuFbJ3zdr70ZZc_0kmkrk83_opDnNGQqvrsg/a73c61c3d819c5fb/Cl5b_g8vR70nvpqyd7WdBLFew91WmICSbQS75KBmmum_lvbI3ADVKsHclPuXtEHarBHfS0u2jLn-6w3ZrfRaJD4LgQA6QlFKm1ZFzgc12VYzHYDPziiwQjRXS-9Ex382Zg",
+   "estado": 200,
+   "archivo": "dato24.txt"
+  }
+ ],
+ "portadas": [],
+ "enlaces": [
+  "https://shademanga.com/forgot-password",
+  "https://shademanga.com/",
+  "https://shademanga.com/anime",
+  "https://shademanga.com/adultos/manga",
+  "https://shademanga.com/novedades",
+  "https://shademanga.com/popular",
+  "https://shademanga.com/app",
+  "https://shademanga.com/search",
+  "https://shademanga.com/generos",
+  "https://shademanga.com/peticiones",
+  "https://shademanga.com/scans",
+  "https://shademanga.com/calendario",
+  "https://shademanga.com/anime/catalogo",
+  "https://shademanga.com/categoria/Acci%C3%B3n",
+  "https://shademanga.com/categoria/Aventura",
+  "https://shademanga.com/categoria/Comedia",
+  "https://shademanga.com/categoria/Drama",
+  "https://shademanga.com/categoria/Fantas%C3%ADa",
+  "https://shademanga.com/categoria/Romance",
+  "https://shademanga.com/categoria/Isekai",
+  "https://shademanga.com/categoria/Artes%20marciales",
+  "https://shademanga.com/categoria/Ciencia%20Ficci%C3%B3n",
+  "https://shademanga.com/categoria/Misterio",
+  "https://shademanga.com/categoria/Escolar",
+  "https://shademanga.com/categoria/Harem",
+  "https://shademanga.com/categoria/Magia",
+  "https://shademanga.com/categoria/Manhwa",
+  "https://shademanga.com/categoria/Manhua",
+  "https://shademanga.com/categoria/Josei",
+  "https://shademanga.com/privacidad",
+  "https://shademanga.com/terminos",
+  "https://shademanga.com/cookies",
+  "https://shademanga.com/dmca",
+  "https://shademanga.com/contacto"
+ ]
+}

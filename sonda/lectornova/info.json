@@ -1,0 +1,323 @@
+{
+ "url": "https://lectornova.com/",
+ "paginas": [
+  {
+   "url": "https://lectornova.com/",
+   "estado": 200,
+   "bytes": 105359
+  },
+  {
+   "url": "https://lectornova.com/",
+   "archivo": "inicio_visto.html"
+  },
+  {
+   "url": "https://lectornova.com/ultimos-capitulos",
+   "archivo": "lista0.html"
+  },
+  {
+   "url": "https://lectornova.com/manhwa/el-regreso-del-heroe-del-ultimo-lugar",
+   "archivo": "lista1.html"
+  },
+  {
+   "url": "https://lectornova.com/manhwa/fenix--buscando-a-la-amante-de-mi-prometido",
+   "archivo": "ficha0.html"
+  },
+  {
+   "url": "https://lectornova.com/manhwa/fenix--el-pequeno-dragon-quiere-vivir-solo-con-la-princesa",
+   "archivo": "ficha1.html"
+  }
+ ],
+ "peticiones": [
+  {
+   "url": "https://my.rtmark.net/gid.js?fsa=1",
+   "estado": 200,
+   "archivo": "dato0.txt"
+  },
+  {
+   "url": "https://255md.com/5/12560533/?oo=1&js_build=iclick-v1.2046.0&userId=08041fcdb7b244bdfd5a6a0f98e52a28&fsa=3&dmn=al5sm.com&tt=2&ix=0&tspl=409&cslt=11",
+   "estado": 204,
+   "archivo": "dato1.txt"
+  },
+  {
+   "url": "https://lectornova.com/cdn-cgi/rum?",
+   "estado": 204,
+   "archivo": "dato2.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/chat/summary",
+   "estado": 200,
+   "archivo": "dato3.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/chat/summary",
+   "estado": 200,
+   "archivo": "dato4.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/account/premium-reminder",
+   "estado": 200,
+   "archivo": "dato5.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/account/profile",
+   "estado": 401,
+   "archivo": "dato6.txt"
+  },
+  {
+   "url": "https://lectornova.com/ranking?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato7.txt"
+  },
+  {
+   "url": "https://lectornova.com/chat?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato8.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/account/preferences",
+   "estado": 401,
+   "archivo": "dato9.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/account/notifications",
+   "estado": 401,
+   "archivo": "dato10.txt"
+  },
+  {
+   "url": "https://lectornova.com/app?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato11.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/stats/visita",
+   "estado": 200,
+   "archivo": "dato12.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/account/profile",
+   "estado": 401,
+   "archivo": "dato13.txt"
+  },
+  {
+   "url": "https://lectornova.com/biblioteca?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato14.txt"
+  },
+  {
+   "url": "https://lectornova.com/explorar?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato15.txt"
+  },
+  {
+   "url": "https://lectornova.com/planes?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato16.txt"
+  },
+  {
+   "url": "https://lectornova.com/ganadores?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato17.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/lectorfenix?section=popular",
+   "estado": 200,
+   "archivo": "dato18.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/lectorxd?section=popular",
+   "estado": 200,
+   "archivo": "dato19.txt"
+  },
+  {
+   "url": "https://lectornova.com/ultimos-capitulos?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato20.txt"
+  },
+  {
+   "url": "https://lectornova.com/cuenta?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato21.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/analytics/track",
+   "estado": 204,
+   "archivo": "dato22.txt"
+  },
+  {
+   "url": "https://lectornova.com/api/lectorxd?section=recent",
+   "estado": 200,
+   "archivo": "dato23.txt"
+  },
+  {
+   "url": "https://lectornova.com/calendario?_rsc=1p-R_iEY6bj0jY31",
+   "estado": 204,
+   "archivo": "dato24.txt"
+  }
+ ],
+ "portadas": [
+  {
+   "url": "https://lectornova.com/trailer-poster.jpg",
+   "nuestra": 200,
+   "sin_origen": 200,
+   "propia": 200
+  },
+  {
+   "url": "https://lectornova.com/lectornova-portada-respaldo.svg",
+   "nuestra": 200,
+   "sin_origen": 200,
+   "propia": 200
+  }
+ ],
+ "enlaces": [
+  "https://lectornova.com/",
+  "https://lectornova.com/planes",
+  "https://lectornova.com/explorar",
+  "https://lectornova.com/biblioteca",
+  "https://lectornova.com/ranking",
+  "https://lectornova.com/chat",
+  "https://lectornova.com/cuenta",
+  "https://lectornova.com/manhwa/fenix--buscando-a-la-amante-de-mi-prometido",
+  "https://lectornova.com/app",
+  "https://lectornova.com/cuenta#referidos",
+  "https://lectornova.com/manhwa/fenix--el-pequeno-dragon-quiere-vivir-solo-con-la-princesa",
+  "https://lectornova.com/manhwa/reencarnacion-del-rey-del-puno-20261223-080433573",
+  "https://lectornova.com/manhwa/lectorxd--como-poner-a-mi-esposo-de-mi-lado",
+  "https://lectornova.com/manhwa/me-converti-en-el-villano-con-el-que-la-heroina-esta-obsesionada",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-6347-never-understand",
+  "https://lectornova.com/manhwa/shirone20-225-el22-infinit015551251524131123",
+  "https://lectornova.com/manhwa/27-220-225-565464565465",
+  "https://lectornova.com/manhwa/hm--adios-su-majestad",
+  "https://lectornova.com/manhwa/fenix--me-converti-en-la-hija-adoptiva-del-protagonista-masculino",
+  "https://lectornova.com/manhwa/torre-sin-fin-20261210-080410975",
+  "https://lectornova.com/manhwa/lectorxd--comic-conquistador-murim",
+  "https://lectornova.com/calendario",
+  "https://lectornova.com/ultimos-capitulos",
+  "https://lectornova.com/manhwa/lectorxd--estuve-atrapado-en-el-mismo-dia-durante-aos",
+  "https://lectornova.com/manhwa/lectorxd--providencia-de-primer-nivel-cultiva-en-silencio-durante-miles-de-aos",
+  "https://lectornova.com/manhwa/lectorxd--comic-el-jugador-que-no-puede-subir-de-nivel",
+  "https://lectornova.com/manhwa/lectorxd--sere-la-matriarca-en-esta-vida",
+  "https://lectornova.com/manhwa/lectorxd--matando-a-dioses-sin-profesion",
+  "https://lectornova.com/manhwa/lectorxd--genioinvocadordelaacademiadenigromantes",
+  "https://lectornova.com/manhwa/lectorxd--comic-corrida-la-teja-marcial",
+  "https://lectornova.com/manhwa/lectorxd--comic-te-ensenare-a-dar-putazos",
+  "https://lectornova.com/manhwa/lectorxd--comic-el-men-de-la-venzanza",
+  "https://lectornova.com/manhwa/lectorxd--the-return-of-the-iron-blood-sword-hound",
+  "https://lectornova.com/manhwa/lectorxd--el-legendario-hijo-menor-de-la-casa-del-marques",
+  "https://lectornova.com/manhwa/lectorxd--el-jugador-que-regreso-10000-anos-despues",
+  "https://lectornova.com/manhwa/lectorxd--super-genes-de-dios",
+  "https://lectornova.com/manhwa/fenix--no-es-mucho-mejor-ser-una-mujer-malvada",
+  "https://lectornova.com/manhwa/lectorxd--release-that-witch",
+  "https://lectornova.com/mas-leidos",
+  "https://lectornova.com/manhwa/lectorxd--salvame",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-11116-no-soy-un-escritor",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-22656-duplicado-2",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-8290-a-devil-who-doesnt-tell-her-name",
+  "https://lectornova.com/manhwa/zonatmo--manhua-18616-a1-honkai-impact-3rd",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-8370-another-side-of-you",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-27893-azul-independiente",
+  "https://lectornova.com/manhwa/zonatmo--manhua-20182-blowfish-and-dolphin",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-16163-cherry-blossoms",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-8166-crossroad",
+  "https://lectornova.com/manhwa/zonatmo--manhua-22046-decorado-por-un-herbivoro",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-31157-dejame-tranquilo",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-13561-demasiado-bello",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-7346-el-bano-de-hombres-de-jang-seshin",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-15462-el-personaje-secundario-se-obsesiono-conmigo",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-19304-el-sapo-la-princesa",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-7101-en-la-punta-de-tus-dedos",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-27008-eres-mi-mundo",
+  "https://lectornova.com/manhwa/zonatmo--manhua-22144-extras-oxigeno-letal",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-290-fiebre-incontrolable",
+  "https://lectornova.com/manhwa/zonatmo--manhua-20473-gao-chang-y-rhubarb",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-7237-golden-waltz",
+  "https://lectornova.com/manhwa/zonatmo--manhwa-27631-guardian-star",
+  "https://lectornova.com/manhwa/lectorxd--la-hermana-mayor-de-la-hermana-menor",
+  "https://lectornova.com/manhwa/guerrero-cyberpunk",
+  "https://lectornova.com/manhwa/fenix--millonario-inmortal-hadas-por-favor-guarden-la-compostura",
+  "https://lectornova.com/manhwa/lectorxd--maestro-dragon-la-profesion-mas-inutil",
+  "https://lectornova.com/manhwa/mi-novia-ha-regresado-como-una-dragona",
+  "https://lectornova.com/manhwa/fenix--tengo-a-la-emperatriz-en-la-palma-de-la-mano-escondido-en-la-secta-de-las-diosas-al-salir-soy-invencible",
+  "https://lectornova.com/manhwa/lectorxd--manager-kim-0693892",
+  "https://lectornova.com/manhwa/maestro-de-la-espada-devorador-de-espadas-20270102-080302344",
+  "https://lectornova.com/manhwa/fenix--renacimiento-urbano-el-soberano-del-reino-inmortal",
+  "https://lectornova.com/manhwa/ingeniero-de-laberintos-de-rango-nacional",
+  "https://lectornova.com/manhwa/fenix--la-condesa-fugitiva-ha-regresado",
+  "https://lectornova.com/manhwa/lectorxd--el-guardian-de-los-diez-mil-mundos",
+  "https://lectornova.com/manhwa/el-legendario-prodigio-del-ducado",
+  "https://lectornova.com/manhwa/susurros-de-un-demonio-astuto",
+  "https://lectornova.com/manhwa/lectorxd--un-hombre-moderno-que-cayo-en-el-murim",
+  "https://lectornova.com/manhwa/lectorxd--evolucion-infinita-desde-cero",
+  "https://lectornova.com/manhwa/han-pasado-30-anos-desde-el-prologo",
+  "https://lectornova.com/manhwa/fenix--sobreviviendo-en-el-frente-norte-con-gukbap",
+  "https://lectornova.com/manhwa/lectorxd--jugador-devorador-de-acero",
+  "https://lectornova.com/manhwa/dragon-20-225-y-heroe13424",
+  "https://lectornova.com/manhwa/lectorxd--maestro-de-bestias-global-puedo-ver-las-rutas-de-evolucion",
+  "https://lectornova.com/manhwa/otr20-225-rencarnado13424",
+  "https://lectornova.com/manhwa/fenix--maldita-reencarnacion-2",
+  "https://lectornova.com/manhwa/lectorxd--el-anillo-divino-desciende-el-mas-fuerte-de-otro-mundo",
+  "https://lectornova.com/manhwa/el-hijo20-225-de-la-espada13424",
+  "https://lectornova.com/manhwa/lectorxd--la-espada-del-chaman",
+  "https://lectornova.com/manhwa/grupo-de-estudio-20270102-080253635",
+  "https://lectornova.com/manhwa/lectorxd--un-codicioso-convertido-en-profeta",
+  "https://lectornova.com/manhwa/woon-hwi-20270102-080236348",
+  "https://lectornova.com/manhwa/lectorxd--el-genio-que-ve-a-traves-del-mundo",
+  "https://lectornova.com/manhwa/el-veterano-de-la-academia-rompe-el-juego",
+  "https://lectornova.com/manhwa/el-regreso-del-heroe-del-ultimo-lugar",
+  "https://lectornova.com/manhwa/cai-en-el-murim-con-una-habilidad-de-muerte-instantanea",
+  "https://lectornova.com/manhwa/el-caballero-del-equilibrio",
+  "https://lectornova.com/manhwa/fenix--susurros-de-un-demonio-astuto",
+  "https://lectornova.com/manhwa/punto-de-vista-omnisciente-en-primera-persona",
+  "https://lectornova.com/manhwa/fenix--el-legendario-prodigio-del-ducado",
+  "https://lectornova.com/manhwa/la-vida-del-pastor-en-otro-mundo",
+  "https://lectornova.com/manhwa/los-tres-hermanos-genio-de-wudang",
+  "https://lectornova.com/manhwa/fenix--heroe-regresa",
+  "https://lectornova.com/manhwa/sobreviviendo-como-un-extra-de-cuarta-categoria-en-un-mundo-en-ruinas",
+  "https://lectornova.com/manhwa/la-academia-zhuge-es-la-mejor-del-mundo",
+  "https://lectornova.com/manhwa/fenix--han-pasado-30-anos-desde-el-prologo",
+  "https://lectornova.com/manhwa/sobreviviendo-en-la-frontera-del-norte-a-base-de-fideos",
+  "https://lectornova.com/manhwa/20-225-2sabueso13424",
+  "https://lectornova.com/manhwa/fenix--como-me-converti-en-un-hombre-casado-en-otro-mundo",
+  "https://lectornova.com/manhwa/lectorxd--martialpeak",
+  "https://lectornova.com/manhwa/fenix--la-doncella-secreta-del-conde",
+  "https://lectornova.com/manhwa/lectorxd--reverend-insanity",
+  "https://lectornova.com/manhwa/loco-frontera-20270102-080251944",
+  "https://lectornova.com/manhwa/fenix--una-bebe-busca-en-secreto-a-su-padre",
+  "https://lectornova.com/manhwa/lectorxd--apotheosis-elevation-to-the-status-of-a-god",
+  "https://lectornova.com/manhwa/isecaikr20-225-arochino13424",
+  "https://lectornova.com/manhwa/fenix--la-bebe-lleva-una-fantasia-romantica-con-dinero",
+  "https://lectornova.com/manhwa/lectorxd--bestias-fabulosas",
+  "https://lectornova.com/manhwa/jugad20-225-reso-10000-anos-despues13424",
+  "https://lectornova.com/manhwa/fenix--en-esta-vida-sere-la-matriarca",
+  "https://lectornova.com/manhwa/lectorxd--yuan-zun",
+  "https://lectornova.com/manhwa/fenix--solo-necesito-al-hijo-del-duque",
+  "https://lectornova.com/manhwa/lectorxd--it-starts-with-a-mountain",
+  "https://lectornova.com/manhwa/electricidad-20270102-080255262",
+  "https://lectornova.com/manhwa/fenix--el-campo-olvidado",
+  "https://lectornova.com/manhwa/lectorxd--mo-fan",
+  "https://lectornova.com/manhwa/guia-de-supervivencia-del-extra-de-la-academia-20270102-080237353",
+  "https://lectornova.com/manhwa/fenix--en-esta-vida-yo-sere-la-reina-hermana-mia",
+  "https://lectornova.com/manhwa/lectorxd--renacimiento-del-cultivador-inmortal-urbano",
+  "https://lectornova.com/manhwa/pick-me-up-gacha-infinito-20270102-080256182",
+  "https://lectornova.com/manhwa/fenix--soy-la-secretaria-de-mi-ex-favorito",
+  "https://lectornova.com/manhwa/lectorxd--emperador-magico-manhua",
+  "https://lectornova.com/manhwa/fenix--ya-puedo-llorar",
+  "https://lectornova.com/manhwa/lectorxd--tengo-una-carrera-al-azar-cada-semana",
+  "https://lectornova.com/ganadores",
+  "https://lectornova.com/colecciones/manhwas-completados-para-maratonear",
+  "https://lectornova.com/colecciones/parecidos-a-solo-leveling",
+  "https://lectornova.com/colecciones/manhwas-de-regresores-y-venganza",
+  "https://lectornova.com/colecciones",
+  "https://lectornova.com/guias",
+  "https://lectornova.com/generos/accion",
+  "https://lectornova.com/generos/fantasia",
+  "https://lectornova.com/generos/romance",
+  "https://lectornova.com/generos/artes-marciales",
+  "https://lectornova.com/generos/isekai",
+  "https://lectornova.com/generos/sistema",
+  "https://lectornova.com/generos/venganza",
+  "https://lectornova.com/generos/comedia",
+  "https://lectornova.com/generos",
+  "https://lectornova.com/derechos",
+  "https://lectornova.com/privacidad"
+ ]
+}

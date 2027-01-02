@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+Disallow: /login
+Disallow: /register
+Disallow: /verify-email
+Disallow: /profile
+Disallow: /favorites
+Disallow: /history
+Disallow: /reader/
+Disallow: /admin/
+
+# IMPORTANTE: /search y /adultos NO se bloquean aqui a proposito.
+# Esas rutas se controlan SOLO con <meta name="robots" content="noindex">.
+# Si se anadiera un Disallow, Google no podria rastrearlas para leer el
+# noindex y podria acabar indexando la URL igualmente. Tampoco entran en
+# el sitemap. No anadir Disallow para /search ni para /adultos.
+
+Sitemap: https://shademanga.com/sitemap.xml

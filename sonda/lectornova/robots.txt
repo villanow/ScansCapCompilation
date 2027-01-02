@@ -1,0 +1,17 @@
+User-Agent: *
+Allow: /
+Allow: /api/reader/image
+Disallow: /api/
+Disallow: /cuenta/
+Disallow: /biblioteca/
+
+User-Agent: Googlebot
+Allow: /
+Allow: /api/reader/image
+Disallow: /api/
+Disallow: /cuenta/
+Disallow: /biblioteca/
+
+Host: https://lectornova.com
+Sitemap: https://lectornova.com/sitemap.xml
+Sitemap: https://lectornova.com/feed.xml

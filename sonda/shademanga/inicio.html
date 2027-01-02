@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="dbf84e3543f1710d55c8fc48f90d137b26910da9" content="dbf84e3543f1710d55c8fc48f90d137b26910da9" />
+    <!-- Preconnect: adelanta DNS+TLS al CDN de imágenes (LCP) y fuentes -->
+    <link rel="preconnect" href="https://cdn.shademanga.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <!-- img-src se queda en `https:` A PROPÓSITO: AdSense/Adcash corren en este
+         documento y sus creatividades y píxeles de tracking cargan imágenes de
+         dominios arbitrarios — una allowlist rompería la monetización en silencio.
+         La regla "todas las imágenes por cdn.shademanga.com" se impone en el
+         BACKEND (CdnCoverPath.IsTrustedImageUrl + normalización en los endpoints),
+         no aquí. -->
+    <!-- connect-src incluye el endpoint S3 de B2 (2026-12-14): los scans suben
+         las páginas DIRECTAS al bucket con enlaces firmados por el backend
+         (utils/scanUploadPipeline.js). Sin él el navegador bloquea el PUT. -->
+    <!-- Verificación de propiedad del sitio (Monetag) -->
+    <meta name="monetag" content="e6b54212e4033b60143046a67696cbdf" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://apis.google.com https://www.googletagmanager.com https://www.google-analytics.com https://pagead2.googlesyndication.com https://challenges.cloudflare.com https://acscdn.com https://*.acscdn.com https://*.adcash.com https://*.adcashcdn.com https://adexchangerapid.com https://*.adexchangerapid.com https://linearopening.com https://*.linearopening.com https://ptekuwiny.pro https://llvpn.com https://*.llvpn.com https://quge5.com https://*.quge5.com https://6opo.com https://*.6opo.com https://auqot.com https://*.auqot.com https://b3mny.com https://*.b3mny.com https://ekhay.com https://*.ekhay.com https://094kk.com https://*.094kk.com https://jmosl.com https://*.jmosl.com https://luugy.com https://*.luugy.com https://my.rtmark.net https://*.rtmark.net https://*.paypal.com https://*.paypalobjects.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; connect-src 'self' https://s3.eu-central-003.backblazeb2.com https://challenges.cloudflare.com https://shademanga.com https://*.shademanga.com https://cdn.shademanga.com https://media.shademanga.com wss://*.shademanga.com https://accounts.google.com https://oauth2.googleapis.com https://*.google-analytics.com https://*.sentry.io https://*.googlesyndication.com https://*.doubleclick.net https://acscdn.com https://*.acscdn.com https://*.adcash.com https://*.adcashcdn.com https://adexchangerapid.com https://*.adexchangerapid.com https://linearopening.com https://*.linearopening.com https://ptekuwiny.pro https://llvpn.com https://*.llvpn.com https://quge5.com https://*.quge5.com https://6opo.com https://*.6opo.com https://auqot.com https://*.auqot.com https://b3mny.com https://*.b3mny.com https://ekhay.com https://*.ekhay.com https://094kk.com https://*.094kk.com https://jmosl.com https://*.jmosl.com https://luugy.com https://*.luugy.com https://my.rtmark.net https://*.rtmark.net http://localhost:4001 http://127.0.0.1:4001 ws://localhost:4001 https://*.paypal.com; img-src 'self' https: data: blob:; font-src 'self' https://fonts.gstatic.com data:; media-src 'self' blob: https://shademanga.com https://video.shademanga.com https://*.shademanga.com https://cdn.hentaiplayer.com; frame-src https://www.tiktok.com https://*.tiktok.com https://challenges.cloudflare.com https://accounts.google.com https://*.googlesyndication.com https://*.doubleclick.net https://acscdn.com https://*.acscdn.com https://*.adcash.com https://*.adcashcdn.com https://adexchangerapid.com https://*.adexchangerapid.com https://linearopening.com https://*.linearopening.com https://ptekuwiny.pro https://llvpn.com https://*.llvpn.com https://quge5.com https://*.quge5.com https://6opo.com https://*.6opo.com https://auqot.com https://*.auqot.com https://b3mny.com https://*.b3mny.com https://ekhay.com https://*.ekhay.com https://094kk.com https://*.094kk.com https://jmosl.com https://*.jmosl.com https://luugy.com https://*.luugy.com https://my.rtmark.net https://*.rtmark.net http://localhost:4001 http://127.0.0.1:4001 https://game.shademanga.com https://open.spotify.com https://www.youtube.com https://www.youtube-nocookie.com https://*.paypal.com; worker-src 'self' blob:;" />
+    <!-- Adcash library (aclib) — DESACTIVADA 2026-09-25 (vuelta a Monetag; sus
+         tags los inyecta MonetagPopunder, no van aquí).
+         Para reactivarla: volver a poner aquí el script de
+         //acscdn.com/script/aclib.js y activar BANNERS / ADCASH_AUTOTAG en
+         src/services/adsConfig.js.
+         🔴 NO dejar ese script COMENTADO aquí dentro: el recorte del build
+         nativo (stripWebAdsHtml en vite.config.js) casa desde este comentario
+         hasta el cierre del script y se llevaba la apertura del comentario,
+         dejando su cierre huérfano; Android lo pintaba como texto arriba del
+         todo en la app (pasó en el APK 1.5.0 y otra vez el 2026-09-25).
+         Y por lo mismo: NUNCA escribir la secuencia de cierre de comentario
+         dentro de un comentario, que lo termina antes de tiempo. -->
+    <title>Leer manga online gratis y ver anime en español | Shademanga</title>
+    <meta name="description" content="Shademanga, la mejor web para leer manga online gratis en español y ver anime sub español. Capítulos nuevos cada día, todos los géneros y sin registro." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://shademanga.com/" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Leer manga online gratis y ver anime en español | Shademanga" />
+    <meta property="og:description" content="Shademanga, la mejor web para leer manga online gratis en español y ver anime sub español. Capítulos nuevos cada día, todos los géneros y sin registro." />
+    <meta property="og:url" content="https://shademanga.com/" />
+    <meta property="og:image" content="https://cdn.shademanga.com/listas/item-1486/background-1790530147144.webp" />
+    <meta property="og:site_name" content="Shademanga" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Leer manga online gratis y ver anime en español | Shademanga" />
+    <meta name="twitter:description" content="Shademanga, la mejor web para leer manga online gratis en español y ver anime sub español. Capítulos nuevos cada día, todos los géneros y sin registro." />
+    <meta name="twitter:image" content="https://cdn.shademanga.com/listas/item-1486/background-1790530147144.webp" />
+    <meta name="twitter:image:alt" content="Leer manga online gratis y ver anime en español" />
+    <script type="application/ld+json" data-dracoteca-seo="true">{"@context":"https://schema.org","@type":"Organization","name":"Shademanga","url":"https://shademanga.com/","logo":"https://shademanga.com/favicon.png"}</script>
+    <script type="application/ld+json" data-dracoteca-seo="true">{"@context":"https://schema.org","@type":"WebSite","name":"Shademanga","alternateName":"Shademanga","url":"https://shademanga.com/","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://shademanga.com/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+    <script type="application/ld+json" data-dracoteca-seo="true">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://shademanga.com/"}]}</script>
+    <script type="application/ld+json" data-dracoteca-seo="true">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué puedo leer en Shademanga?","acceptedAnswer":{"@type":"Answer","text":"Puedes descubrir manga, manhwa y webtoons en español, navegar por géneros, revisar fichas individuales y acceder a los capítulos disponibles de cada serie."}},{"@type":"Question","name":"¿Cómo encuentro manga online en español?","acceptedAnswer":{"@type":"Answer","text":"La forma más rápida es explorar las secciones de Populares, Novedades o Géneros. También puedes buscar directamente por título desde el buscador."}},{"@type":"Question","name":"¿Es Shademanga una alternativa a ZonaTMO o TMO?","acceptedAnswer":{"@type":"Answer","text":"Sí. Si buscas una alternativa a ZonaTMO (TuMangaOnline, TMO) para leer manga online en español, en Shademanga tienes miles de capítulos de manga, manhwa y manhua gratis, con actualizaciones diarias y sección de anime sub español."}},{"@type":"Question","name":"¿Dónde leo manga si Yupmanga o MangaOnline no funcionan?","acceptedAnswer":{"@type":"Answer","text":"En Shademanga puedes seguir leyendo manga online gratis en español cuando webs como Yupmanga o MangaOnline no funcionan: catálogo completo por géneros, lector optimizado para móvil y capítulos nuevos cada día."}},{"@type":"Question","name":"¿Cuál es el mejor sitio para leer manga online gratis?","acceptedAnswer":{"@type":"Answer","text":"Shademanga es el mejor sitio para leer manga online gratis en español: miles de capítulos de manga, manhwa y manhua, actualizaciones diarias, lector optimizado para móvil y sección de anime sub español, todo sin registro obligatorio."}},{"@type":"Question","name":"¿Hay alternativa a AnimeFLV para ver anime?","acceptedAnswer":{"@type":"Answer","text":"Sí: la sección de anime de Shademanga es una alternativa a AnimeFLV para ver anime online gratis sub español, con series de temporada, catálogo completo y episodios nuevos cada día — y el manga de muchas series en la misma web."}}]}</script>
+    <!-- Google tag (gtag.js). En staging.shademanga.com (solo equipo) no se carga:
+         el mismo index.html se promueve tal cual a producción, así que se decide
+         por el host y no en el build. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      if (!/^staging\./i.test(location.hostname)) {
+        (function () {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-482YEC1NX8';
+          document.head.appendChild(s);
+        })();
+        gtag('js', new Date());
+        gtag('config', 'G-482YEC1NX8');
+      }
+    </script>
+  <style>
+    @keyframes _s{to{transform:rotate(360deg)}}
+    @keyframes _p{0%,100%{opacity:.9}50%{opacity:.35}}
+    #app-loader{position:fixed;inset:0;z-index:99999;background:#09090b;display:flex;align-items:center;justify-content:center;}
+    #app-loader .al-r{position:relative;display:inline-flex;padding:8px;}
+    #app-loader .al-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.7);animation:_s 1s linear infinite;}
+    #app-loader .al-logo{animation:_p 1.8s ease-in-out infinite;height:80px;width:auto;opacity:.9;}
+  </style>
+    <script type="module" crossorigin src="/assets/index-e0663219.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-8084b10c.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-pdfjs-0d4777b4.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-google-a8331db2.js">
+    <link rel="stylesheet" href="/assets/index-508a5a47.css">
+  </head>
+  <body>
+    <!-- Pre-loader: visible inmediatamente, antes de que cargue JS.
+         Cubre el contenido SSG pre-renderizado en #root.
+         PageOverlayLoader lo elimina del DOM al montar. -->
+    <div id="app-loader">
+      <div class="al-r">
+        <div class="al-ring"></div>
+        <svg class="al-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+          <path fill="#fff" d="M197.77,428.32c9.03-31.84,31.39-94.48,87.32-153.19,21.76-22.84,64.91-62.21,130.98-88.09,112.19-43.94,211.34-17.96,236.94-10.47,84.26,24.67,138.25,73.55,163.66,100.34,54.07,57.02,75.63,116.25,82.72,138.13,41.09,126.76-2.83,235.47-11.23,255.32-5.57,13.17-70.21,159.14-231.06,208.34-59.01,18.05-110.98,16.96-144,13.53,9.45-3.06,18.89-6.13,28.34-9.19,10.28-.87,24.59-2.56,41.36-6.13,87.51-18.64,144.14-67.76,155.74-78.13,84.06-75.13,102.32-170.31,106.21-194.04,11.8-72-2.85-132.35-16.6-169.79-29.33-79.87-80.49-126.1-97.79-140.68-94.45-79.65-202.28-78.75-224.17-78.13-100.7,2.86-169.86,50.79-193.28,68.68-62.7,47.91-92.34,105.78-104.68,134.3-3.49,3.06-6.98,6.13-10.47,9.19Z"/>
+          <circle fill="#fff" cx="377.62" cy="634.74" r="132.13"/>
+          <circle fill="#fff" cx="529.37" cy="732.86" r="55.97"/>
+        </svg>
+      </div>
+    </div>
+    <div id="root"><main style="font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 32px 20px 48px;">
+      <p style="font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6b7280;">Shademanga</p>
+      <h1 style="font-size: 2rem; line-height: 1.15; color: #111827; margin: 12px 0 16px;">Leer manga online gratis en español</h1>
+      <p style="font-size: 1rem; line-height: 1.7; color: #4b5563; margin: 0 0 24px;">Shademanga, la mejor web para leer manga online gratis en español y ver anime sub español. Capítulos nuevos cada día, todos los géneros y sin registro.</p>
+      <p style="font-size: 0.96rem; line-height: 1.75; color: #4b5563; margin: 0 0 16px;">Explora las secciones de populares, novedades y géneros para descubrir manga online en español y entrar directamente a la ficha de cada serie.</p><p style="font-size: 0.96rem; line-height: 1.75; color: #4b5563; margin: 0 0 16px;">¿Buscas una alternativa a ZonaTMO (TMO), Yupmanga o MangaOnline? En Shademanga lees manga, manhwa y manhua online gratis en español, con capítulos nuevos cada día y sin registro: el mejor sitio para leer manga online gratis.</p><p style="font-size: 0.96rem; line-height: 1.75; color: #4b5563; margin: 0 0 16px;">La sección de anime es una alternativa a AnimeFLV para ver anime online sub español gratis, con series de temporada y episodios nuevos cada día.</p>
+      <ul><li><a href="/serie/XPIST4">El Comienzo Después Del Fin</a> - El Rey Grey tiene una fuerza, riqueza y prestigio incomparables en un mundo gobernado p...</li><li><a href="/serie/Q3x7bi">Haimiya Senpai Is Scary And Cute</a> - Haimiya-senpai, la chica de último año de mi instituto, es temida y considerada aterrad...</li><li><a href="/serie/bO672q">That time i got reincarnate slime</a> - Un hombre que al tratar de salvar a su compañero de trabajo y su novia fue apuñalado po...</li><li><a href="/serie/xsFSvl">One Piece</a> - Hace veintidós años, el legendario pirata, Gold D. Roger fue ejecutado. Sus últimas pal...</li><li><a href="/serie/tG9qeK">Gachiakuta</a> - Un barrio marginal donde viven los descendientes de delincuentes... La gente más allá d...</li><li><a href="/serie/anUZz9">Jujutsu Kaisen</a> - Itadori Yuji, un estudiante de secundaria, que posee una rara habilidad física, pasa su...</li><li><a href="/serie/tlyzeK">Parasyte</a> - Shinichu Izumi viene con su madre y su padre en un barrio bastante tranquilo,cuando,una...</li><li><a href="/serie/q5U4cZ">Devilman</a> - Akira Fudo es un joven tímido, bondadoso y algo cobarde que vive con la familia Makimur...</li><li><a href="/serie/4OupVg">Fire Punch</a> - El mundo fue transformado por la &#39;Bruja de Hielo&#39; en un mundo de nieve, hambre y locura...</li><li><a href="/serie/q7vhcZ">Kaiju No. 8</a> - En un Japón constantemente atacado por gigantescas criaturas llamadas kaiju, la humanid...</li><li><a href="/serie/tsYLeK">Tokyo Revengers</a> - Takemichi Hanagaki es un trabajador que ha tocado fondo en la vida. Entonces descubre q...</li><li><a href="/serie/DoqRZh">Blue Lock</a> - Yoichi Isagi perdió la chance de jugar en las nacionales de preparatoria gracias a que...</li></ul>
+    </main></div>
+    
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"9aa6ad6c17104eb8937bccbc1d9be593","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a73c614aa8f68012',t:'MTc5ODkyMDM0Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a73c614aa8f68012',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
