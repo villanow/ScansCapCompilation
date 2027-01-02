@@ -1,0 +1,1 @@
+{"enabled":true,"scope":"site","vipUrl":"/suscripcion/","price":"3.50","benefits":["🚫 Sin anuncios ni ventanas emergentes","🔓 Abre todos los capítulos bloqueados (también los reservados a VIP de pago)","📥 Hasta 100 capítulos guardados a la vez para leer sin conexión","🎖️ Insignia «Rango SSS» en tu perfil, el chat y los comentarios"],"hasBanner":false}

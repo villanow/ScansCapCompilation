@@ -1,0 +1,138 @@
+{
+ "url": "https://manhwashox.org/",
+ "paginas": [
+  {
+   "url": "https://manhwashox.org/",
+   "estado": 200,
+   "bytes": 91732
+  }
+ ],
+ "peticiones": [
+  {
+   "url": "https://manhwashox.org/cdn-cgi/rum?",
+   "estado": 204,
+   "archivo": "dato0.txt"
+  },
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-X9MGQB2BCE&gtm=45je6cg1v9261282145za208zd9261282145xf1&_p=1798900911668&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=1719343687.1798900912&frm=0&ngs=1&pscdl=noapi&rcb=12&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385422~124411062~124896444~125040403~125040411&sid=1798900911&sct=1&seg=0&dl=https%3A%2F%2Fmanhwashox.org%2F&dt=ManhwaShot%20-%20Lee%20c%C3%B3mics%20online%20gratis&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=1087",
+   "estado": 204,
+   "archivo": "dato1.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/netorare-paradox-95427.webp?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato2.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/2026/06/924375196dab26243a1eaf19fb895361.jpg?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato3.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/netorare-paradox-95427.webp?v=2&w=900&f=webp",
+   "estado": 200,
+   "archivo": "dato4.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/2026/03/0ec9474b8600ff529a7629d2a1fa6ee51db6bb4f01820ed04156499ac5686680-3.gif?v=2&f=webp&w=360",
+   "estado": 200,
+   "archivo": "dato5.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/cover_250x350-69867.webp?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato6.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/cover_250x350-69875.webp?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato7.txt"
+  },
+  {
+   "url": "https://manhwashox.org/api/referral/me/",
+   "estado": 200,
+   "archivo": "dato8.txt"
+  },
+  {
+   "url": "https://manhwashox.org/api/referral/token/?p=%2F",
+   "estado": 200,
+   "archivo": "dato9.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/cover_250x350-69865.webp?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato10.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/2026/07/my-slain-dragon-bride.12027b.webp?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato11.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/tsundero-extras-95448.webp?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato12.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/sus-verdaderos-pensamientos-95387.webp?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato13.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/tall-70-67078.webp?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato14.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/Diseno-sin-titulo-71-16629.png?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato15.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/images/el-entrenamiento-de-un-ano-de-miya-chan-95452.webp?v=2&w=360&f=webp",
+   "estado": 200,
+   "archivo": "dato16.txt"
+  },
+  {
+   "url": "https://manhwashox.org/api/top-readers-all/",
+   "estado": 200,
+   "archivo": "dato17.txt"
+  },
+  {
+   "url": "https://manhwashox.org/api/users/cosmetics/?ids=49353,54840,52862,37988,57147,58033,17766,56903,10362,12666",
+   "estado": 200,
+   "archivo": "dato18.txt"
+  },
+  {
+   "url": "https://manhwashox.org/api/sale-banner/?v=2",
+   "estado": 200,
+   "archivo": "dato19.txt"
+  },
+  {
+   "url": "https://manhwashox.org/api/vip/status/",
+   "estado": 200,
+   "archivo": "dato20.txt"
+  },
+  {
+   "url": "https://manhwashox.org/api/users/cosmetics/?ids=7154,48818,14202,42207,7061,37005,45344,11619,8400",
+   "estado": 200,
+   "archivo": "dato21.txt"
+  },
+  {
+   "url": "https://manhwashox.org/api/chat/unread/",
+   "estado": 200,
+   "archivo": "dato22.txt"
+  },
+  {
+   "url": "https://manhwashox.org/api/lists/popular/",
+   "estado": 200,
+   "archivo": "dato23.txt"
+  },
+  {
+   "url": "https://img.manhwashox.org/img/2026/03/0ec9474b8600ff529a7629d2a1fa6ee51db6bb4f01820ed04156499ac5686680-3.gif?v=2&f=webp&w=900",
+   "estado": 200,
+   "archivo": "dato24.txt"
+  }
+ ],
+ "ficha": "https://manhwashox.org/manga/netorare-paradox/"
+}

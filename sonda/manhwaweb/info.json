@@ -1,0 +1,68 @@
+{
+ "url": "https://manhwaweb.com/",
+ "paginas": [
+  {
+   "url": "https://manhwaweb.com/",
+   "estado": 200,
+   "bytes": 1973
+  }
+ ],
+ "peticiones": [
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-L7Q31R2JMK&gtm=45je6cg1v9173229860za208zd9173229860xf1&_p=1798900895721&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=14327462.1798900896&frm=0&ngs=1&pscdl=noapi&rcb=15&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938465~115938469~119404697~120213116~120385423~125040403~125040411&sid=1798900895&sct=1&seg=0&dl=https%3A%2F%2Fmanhwaweb.com%2F&dt=ManhwaWeb&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=255",
+   "estado": 204,
+   "archivo": "dato0.txt"
+  },
+  {
+   "url": "https://manhwaweb.com/cdn-cgi/rum?",
+   "estado": 204,
+   "archivo": "dato1.txt"
+  },
+  {
+   "url": "https://api.manhwaweb.com/manhwa/nuevos",
+   "estado": 200,
+   "archivo": "dato2.txt"
+  },
+  {
+   "url": "https://manhwaweb.com/cdn-cgi/rum?",
+   "estado": 204,
+   "archivo": "dato3.txt"
+  },
+  {
+   "url": "https://api.manhwaweb.com/manhwa/see/secrets-of-the-silent-witch_1798845995083",
+   "estado": 200,
+   "archivo": "dato4.txt"
+  },
+  {
+   "url": "https://api.manhwaweb.com/manhwainfo/see/secrets-of-the-silent-witch_1798845995083",
+   "estado": 200,
+   "archivo": "dato5.txt"
+  },
+  {
+   "url": "https://api.manhwaweb.com/comment/see/secrets-of-the-silent-witch_1798845995083",
+   "estado": 200,
+   "archivo": "dato6.txt"
+  },
+  {
+   "url": "https://platform.pubadx.one/async-v2.json?zoneid=10187&wu=https://manhwaweb.com/manhwa/secrets-of-the-silent-witch_1798845995083&dv=desktop",
+   "estado": 200,
+   "archivo": "dato7.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/v1/api.php",
+   "estado": 200,
+   "archivo": "dato8.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/cimp.php?t=api&data=H4sIAAAAAAAAA11QSWrDQBD8Sj5g0dssnVsgPwh5wCySbYglsBzbgX58RpLxwTTDLFVdU9UEFHaAO6A30HfBdxHjTqhDFzoktO+vDxO0UxoPt3Trc1emk2lklWgKjpw3BIkM3pzzkX00RLDoIksUQ1F1ITaWFyODVszr3gEAogcWp9KENFiA9t3nurAVGQPcyYFtNgyJLC4QRbgHWsTUqXLFIaRUucRAJJSCDDX4VDK5RqEX801OnKA3FpHFS4dLULSw2lvKhYZwsB2ulxaiuT9M8+U47q38TL/VjG2lpvlvLGbP1odAg7d9yfqKboW4HTrAdRovw9jQuTul/Xy+rs7FFqmV33Qf7cYu+jb9p2yLJ2DXdD6my3Ea24NtHkLFkrOHgFl68aDsOSlCygV8HWquWjQmrENfotc6APZJGTNC9TH9A8LwGRgrAgAA&cb=e2e_6b390ca8e46642.57971370",
+   "estado": 200,
+   "archivo": "dato9.txt"
+  },
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-L7Q31R2JMK&gtm=45je6cg1v9173229860za208zd9173229860xf1&_p=1798900904268&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=14327462.1798900896&frm=0&ngs=1&pscdl=noapi&rcb=17&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Windows&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938465~115938468~120213116~120385423~125040403~125040411&sid=1798900895&sct=1&seg=1&dl=https%3A%2F%2Fmanhwaweb.com%2Fmanhwa%2Fsecrets-of-the-silent-witch_1798845995083&dt=ManhwaWeb%20-%20Manhwa%20Web&en=page_view&_ee=1&tfd=5368",
+   "estado": 204,
+   "archivo": "dato10.txt"
+  }
+ ],
+ "ficha": "https://manhwaweb.com/manhwa/secrets-of-the-silent-witch_1798845995083"
+}

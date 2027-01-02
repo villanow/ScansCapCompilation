@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Bloquear rutas de admin y APIs
+Disallow: /admin/
+Disallow: /api/
+Disallow: /login/
+Disallow: /historial/
+Disallow: /cdn-cgi/
+
+Sitemap: https://lectorxd.com/sitemap.xml

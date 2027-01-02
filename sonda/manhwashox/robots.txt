@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /usuario/
+Disallow: /en/user/
+Disallow: /pt/usuario/
+Disallow: /id/pengguna/
+Disallow: /th/user/
+Allow: /
+Sitemap: https://manhwashox.org/sitemap/index.xml

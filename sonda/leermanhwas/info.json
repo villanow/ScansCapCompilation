@@ -1,0 +1,133 @@
+{
+ "url": "https://leermanhwas.com/",
+ "paginas": [
+  {
+   "url": "https://leermanhwas.com/",
+   "estado": 200,
+   "bytes": 71966
+  }
+ ],
+ "peticiones": [
+  {
+   "url": "https://leermanhwas.com/cdn-cgi/rum?",
+   "estado": 204,
+   "archivo": "dato0.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/v1/api.php",
+   "estado": 200,
+   "archivo": "dato1.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/v1/api.php",
+   "estado": 200,
+   "archivo": "dato2.txt"
+  },
+  {
+   "url": "https://live.silkcams.com/vast?s=exoclick_desktop_vast",
+   "estado": 200,
+   "archivo": "dato3.txt"
+  },
+  {
+   "url": "https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=imp&arm=vf3595&sid=c9df94d4&rm=dave_dana&lbl=tape.couples_act_mid%2Bcta.watch_free%2Btheme.agree%2Blength.half%2Bopen.picture%2Blast.count%2Bname.none",
+   "estado": 200,
+   "archivo": "dato4.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/vregister.php?a=vimp&tracking_event=impression&t=api&idzone=5828466&is_vast=1&should_log=0&cb=e2e_6b390cbfe1a6b1.59491266&cf74c7399a264f849a2110e0931abfed=tsVuZ8uHLvt4cdvDlq4efXTl64d9dlTlK8E.fPd05buPXvu48uOtqayWunDNE_7rgbjYlesYecz6cddUFbi781VcrEjmcbjlMjEr9zFW5qaTXA2w3a5TXBU5Tn489eHHxrgbnsZjgqfcpz89.fnhw1wN1QVuZ8eHjr14eNcDeM0rmfXxy8dO3bXA20xW49NThn14eNcDbTEk7ED0ufjry6dPHDXA3axTAxXBNLnx6dunDry68NcDc1WfbprgbZpmuqcpz5a4G23LYGnM.GuBtpimmBynPhrgbgqnz58.WuqxnPhrtYjscz4buHTvx88ufjtw89uPPxrnsZjgqfcpXpYrcz78Nc9jMcFT7lK7VlNLkrWGaJ4GtpiSdiB6VdqymlyVrDNE8DW5e0.xK84vXMvPYzHBU.5Tnx1uXtPsSvOL1zLyuV3TUxZ8dbDa9eE7mfPjrdmpkYrz1wNyuV3TUxZ8dbU1ktdOC81MD0ErEeaJ_3XA3PTM3Y1Wu0xW49NThnx7a56YGoJXl5Jm3I8.mt.uuerPjrqapcclXpcqmjsrgmlz48vHC_vy4a7KnKV4G8.GuymNd9ip_Pl169evLhz6duLTTPlxxvtz6dOvlzkxza7tNa4JJ6XKqoJpV6q2K7Ks.GuCSelyqqCaVeCW1iOBtelxiqaXPlrpcdcpcpXqgrcXfmqrlYkczjccpkYlfuYq3NTSa2G2Y5mos.GuBuZ11ynPhrgbjYlbgleXnYecz4a3L3GrK4JpV64JHM.G7h11wNtsVsNOS1uU599cDbTFNMDlK9U1lLTmfDXLNU1TBPXnw1wStTPSwVzLyTNuZ8NdblVa8kzbmfDXS49BNKu85NKxI4vA3n179OnPn31z0zX4L1VsV2VZ7eOuBudimuVynPhragrwXecmlYkcXgbz69.PTz26a5XK2GrIK8F56Zr8F68J3M35qq4JXtcrlbDVkFeC89M1.C7blTVME9cE0ubUc1jethtmOZqJe1ynPXBJPS5VVBNKuxHGvBLaxHA2vS4xVNLVnz11WM8s.Guqxnnnw11NUwT1r14TuZsVYSta6mqYJ615WJHM9dTVME9a9rlOetmma6pyle1ynPhrtpz4a4Ja3KZWI8.GuWZd2yVurPhrgbpcqnmlqgtcXjYwmsrz4a4G5LI64MZpXM.GtyRiCNeCqfPhrqapgnrXbcrYgjz666mqYJ617XKaoJpc.euBthu1ymuCpyldhtevCdzPlx1wNz0zX4Z9dbDa9LlFjlVa9LlVkdefHXA3K5XdNTEvXhO5ny1wNtMSTsQPSr14TuZ8NdNbK8Etrktc1OC8DeeumtleCW1yWuanBeViRzPXE5gvaxHY4vxz4a4nMF7WI7HF.WfDXE5gvaxHY4vzz4a4nMF7WI7HF.mfDXE5gvaxHY4v1z4a4nMF7WI7HF.2fDXE5gvaxHY4v3z4a4nMF7WI7HF_GfDXE5gvaxHY4v5z4a4nMF7WI7HF.PDPhrablXsqYecz4a2YG16n2G4JXl7WI7HM.GupxqaVtdlyqte1iOxzPhu4c_PPl28.PHTjz6dPGtixquCaVd2OaanPhu462LGq4JpV2nII8.OuBuulh12BpeqaylpzPhrdYjjZYaiXnmqgrgmlz4a2G16nKbYJXl35qq86t0jD1VNu5qaTW1HA5LWu_BLXUvZUw85n01tWVVzSL2sR2OL8c9bVlVc0i9rEdji_LPW1ZVXNIvaxHY4vzz11ONTStrswNrtTSSQVVQTS58N3LXA3XhO4vZU5SvA3nw1wNsVVOVr14TuZ9NdTlNrja8Ek9LlVUE0ufDXU5Ta42vbA25Mu_BXnx11OU2uNrtRwNRZ8NcDeM0ri8rEjmfDXA20xJOxA9Ku9TNZPnw1wNsMr1uVVwSvZ8NcDc9jMcFT7lK7bjEefDXA3PYzHBU.5Su24xGvXhO5nw1z2MxwVPuUrtuMRrz0wNOZ8NbNlMeeuypyldpieeCV7PlrsqcpXaYnngleXdpcosclawz49OnDXZU5Su0xPPBK8vG5a5HnaxTAxXBNLrtssgbz49_Pjzw4eeXfpw58.fnlx6dmefng0y65xY78ddcEjlVbEk.fHv58eeHDzy762ppooHGppanJa8.M-&vsig=4d10a9c642640d0161007515ebab2ec71151ecc4c428127e024a51e641bf5f82",
+   "estado": 200,
+   "archivo": "dato5.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/v1/api.php",
+   "estado": 200,
+   "archivo": "dato6.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/v1/api.php",
+   "estado": 200,
+   "archivo": "dato7.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/v1/api.php",
+   "estado": 200,
+   "archivo": "dato8.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/v1/api.php",
+   "estado": 200,
+   "archivo": "dato9.txt"
+  },
+  {
+   "url": "https://z6v2p9a8.bkcdn.net/library/974714/5da64cf05d9ae0b521f74ecad0c62d92844f1617.mp4",
+   "estado": 200,
+   "archivo": "dato10.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/cimp.php?t=api&data=H4sIAAAAAAAAA41QWW7cMAy9Si9gg6tI5a9AeoEWOYC1OCmQmQHiNkkBHj6yJw3Q9qegIEpcHh8fAdkEOAF9gnwjdIMpeBaaUW1Gwrj79jkE47H3p9NyfnhZtrleTkFqmlNk4wwQCK4KHurk4h6IEJ5EAChQmdgkSYxDAcOYr95gwN/Gl7uvgTMk89+OggFeSQfyQSBwj2EgObwajc4Je2m+gKOVLJwA2+LJWbrgiO8cVnAvolSEV00jXaVXKSCrt5z6mE//rAWhNEDGQgiDB8zAOsaGHXx3UxNhtpjw+KDksdbDZfvx/Xwf9fHys0VwHKXL9utcIz5a3wFG+upp2N/Zq/nHC497m0/L/fb0fHCUOLr4UORaRRnR6A+IXa2d+MS9JQJcFzPulRt4X3FI1soKbc30P1pGIQQ1gF5dq1jp2RxSWkqxSqXWkqRUJxCyriswrO7Io6GpVrT2BupDuPVnAgAA&cb=e2e_6b390cc8331b03.01816990",
+   "estado": 200,
+   "archivo": "dato11.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/cimp.php?t=api&data=H4sIAAAAAAAAA41QW24VMQzdChuYkV+Jnf4hlQ2AuoBkkrRIvfdKHR5F8uLxnQuVgB/kKE78OD4+BKQL4AL0Dsqd0B1m51VoxaQrEvrDp/cu6M9jvJzq+el73dftcnJKmkr2olwAHMFSAvNkZGLZEcEtiwCQY2JilSwehxzCmG9eIeDv/cPDR8cVstpvR84Ar5QC+SDgeI2hIxm8KkXngqN1q2CorQhnwF4tG8sQjLgF1ASzJoma8Ew50puMTRrItF7yiPn0z1rgiQIkFkIIHrACa8zVg+7VkopwxBY8Pigltnq67F8+nx99e7587e7sR2ndf5w397fWXwCRvnkK+zt7M3t74XHv66k+7i/fDoriRxcfgtyqqCAq/QFxFetKfOHRMwHOqspj4w42JoZivU3os9D/SOlQgXLW0HLmpKFmqdSgjZL6bNuElFtruaM17kqaMwkSlKKVGWuTn+xXb2xmAgAA&cb=e2e_6b390cc83338b8.07434906",
+   "estado": 200,
+   "archivo": "dato12.txt"
+  },
+  {
+   "url": "https://z6v2p9a8.bkcdn.net/library/984100/e41a6f72217389098548f3e6284d96056d377aff.mp4",
+   "estado": 200,
+   "archivo": "dato13.txt"
+  },
+  {
+   "url": "https://z6v2p9a8.bkcdn.net/library/974714/b03dc01fcd7196bf73ba56b67e8821dfa15b0ff4.mp4",
+   "estado": 200,
+   "archivo": "dato14.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/v1/api.php",
+   "estado": 200,
+   "archivo": "dato15.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/cimp.php?t=api&data=H4sIAAAAAAAAA41RbWocMQy9Si8wgyTLlpx/hdyg9AAefyQL2V3YSdMEdPjKk6XQ9k8R47GfZL/3JAKSBXAB+gL5gekBk4WVacUoKxLa929fjdFeer+dy+X5Z9nXej2basqJLEvIAIagMYJaVFJWNkQwzcgy9wlRJDuS2MjAI4TjvwKgCTjF4/GhB4HZJ6khkekESeFdPCEL9q1pAUXZMocE2IomDdwZHVevHqC6caSNw4jJ05V75Q14aMupOy3942Xql8xu3PUyT2ESozPLoXZGFOYQxBY8DsjZzTxf99fT5cnqy/VHMwt2lJb941LNfl+9P+Bp5ybfTO9/pz8Dw70tQCDJHaoghSwTw2PhlAUcFBacvZm39vVcnvbb2+GFbb49y4NP4V7xB4chM9hbuZ3K6+l6ObruVpfQWyLAUURCr6GB9oGuoW0D2sj0P+23Arlx3FyciA9CtzjHAN5fKmnrI0sdsfYSeh+9KoxRJWetDXpIQvEXcKaW6I8CAAA=&cb=e2e_6b390cc8384d00.32498221",
+   "estado": 200,
+   "archivo": "dato16.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/cimp.php?t=api&data=H4sIAAAAAAAAA41RW2odMQzdSjcwg1625PwV0hWELsDjR3Ih9164kyYtaPH1OCEf6U8RQrZ0LB0dE5AugAvQN0h3QncYnVehFYOuSOg/H767oD+3djvny9Nb3tdyPXtSUZQROAE4goUA5sHIxMQRwY05WIqOHC0iD1QUJ4dhzDOuAIAcGExEACihK4yB99NxGIH7OwVHIrcjSQa/dRR0wbZVy2CoWxKOgDVbNJYmOPI20B3MNgm0CfcQR7lIK7KBdKsptkGC/tkM5gg2J2ONdNBUSS6uk/thQUWY1RecF5Q0Vnu67i+ny6OX5+uv6s4+oXn/cynun08/GozymE3jcCjxtfxu6fAVfizh4IBTry9y4QTu6zk/7rfXSV/8aHfgeXzDB2JIHogtfvYmx9HDX/PtlF9O18tUe8i/cKuRAHtW5Va4grWOQ926dag90f/I7kU1qQVKIbZubKWlToW2nmK1Kpm3qqVGUVAqTAVTsFJS5sJjoua/yt8FM5UCAAA=&cb=e2e_6b390cc8388e92.78119886",
+   "estado": 200,
+   "archivo": "dato17.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/cimp.php?t=api&data=H4sIAAAAAAAAA41RW04kMQy8CheYll+JHf6Q9gaIA6Q7aRiJmZGmWWAlH37dAc0H+7OyIiepsl2pEJAeAA9Ad1Duhe4xO09CEyadkNCfHh9c0F97v57q+eWjbtNyOXlRUZRIXAAcwVIC82RkYuKI4IYCoNmRAS0Jm2dxcohgHnkCAApKCVCRuKgrxMBfY2EEgfuXBEcit/2SDD41AD1gn5tVMNQ5WmTAVi0bSxeMewv2CmazJJqF15QDXqQvMoOs1kruIYL+eRmMESGXjDXTLlNT8HRI3yOpCLP6AccBpcTLXi7b2/H87Mvr5XdzZx/Uuv05L+630u8GAcdo8jQM+Ql/hd0s2hOO/Q+3cBC36VSft+v7UC++t9v5HL/wzQjHE7HlW29yFAF/r9djfTtezsNsDEu5t0yAa1XlvnAD6yvGxDav0NZC/+O6F4FmmMqMvcZPrSVhVoRKce4taZaUqqQ690oJtIuualUxShaUhf8CTNaPgZQCAAA=&cb=e2e_6b390cc83863e4.23259958",
+   "estado": 200,
+   "archivo": "dato18.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/cimp.php?t=api&data=H4sIAAAAAAAAA41RW27cMAy8Si+wBl+SqPwVyA2CHkDPZIHsLrBO0gTg4Ut7gwZIfwrClkWOOZwhAaUD4AHoB+Q7oTuMxovQgiEtSGi/Hn6aoD2PcT2V89Pvsi7tcrKsggCWE2c/EDQEUAtKKiqGCKYMWQMZclANwGRRjAw8mPdzAQCyBM5xvz/oQWB2YzUkMt2SpPCevJAOOGrXAoqpZuEI2ItGZRmCnldHT1CtEqgKzxC93GQ0qSBTe47DeekfMS6AXYcYAzDKNlmSbGxpH3eLkESYkx1wv6BkV/N0WV+O50drz5fXbo7foWX9ODezv79+NvCyc5N/bOK/l2+xcd98cdcYVETcooxbbn+5X7gj1+VUHtfr2z6/2NZvg7Bb/4lwm30d8NU8ensBeyvXY3k5Xs673eim8uiRAGdJiUfjDjomur29Tugz0//4bhJHTb36VXofcfrCW51NaODUWXL3BdTOpXXNSqMl7QEmKrQ6uIbxBxq3mPKJAgAA&cb=e2e_6b390cc8387b76.36284263",
+   "estado": 200,
+   "archivo": "dato19.txt"
+  },
+  {
+   "url": "https://s.magsrv.com/vregister.php?a=vimp&tracking_event=impression&t=api&idzone=5828470&is_vast=0&should_log=0&cb=e2e_6b390cc8370b00.45625942&a3b0035e18c313b8c6e33223477c8469=tsVuZ8uHLvt4cdvDlq4efXTl649tdlTlK8E.fPd05buPXvu48uOtqayWunDNE_7rgbjYlesYecz6cddUFbi781VcrEjmcbjlMjEr9zFW5qaTXA2w3a5TXBU5Tn37.fHftrgbnsZjgqfcpz89.fnhw1wN1QVuZ8eHjr14eNcDeM0rmfXxy8dO_DXA20xW49NThnx48NcDbTEk7ED0ufjv14ee3jXA3axTAxXBNLnx69.nHp379NcDc1WfbprgbZpmuqcpz5a4G23LYGnM.GuBtpimmBynPhrgbgqnz58.WuqxnPhrtYjscz4buHHry5cufHt06ee_HprnsZjgqfcpXpYrcz78Nc9jMcFT7lK7VlNLkrWGaJ4GtpiSdiB6VdqymlyVrDNE8DW5e0.xK84vXMvPYzHBU.5Tnx1uXtPsSvOL1zLyuV3TUxZ8dbDa9eE7mfPjrdmpkYrz1wNyuV3TUxZ8dbU1ktdOC81MD0ErEeaJ_3XA3PTM3Y1Wu0xW49NThnx8a56YGoJXl5Jm3I8.mt.uuerPjrqapcclXpcqmjsrgmlz48vHC_vy4a7KnKV4G8..3i4y34Y4eOPdnz059uHFtjx28c.jnTi34Y8eNdlMa77FT.fF3h48M9OvJnpzd69m2PDXRxrozw6O.G_PZzXBJPS5VVBNKvVWxXZVnw1wST0uVVQTSrwS2sRwNr0uMVTS58tdLjrlLlK9UFbi781VcrEjmcbjlMjEr9zFW5qaTWw2zHM1Fnw1wNzOuuU58NcDcbErcEry87DzmfDW5e41ZXBNKvXBI5nw3cOmuBttithpyWtynPvrgbaYppgcpXqmspacz4a5ZqmqYJ68.GuCVqZ6WCuZeSZtzPhrrcqrXkmbcz4a6XHoJpV3nJpWJHF4G8.vfp058..uema_BeqtiuyrPbx1wNzsU1yuU58NbUFeC7zk0rEji8DefXvx6ee3TXK5Ww1ZBXgvPTNfgvXhO5m_NVXBK9rlcrYasgrwXnpmvwXbcqapgnrgmlzajmsb1sNsxzNRL2uU564JJ6XKqoJpV2I414JbWI4G16XGKppas.euqxnlnw11WM88.GupqmCetevCdzNirCVrXU1TBPWvKxI5nrqapgnrXtcpz1s0zXVOUr2uU58NdtOfDXBLW5TKxHnw1yzLu2St1Z8NcDdLlU80tUFri8bGE1lefDXA3JZHXBjNK5nw1uSMQRrwVT58NdTVME9a7blbEEefXXU1TBPWva5TVBNLnz1wNsN2uU1wVOUrsNr14TuZ8uOuBuema_DPrrYbXpcoscqrXpcqsjrz464G5XK7pqYl68J3M.WuBtpiSdiB6VevCdzPhrprZXgltclrmpwXgbz101srwS2uS1zU4LysSOZ64nMF7WI7HF.OfDXE5gvaxHY4vyz4a4nMF7WI7HF.efDXE5gvaxHY4v0z4a4nMF7WI7HF.ufDXE5gvaxHY4v2z4a4nMF7WI7HF..fDXE5gvaxHY4v4z4a4nMF7WI7HF_OfDXE5gvaxHY4vx4Z8NbTcq9lTDzmfLj57a2YG16n2G4JXl7WI7HM.GupxqaVtdlyqte1iOxzPhu4ceXLx56duPHl589vOtixquCaVd2OaanPhu462LGq4JpV2nII8.G7l11wN10sOuwNL1TWUtOZ8NbrEcbLDUS881UFcE0ufDWw2vU5TbBK8u_NVXnVukYeqpt3NTSa2o4HJa134Ja6l7KmHnM.mtqyquaRe1iOxxfjnrasqrmkXtYjscX5Z62rKq5pF7WI7HF.eeupxqaVtdmBtdqaSSCqqCaXPhu49tcDdeE7i9lTlK8DefPXA2xVU5WvXhO5n211OU2uNrwST0uVVQTS58NdTlNrja9sDbky78FefHXU5Ta42u1HA1Fnw1wN4zSuLysSOZ8NcDbTEk7ED0q71M1k.fPr158O2uBthletyquCV7PhrgbnsZjgqfcpXbcYjz4a4G57GY4Kn3KV23GI168J3M.GuexmOCp9yldtxiNeemBpzPhrZspjz12VOUrtMTzwSvZ89dlTlK7TE88Ery7tLlFjkrWGfHp04a7KnKV2mJ54JXl43LXI87WKYGK4JpddtlkDefHv58eeHDzz7ceXPn458uXbszz88GmvHPvwZ6664JHKq2JJ8.Pfz488OHnn21tTTRQONTS1OS158YA-&vsig=7258fdc130462703ecde46720e92dce589091fd7f7a9188d0239ccaa7e24ffbc",
+   "estado": 200,
+   "archivo": "dato20.txt"
+  },
+  {
+   "url": "https://s.pemsrv.com/venor.php?cookieconsent=true&pop_cohort=popmagic&idzone=5828478&nuvt=7-1ebd8a0817b943601da86834e41d8a88",
+   "estado": 200,
+   "archivo": "dato21.txt"
+  },
+  {
+   "url": "https://leermanhwas.com/api/check-bookmark/?manga_id=1522",
+   "estado": 200,
+   "archivo": "dato22.txt"
+  },
+  {
+   "url": "https://leermanhwas.com/cdn-cgi/rum?",
+   "estado": 204,
+   "archivo": "dato23.txt"
+  }
+ ],
+ "ficha": "https://leermanhwas.com/manhwa/las-amigas-de-mi-madrastra-sin-censura/"
+}

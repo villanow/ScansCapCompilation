@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="3.0">
+ <Ad id="r7787">
+  <InLine>
+   <AdSystem version="1.0">routr</AdSystem>
+   <AdTitle>One live room</AdTitle>
+   <Error><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=verr&arm=vf3595&sid=c9df94d4&code=[ERRORCODE]]]></Error>
+   <Impression><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=imp&arm=vf3595&sid=c9df94d4&rm=dave_dana&lbl=tape.couples_act_mid%2Bcta.watch_free%2Btheme.agree%2Blength.half%2Bopen.picture%2Blast.count%2Bname.none]]></Impression>
+   <Creatives>
+    <Creative id="1" sequence="1">
+     <Linear skipoffset="00:00:04">
+      <Duration>00:00:30</Duration>
+      <TrackingEvents>
+       <Tracking event="start"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=start]]></Tracking>
+       <Tracking event="firstQuartile"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=firstQuartile]]></Tracking>
+       <Tracking event="midpoint"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=midpoint]]></Tracking>
+       <Tracking event="thirdQuartile"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=thirdQuartile]]></Tracking>
+       <Tracking event="complete"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=complete]]></Tracking>
+       <Tracking event="skip"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=skip]]></Tracking>
+       <Tracking event="mute"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=mute]]></Tracking>
+       <Tracking event="unmute"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=unmute]]></Tracking>
+       <Tracking event="pause"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=pause]]></Tracking>
+       <Tracking event="resume"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=resume]]></Tracking>
+       <Tracking event="close"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=close]]></Tracking>
+       <Tracking event="fullscreen"><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=vev&arm=vf3595&sid=c9df94d4&e=fullscreen]]></Tracking>
+      </TrackingEvents>
+      <VideoClicks>
+       <ClickThrough><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=click&arm=vf3595&sid=c9df94d4&tile=dave_dana]]></ClickThrough>
+      </VideoClicks>
+      <MediaFiles>
+       <MediaFile delivery="progressive" type="video/mp4" width="640" height="360" bitrate="648" scalable="true" maintainAspectRatio="true"><![CDATA[https://live.silkcams.com/tape/r7787/dave_dana-6a9347fe.mp4]]></MediaFile>
+      </MediaFiles>
+     </Linear>
+    </Creative>
+   </Creatives>
+   <Extensions>
+    <Extension type="titlecta">
+     <TitleCTA>
+      <PCText>Watch free</PCText>
+      <MobileText>Watch free</MobileText>
+      <Tracking><![CDATA[https://live.silkcams.com/t/yne6o0wq/exoclick_desktop_vast?go=click&arm=vf3595&sid=c9df94d4&tile=dave_dana]]></Tracking>
+      <DisplayUrl>chaturbate.com</DisplayUrl>
+     </TitleCTA>
+    </Extension>
+   </Extensions>
+  </InLine>
+ </Ad>
+</VAST>
