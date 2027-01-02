@@ -104,6 +104,13 @@ button.cor[aria-pressed="true"]{background:rgb(11 11 13/.8);border-color:transpa
 #sinc{margin:0 0 14px}#sinc button{width:100%;min-height:44px;border-radius:var(--r2);margin-bottom:8px}
 #sinc-subir{padding:12px;border:1px solid var(--acc);border-radius:var(--r2);margin-bottom:8px}
 .choque{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--ambar);border-radius:var(--r2);margin-bottom:8px;font-size:12.5px}.choque .acc2 button{flex:1 1 140px;margin:0}
+#tabsn{margin-bottom:14px}#tabsn button{flex:1;min-height:44px}#tabsn button[aria-pressed="true"]{border-color:var(--acc);color:var(--fg)}
+.avisos{display:flex;flex-direction:column;gap:10px}.avisos>button{min-height:44px;border-radius:var(--r2)}
+.aviso{display:flex;gap:12px;padding:10px;border:1px solid var(--line,#2a2a31);border-radius:var(--r2);background:var(--card)}
+.aviso>a{flex:0 0 64px}.aviso img{width:64px;height:90px;object-fit:cover;border-radius:8px}
+.aviso>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.aviso b{font-size:13px;line-height:1.35}.aviso small{color:var(--ter);font-size:11px}
+.aviso .nuevos{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.aviso .nuevos a{padding:8px 10px;border:1px solid var(--acc);border-radius:8px;color:var(--fg);text-decoration:none;font-size:12px}
+.aviso button{align-self:flex-start;min-height:36px;font-size:12px}
 .inf{display:flex;flex-direction:column;gap:3px;flex:1;padding:8px 9px 10px}
 .inf b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;font-size:12.5px;font-weight:600;line-height:1.35}
 .inf small{font-size:11px;color:var(--ter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -288,6 +295,7 @@ section[data-marca="Raven"] .fh h2{font-size:22px}
 <h2 id="titulo" hidden></h2><span id="stats" hidden></span>
 <div id="sinc-franja" class="sinc-franja" hidden><span id="sinc-franja-txt"></span><button type="button" id="sinc-ir">Ver en Mi cuenta</button></div>
 <div id="flib" class="bar" hidden><select id="fe" aria-label="Estado"><option value="">Todos los estados</option><option>Leyendo</option><option>Por comenzar</option><option>En pausa</option><option>Completada</option><option>Abandonada</option></select><button type="button" id="ffav" aria-pressed="false">♥ Favoritas</button></div>
+<div id="tabsn" class="bar" hidden><button type="button" id="tmis" aria-pressed="true">Mis avisos</button><button type="button" id="ttodo" aria-pressed="false">Todo</button></div>
 <p><span id="cnt" aria-live="polite" aria-atomic="true"></span></p>
 <div id="l"><div class="esq"></div></div><p id="v" role="status" aria-live="polite" hidden></p><button id="m" hidden>Ver más</button>
 <footer><p id="a"></p>
@@ -408,7 +416,7 @@ const ultimo=o=>o.caps.length?parseFloat(o.caps[0].c)||0:0;
 const guardada=id=>Object.prototype.hasOwnProperty.call(LIB.obras,id)?LIB.obras[id]:null;
 const favorita=id=>Object.prototype.hasOwnProperty.call(LIB.favs,id)?LIB.favs[id]:null;
 function ponerFav(o,v){if(v===!!favorita(o.id))return;
-if(v)LIB.favs[o.id]={scan:o.s,t:o.t,i:o.i,h:o.h,a:o.a};else delete LIB.favs[o.id];
+if(v)LIB.favs[o.id]={scan:o.s,t:o.t,i:o.i,h:o.h,a:o.a,visto:guardada(o.id)?.visto||ultimo(o)};else delete LIB.favs[o.id];
 anotar(o,v?"Marcada como favorita":"Quitada de favoritas");guardar()}
 // Historial: solo lo que la web puede saber. Abrir un capítulo no es leerlo.
 function anotar(o,q){const u=LIB.historial[0];if(u&&u.t===o.t&&u.scan===o.s&&u.q===q&&ahora()-u.f<60)return;LIB.historial.unshift({f:ahora(),t:o.t,scan:o.s,q});LIB.historial.length=Math.min(LIB.historial.length,100)}
@@ -416,7 +424,7 @@ function ponerEstado(o,estado){
 const antes=guardada(o.id);
 if(!estado){if(antes){delete LIB.obras[o.id];anotar(o,"Quitada de la biblioteca");guardar()}return}
 if(!antes)anotar(o,`Añadida como ${estado}`);else if(antes.estado!==estado)anotar(o,`Cambiada a ${estado}`);
-const e=guardada(o.id)||{scan:o.s,agregada:ahora(),visto:ultimo(o)};
+const e=guardada(o.id)||{scan:o.s,agregada:ahora(),visto:favorita(o.id)?.visto??ultimo(o)};
 LIB.obras[o.id]={...e,t:o.t,i:o.i,h:o.h,a:o.a,estado,modificada:ahora()};guardar()}
 // Pasa los favoritos anteriores (sin borrarlos) y mantiene al día los datos guardados.
 function ponerAlDia(){
@@ -438,9 +446,19 @@ guardar()}
 const deBiblioteca=id=>{const e=guardada(id)||favorita(id);return e&&{id,s:e.scan,t:e.t,f:0,g:[],k:null,a:!!e.a,i:e.i||"",d:"",h:e.h||"",caps:[]}};
 const buscar=id=>T.find(o=>o.id===id)||deBiblioteca(id);
 const esNuevo=o=>{const e=guardada(o.id);return!!e&&ultimo(o)>(e.visto??Infinity)};
+// Avisos: capítulos sin ver de las favoritas y de lo que se está leyendo.
+const seguida=id=>!!favorita(id)||guardada(id)?.estado==="Leyendo";
+const vistoDe=id=>Math.max(guardada(id)?.visto||0,favorita(id)?.visto||0);
+const seguidas=()=>[...new Set([...Object.keys(LIB.obras),...Object.keys(LIB.favs)])].filter(seguida).map(id=>T.find(o=>o.id===id)).filter(Boolean);
+function sinVer(o){const desde=Math.max(vistoDe(o.id),leido(o)??0);return desde>0?o.caps.filter(c=>parseFloat(c.c)>desde):[]}
+const misAvisos=()=>seguidas().filter(o=>($("x").checked||!o.a)&&sinVer(o).length).sort((a,b)=>b.f-a.f);
+function ponerVisto(id,n){let hubo=false;for(const e of [guardada(id),favorita(id)])if(e&&!(e.visto>=n)){e.visto=n;hubo=true}return hubo}
+// Lo que se empieza a seguir parte del último capítulo: no se avisa de lo anterior.
+function sembrar(){if(window.SINCRO?.activo()&&!SINCRO.cargado())return;
+let hubo=false;for(const o of seguidas())if(!vistoDe(o.id)&&ultimo(o)>0)hubo=ponerVisto(o.id,ultimo(o))||hubo;
+if(hubo)guardar()}
 // Abrir un capítulo solo quita la etiqueta "Nuevo"; no lo marca como leído.
-function visto(ev){const a=ev.target.closest("a[data-o]");if(!a)return;const o=buscar(a.dataset.o);if(!o)return;const e=guardada(o.id),n=parseFloat(a.dataset.c)||0;
-if(e&&!(e.visto>=n))e.visto=n;anotar(o,`Abriste el capítulo ${a.dataset.c}`);guardar()}
+function visto(ev){const a=ev.target.closest("a[data-o]");if(!a)return;const o=buscar(a.dataset.o);if(!o)return;ponerVisto(o.id,parseFloat(a.dataset.c)||0);anotar(o,`Abriste el capítulo ${a.dataset.c}`);guardar()}
 // Capítulo por el que va el lector (lo escribe él).
 const leido=o=>{const c=guardada(o.id)?.cap;return Number.isFinite(c)?c:null};
 function faltan(o){const c=leido(o);if(c===null||!o.caps.length)return null;return Math.max(0,Math.ceil(ultimo(o)-c))}
@@ -455,7 +473,18 @@ if(soloLib){const fe=$("fe").value,ff=$("ffav").getAttribute("aria-pressed")==="
 return[...new Set([...Object.keys(LIB.obras),...Object.keys(LIB.favs)])].map(buscar).filter(o=>(s=="Todos"||o.s===s)&&(!fe||guardada(o.id)?.estado===fe)&&(!ff||favorita(o.id))).sort((a,b)=>b.f-a.f)}
 return T.filter(o=>(s=="Todos"||o.s===s)&&($("x").checked||!o.a))}
 const delDia=o=>Date.now()/1000-o.f<86400;
-function novedades(){const n=base().filter(nuevosDe).length;$("novn").hidden=!n;$("novn").textContent=n>99?"99+":n;return n}
+// La campanita cuenta solo tus avisos; la pestaña "Todo" sigue mostrando lo nuevo del catálogo.
+let verTodo=false;
+function novedades(){const n=misAvisos().length;$("novn").hidden=!n;$("novn").textContent=n>99?"99+":n;return base().filter(nuevosDe).length}
+function pintarAvisos(){
+const q=limpio($("q").value),l=misAvisos().filter(o=>(s=="Todos"||o.s===s)&&limpio(o.t).includes(q));
+$("titulo").hidden=false;$("titulo").textContent="Novedades";
+$("stats").hidden=false;$("stats").textContent=`${l.length} ${l.length===1?"obra tuya":"obras tuyas"} con capítulos nuevos`;
+$("cnt").textContent="";$("m").hidden=true;
+$("v").hidden=l.length>0;
+$("v").textContent=l.length?"":window.SINCRO?.activo()&&!SINCRO.cargado()?"Cargando la biblioteca de tu cuenta…":!seguidas().length?"Marca ♥ en una obra, o ponla en «Leyendo», y aquí verás sus capítulos nuevos.":misAvisos().length?"No hay avisos con ese scan o búsqueda.":"Estás al día. Aquí aparecerán los capítulos nuevos de tus favoritas y de lo que estás leyendo.";
+$("l").innerHTML=l.length?`<div class="avisos">${l.map(o=>{const n=sinVer(o),img=urlSegura(o.i);
+return`<div class="aviso"><a href="#${esc(o.id)}" aria-label="Ver ${esc(o.t)}">${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}</a><div><b>${esc(o.t)}</b><small>${esc(o.s)} · ${hace(n[0].f)}</small><div class="nuevos">${n.slice(0,4).map(c=>{const u=urlSegura(c.u);return u?`<a data-o="${esc(o.id)}" data-c="${esc(c.c)}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Cap. ${esc(c.c)}${c.p?" 💎":""}</a>`:""}).join("")}${n.length>4?`<small>y ${n.length-4} más</small>`:""}</div><button type="button" data-visto="${esc(o.id)}">Marcar como visto</button></div></div>`}).join("")}${l.length>1?`<button type="button" data-visto-todo>Marcar todo como visto</button>`:""}</div>`:""}
 function marcarBarra(){const d=location.hash==="#descubrir",c=location.hash==="#copia",u=location.hash==="#cuenta";
 for(const [id,on] of [["ini",!d&&!c&&!u&&!soloNov&&!soloLib],["novb",!d&&!c&&!u&&soloNov],["vf",!d&&!c&&!u&&soloLib],["bdes",d],["bcop",c]])$(id).setAttribute("aria-pressed",on)}
 function opciones(el,titulo,valores){const antes=el.value,n=Object.create(null);valores.forEach(v=>n[v]=(n[v]||0)+1);
@@ -492,7 +521,10 @@ $("bf").onclick=()=>{const p=$("panel");p.hidden=!p.hidden;$("bf").setAttribute(
 function actualizarBtnLimpiar(){const n=[$("g").value,$("k").value].filter(Boolean).length;$("bf").textContent=n?`Filtros (${n})`:"Filtros";const hay=soloNov||soloLib||Boolean($("fe").value)||$("ffav").getAttribute("aria-pressed")==="true"||s!=="Todos"||Boolean($("q").value)||Boolean($("g").value)||Boolean($("k").value);$("r").disabled=estadoCarga!=="ok"||!hay}
 function pintar(){
 if(estadoCarga==="error"){$("l").innerHTML="";$("cnt").textContent="";$("v").hidden=false;$("v").textContent="No se pudieron cargar los datos. Recarga la página.";$("m").hidden=true;actualizarBtnLimpiar();return}
+sembrar();
 const hayNuevas=novedades();marcarBarra();$("flib").hidden=!soloLib;
+$("tabsn").hidden=!soloNov;$("tmis").setAttribute("aria-pressed",!verTodo);$("ttodo").setAttribute("aria-pressed",verTodo);
+if(soloNov&&!verTodo){pintarAvisos();actualizarBtnLimpiar();return}
 const b=soloNov?base().filter(hayNuevas?nuevosDe:delDia):base();
 opciones($("g"),"Todos los géneros",b.flatMap(o=>o.g.length?o.g:["Sin género"]));
 opciones($("k"),"Todo tipo",b.map(o=>o.k||"Sin tipo"));
@@ -540,7 +572,8 @@ const limpiarFiltros=()=>{soloNov=false;soloLib=false;s="Todos";marcarScan();$("
 $("dens").onclick=()=>{const n=document.body.classList.toggle("normal");$("dens").textContent=n?"Portadas grandes":"Portadas pequeñas"};
 const ir=(nov,fav)=>{soloNov=nov;soloLib=fav;if(location.hash){location.hash=""}reiniciar();scrollTo(0,0)};
 $("ini").onclick=()=>{s="Todos";marcarScan();$("q").value="";$("g").value="";$("k").value="";limpiarLib();ir(false,false)};
-$("novb").onclick=()=>ir(true,false);$("vf").onclick=()=>ir(false,true);
+$("novb").onclick=()=>{verTodo=false;ir(true,false)};
+$("tmis").onclick=()=>{verTodo=false;reiniciar()};$("ttodo").onclick=()=>{verTodo=true;reiniciar()};$("vf").onclick=()=>ir(false,true);
 $("bdes").onclick=()=>{location.hash="descubrir";scrollTo(0,0)};
 $("bcop").onclick=()=>{location.hash="copia";scrollTo(0,0)};$("atras2").onclick=()=>{location.hash=""};
 if(/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(DISCORD)){$("dc").href=$("dc2").href=$("dc3").href=$("dc4").href=$("dc5").href=DISCORD;$("dc2").textContent="escríbenos en Discord"}
@@ -563,7 +596,7 @@ const prohibida=k=>k==="__proto__"||k==="constructor"||k==="prototype";
 const texto=(max,min=0)=>v=>typeof v==="string"&&v.length>=min&&v.length<=max;
 const numero=v=>Number.isFinite(v)&&v>=0;
 const CAMPOS={scan:texto(60,1),t:texto(500),estado:v=>ESTADOS.includes(v),i:texto(2000),h:texto(2000),a:v=>typeof v==="boolean",agregada:numero,modificada:numero,visto:numero,cap:v=>numero(v)&&v<=100000};
-const CAMPOS_FAV=["scan","t","i","h","a"];
+const CAMPOS_FAV=["scan","t","i","h","a","visto"];
 const soloClaves=(o,claves)=>esObjeto(o)&&Object.keys(o).every(k=>claves.includes(k));
 const esPendiente=x=>Array.isArray(x)&&x.length===3&&typeof x[0]==="string"&&typeof x[1]==="string"&&Number.isFinite(x[2]);
 const esSuceso=x=>soloClaves(x,["f","t","scan","q"])&&numero(x.f)&&texto(500)(x.t)&&texto(60)(x.scan)&&texto(200)(x.q);
@@ -615,7 +648,7 @@ const difiere=a.estado!==e.estado||Number.isFinite(a.cap)&&Number.isFinite(e.cap
 if(preferir){if(ESTADOS.includes(e.estado))m.estado=e.estado;if(Number.isFinite(e.cap))m.cap=e.cap}
 const visto=Math.max(a.visto||0,e.visto||0);if(visto)m.visto=visto;
 difiere?distintas++:iguales++;obras[id]=m}
-for(const [antes,e] of Object.entries(extra.favs||{})){const id=idDe(antes,e,favs);if(!Object.prototype.hasOwnProperty.call(favs,id))favs[id]={...e}}
+for(const [antes,e] of Object.entries(extra.favs||{})){const id=idDe(antes,e,favs);if(!Object.prototype.hasOwnProperty.call(favs,id))favs[id]={...e};else{const v=Math.max(favs[id].visto||0,e.visto||0);if(v)favs[id]={...favs[id],visto:v}}}
 const vistos=new Set(),historial=[...(actual.historial||[]),...(extra.historial||[])].filter(x=>{const k=JSON.stringify([x.f,x.t,x.scan,x.q]);return!vistos.has(k)&&vistos.add(k)}).sort((a,b)=>b.f-a.f).slice(0,100);
 return{obras,favs,historial,nuevas,iguales,distintas}}
 // Los favoritos antiguos de una copia se convierten en obras si se encuentran en el catálogo.
@@ -690,6 +723,10 @@ avisoCopia(`Copia combinada: ${r.nuevas} obras nuevas, ${r.iguales+r.distintas} 
 $("restaurar").onclick=()=>importar(false);$("restaurar2").onclick=()=>importar(true);
 ruta();
 $("l").addEventListener("click",e=>{if(e.target.closest("[data-18]")){$("m18").click();return}
+const av=e.target.closest("[data-visto]"),todos=e.target.closest("[data-visto-todo]");
+if(av||todos){const l=av?[T.find(o=>o.id===av.dataset.visto)].filter(Boolean):misAvisos().filter(o=>(s=="Todos"||o.s===s)&&limpio(o.t).includes(limpio($("q").value)));
+if(todos&&!confirm("¿Marcar como vistos todos estos avisos?"))return;
+let hubo=false;for(const o of l)hubo=ponerVisto(o.id,ultimo(o))||hubo;if(hubo)guardar();pintar();return}
 if(e.target.closest("#bhist")){if(confirm("¿Borrar todo tu historial? Tu biblioteca no cambia.")){LIB.historial=[];guardar();pintar()}return}
 const c=e.target.closest("[data-cor]");if(c){const o=buscar(c.dataset.cor);if(o){ponerFav(o,!favorita(o.id));pintar()}return}
 const b=e.target.closest("[data-fav]");const v=e.target.closest("[data-scan]");if(v){s=v.dataset.scan;marcarScan();reiniciar();scrollTo(0,0);return}if(!b)return;const o=buscar(b.dataset.fav);if(!o)return;const g=guardada(o.id);

@@ -49,7 +49,7 @@ const c=r.last_chapter===null?null:Number(r.last_chapter);if(c!==null)e.cap=c;
 const alta=segundos(r.added_at);if(alta!==undefined)e.agregada=alta;
 const mod=d.pend[id]?.cuando??segundos(r.updated_at);if(mod!==undefined)e.modificada=mod;
 obras[id]=e}
-if(r.is_favorite)favs[id]={...meta}}
+if(r.is_favorite)favs[id]={...meta,visto:Number(r.seen_chapter)||0}}
 return{obras,favs}}
 
 // Reconstruye la biblioteca que usa la web a partir del almacén de la cuenta.
@@ -62,7 +62,7 @@ foto=JSON.parse(JSON.stringify(v))}
 // Estado deseado de una obra según una biblioteca {obras, favs}.
 function deseado(lib,id){
 const e=lib.obras[id],f=lib.favs[id];
-return{in_library:!!e,status:e?e.estado:null,is_favorite:!!f,last_chapter:e?cap(e.cap):null,seen:e?cap(e.visto)??0:0}}
+return{in_library:!!e,status:e?e.estado:null,is_favorite:!!f,last_chapter:e?cap(e.cap):null,seen:Math.max(cap(e?.visto)??0,cap(f?.visto)??0)}}
 const iso=s=>Number.isFinite(s)&&s>946684800?new Date(s*1000).toISOString():null;
 const recorta=(t,n)=>Array.from(String(t??"")).slice(0,n).join("");
 function metaDe(id,e){
@@ -80,7 +80,7 @@ const ids=new Set([...Object.keys(LIB.obras),...Object.keys(LIB.favs),...Object.
 for(const id of ids){
 const antes=deseado(foto,id),ahoraE=deseado(LIB,id);
 const grupos=Object.keys(GRUPOS).filter(g=>!igual(antes,ahoraE,GRUPOS[g].campos));
-const visto=ahoraE.in_library&&ahoraE.seen>antes.seen;
+const visto=(ahoraE.in_library||ahoraE.is_favorite)&&ahoraE.seen>antes.seen;
 if(!grupos.length&&!visto)continue;
 const e=LIB.obras[id]||LIB.favs[id]||foto.obras[id]||foto.favs[id];
 if(!e||!e.scan)continue;
