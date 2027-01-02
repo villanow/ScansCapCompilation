@@ -18,5 +18,5 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add sonda/registro.txt web/data.json web/series.json web/estado.json web/iconos.json web/directorio.json
+          git add sonda/registro.txt web/data.json web/series.json web/iconos.json web/directorio.json
           git commit -m "Ensayo de los lectores" && git push
