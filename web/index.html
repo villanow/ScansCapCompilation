@@ -13,14 +13,14 @@
 <meta property="og:title" content="ScansCapCompilation">
 <meta property="og:description" content="Capítulos nuevos de manga, manhwa y manhua. Cada enlace lleva a la web del scan.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Grenze+Gotisch:wght@700&family=Uncial+Antiqua&family=Orbitron:wght@700&family=Shojumaru&family=Zen+Maru+Gothic:wght@700&display=swap&text=OlympusRavenRagnaMHScansSamuraiIkigai">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Grenze+Gotisch:wght@700&family=Uncial+Antiqua&family=Orbitron:wght@700&family=Shojumaru&family=Zen+Maru+Gothic:wght@700&family=Bungee&family=Permanent+Marker&family=Russo+One&family=Lobster&display=swap&text=OlympusRavengMHScriIkLtoXDhwWb">
 <style>
 /* ScansCap — "Negro puro". Un solo tema oscuro. La profundidad sale del tono, no de bordes. */
 :root{color-scheme:dark;
 --bg:#000;--card:#000;--alto:#000;--sec:#000;--line:#fff;--fg:#fff;--mut:#fff;--ter:#fff;
 --acc:#fff;--on:#000;--velo:#000;--lima:#fff;--agua:#fff;--sol:#ffd60a;--lila:#fff;
 --menta:#2fe4ff;--azul:#5aa9ff;--verde:#4dff94;--ambar:#ffb000;--gris:#fff;--rojo:#ff5c5c;
---a:#ff8c1a;--b:#b266ff;--c:#ff3b3b;--e:#00e5ff;--s:#ff3ea5;--i:#2bff77;
+--a:#ff8c1a;--b:#b266ff;--c:#ff3b3b;--e:#00e5ff;--s:#ff3ea5;--i:#2bff77;--x1:#4d8dff;--x2:#ffd60a;--x3:#e0a96d;--x4:#c6ff00;
 --r1:8px;--r2:14px;--r3:22px;--esp:clamp(28px,7vw,44px);
 --titulo:"Bricolage Grotesque",system-ui,sans-serif;--texto:Figtree,system-ui,sans-serif}
 *{-webkit-tap-highlight-color:transparent}
@@ -294,6 +294,8 @@ section[data-marca] .fh{padding-bottom:10px;border-bottom:2px solid color-mix(in
 .origen[data-marca]{background:color-mix(in srgb,var(--k) 28%,var(--card));color:color-mix(in srgb,var(--k) 40%,#fff)}
 [data-marca="Olympus"]{--letra:"Cinzel",serif}[data-marca="Raven"]{--letra:"Grenze Gotisch",serif}[data-marca="Ragna"]{--letra:"Uncial Antiqua",serif}
 [data-marca="MHScans"]{--letra:"Orbitron",sans-serif}[data-marca="Samurai"]{--letra:"Shojumaru",serif}[data-marca="Ikigai"]{--letra:"Zen Maru Gothic",sans-serif}
+[data-marca="LectorXD"]{--letra:"Bungee",sans-serif}[data-marca="ManhwaWeb"]{--letra:"Permanent Marker",cursive}[data-marca="ManhwaShot"]{--letra:"Russo One",sans-serif}[data-marca="LeerManhwas"]{--letra:"Lobster",cursive}
+.nota{margin:-6px 0 14px;font-size:12.5px;color:var(--fg)}.sec18 .nota{flex-basis:100%;margin:0}
 section[data-marca] .fh h2,.origen[data-marca]{font-family:var(--letra,var(--titulo));letter-spacing:0}
 
 /* Negro puro: sin fondos grises. Los controles se distinguen por un contorno fino. */
@@ -378,7 +380,7 @@ input,select,#bf,.disc,#sesion,.chips button,#tabsn,#panel button,.mandos button
 <p><b>ScansCapCompilation</b><br>Un solo lugar. Diferentes fuentes. Una misma comunidad.</p>
 </div><div class="pie"><button type="button" id="entrar">Entrar a la web</button></div></dialog>
 <script>
-const K={Olympus:"--a",Raven:"--b",Ragna:"--c",MHScans:"--e",Ikigai:"--i"},$=i=>document.getElementById(i);
+const K={Olympus:"--a",Raven:"--b",Ragna:"--c",MHScans:"--e",Ikigai:"--i",LectorXD:"--x1",ManhwaWeb:"--x2",ManhwaShot:"--x3",LeerManhwas:"--x4"},$=i=>document.getElementById(i);
 // Enlace de invitación de Discord. Mientras esté vacío, no se muestra el contacto.
 const DISCORD="https://discord.gg/MRB3YmvEEE";
 // Última visita: la marca solo avanza si pasaron 30 minutos, para que recargar no borre las novedades.
@@ -414,6 +416,8 @@ for(const o of T){const vistos=new Set();o.caps=o.caps.sort((a,b)=>num(b)-num(a)
 T.sort((a,b)=>b.f-a.f)}
 let ICONOS={};
 const mini=u=>urlSegura(u)?`<img class="mini" src="${esc(urlSegura(u))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+const AVISO={LectorXD:"Incluye obras +18 y capítulos de varios grupos.",ManhwaWeb:"Incluye obras +18 y capítulos de varios grupos.",ManhwaShot:"Web para adultos. Puede incluir capítulos de otros grupos.",LeerManhwas:"Web para adultos. Puede incluir capítulos de otros grupos."},
+nota=n=>AVISO[n]?`<p class="nota">${AVISO[n]}</p>`:"";
 const color=n=>Object.prototype.hasOwnProperty.call(K,n)?K[n]:"--acc";
 const marcaScan=n=>`<span class="scan" data-marca="${esc(n)}" style="--k:var(${color(n)})">${esc(n)}</span>`;
 // Biblioteca: sin sesión vive en este navegador (clave "biblioteca"). Con sesión la gestiona sincro.js.
@@ -601,10 +605,10 @@ if($("his"))$("his").ontoggle=e=>{histAbierto=e.target.open}}
 else{grupos=(s=="Todos"?Object.keys(K):[s]).map(n=>({n,l:x.filter(o=>o.s===n)})).filter(v=>v.l.length);
 $("l").innerHTML=grupos.map(({n,l})=>{let dom="",web="";const u=urlSegura(l[0].caps[0].u);if(u){const p=new URL(u);dom=p.hostname.replace(/^www\./,"");web=p.origin}
 const uno=s!="Todos",ver=l.slice(0,uno?tope:15);
-return`<section data-marca="${esc(n)}" style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div><div class="${uno?"malla":"pista"}">${ver.map(o=>tarjeta(o)).join("")}</div></section>`}).join("");
+return`<section data-marca="${esc(n)}" style="--k:var(${color(n)})"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">${l.length}</span>${web?`<a class="dom" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${esc(dom)}</a>`:""}${uno?"":`<button type="button" class="todo" data-scan="${esc(n)}">Ver todo</button>`}</div>${nota(n)}<div class="${uno?"malla":"pista"}">${ver.map(o=>tarjeta(o)).join("")}</div></section>`}).join("");
 const limpio18=!soloNov&&!q&&!g&&!k;
 // Scans que solo tienen obras +18: se avisa en vez de ocultarlos sin explicación.
-if(limpio18&&!$("x").checked)$("l").insertAdjacentHTML("beforeend",Object.keys(K).filter(n=>(s=="Todos"||s===n)&&T.some(o=>o.s===n)&&T.every(o=>o.s!==n||o.a)).map(n=>`<section data-marca="${esc(n)}" style="--k:var(${color(n)})"><div class="sec18"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">+18</span></div><button type="button" data-18>Activar modo +18</button></div></section>`).join(""));
+if(limpio18&&!$("x").checked)$("l").insertAdjacentHTML("beforeend",Object.keys(K).filter(n=>(s=="Todos"||s===n)&&T.some(o=>o.s===n)&&T.every(o=>o.s!==n||o.a)).map(n=>`<section data-marca="${esc(n)}" style="--k:var(${color(n)})"><div class="sec18"><div class="fh"><span class="ico">${esc(n[0])}${urlSegura(ICONOS[n])?`<img src="${esc(urlSegura(ICONOS[n]))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span><h2>${esc(n)}</h2><span class="n">+18</span></div><button type="button" data-18>Activar modo +18</button>${nota(n)}</div></section>`).join(""));
 if(limpio18&&s==="Todos"){const d=x.find(o=>urlSegura(o.i)&&!o.a&&o.caps[0]);
 if(d)$("l").insertAdjacentHTML("afterbegin",`<a class="estreno" href="#${esc(d.id)}" style="--k:var(${color(d.s)})"><img src="${esc(urlSegura(d.i))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><div><small>Recién publicado</small><b>${esc(d.t)}</b><span>Capítulo ${esc(d.caps[0].c)} en ${esc(d.s)}, hace ${hace(d.caps[0].f)}</span></div></a>`)}
 if(limpio18){const mias=Object.keys(LIB.obras).map(buscar).filter(o=>(s=="Todos"||o.s===s)&&($("x").checked||!o.a));
