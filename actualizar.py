@@ -270,7 +270,6 @@ SCANS = {
     "MHScans": ("https://mhscans.com/", mhscans),
     "Ikigai": ("https://visualikigai.cmpunjabrashancard.pk/", ikigai),
     "LectorXD": ("https://lectorxd.com/", lectorxd),
-    "ManhwaWeb": ("https://manhwaweb.com/", manhwaweb),
     "ManhwaShot": ("https://manhwashox.org/", manhwashox),
     "LeerManhwas": ("https://leermanhwas.com/", leermanhwas),
 }

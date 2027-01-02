@@ -28,5 +28,12 @@
   "url": "https://samuraiscan.com/",
   "nota": "Scan en español. Sus capítulos se leen directamente en su web.",
   "leer": false
+ },
+ {
+  "nombre": "ManhwaWeb",
+  "url": "https://manhwaweb.com/",
+  "nota": "Manhwa y manga en español de varios grupos. Incluye obras +18. Sus capítulos se leen directamente en su web.",
+  "leer": false,
+  "adulto": true
  }
 ]
