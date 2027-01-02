@@ -111,7 +111,7 @@ def samurai(s):
 
 # Ikigai no dice en su portada qué obras son +18 ni sus géneros (y su robots.txt no deja
 # visitar las fichas), así que todo va en el modo +18 y se descartan títulos sospechosos.
-TITULO_VETADO = re.compile(r"loli|shota|incest|herman(it|astr)|hijastr|madrastra|\bnin[ao]s?\b|colegial|primaria|secundaria")
+TITULO_VETADO = re.compile(r"loli|shota|incest|herman(it|astr)|hijastr|madrastra|\bnin[ao]s?\b|colegial|primaria|secundaria|adopte al protagonista masculino de un refugio")
 
 def ikigai(s):
     objs = json.loads(s.select_one('script[type="qwik/json"]').string)["objs"]
@@ -270,7 +270,6 @@ SCANS = {
     "MHScans": ("https://mhscans.com/", mhscans),
     "Ikigai": ("https://visualikigai.cmpunjabrashancard.pk/", ikigai),
     "LectorXD": ("https://lectorxd.com/", lectorxd),
-    "ManhwaWeb": ("https://manhwaweb.com/", manhwaweb),
     "ManhwaShot": ("https://manhwashox.org/", manhwashox),
     "LeerManhwas": ("https://leermanhwas.com/", leermanhwas),
 }

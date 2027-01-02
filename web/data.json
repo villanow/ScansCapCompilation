@@ -1,10 +1,98 @@
 [
 {
+"s": "Ikigai",
+"t": "Atado a tu Ruina",
+"c": "19",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/atado-a-tu-ruina/",
+"f": 1798919287,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Cómo escapar de las garras del sultán",
+"c": "15",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/como-escapar-de-las-garras-del-sultan/",
+"f": 1798919232,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Guerrero Cyberpunk",
+"c": "18",
+"u": "https://olympusxyz.com/series/comic-guerrero-cyberpunk/capitulo/18",
+"f": 1798919024,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Guerrero Cyberpunk",
+"c": "17",
+"u": "https://olympusxyz.com/series/comic-guerrero-cyberpunk/capitulo/17",
+"f": 1798919024,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "La chispa en tus ojos",
+"c": "192",
+"u": "https://lectorxd.com/manhwa/la-chispa-en-tus-ojos/leer/192",
+"f": 1798918378,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Mi Novia ha Regresado Como una Dragona",
+"c": "20",
+"u": "https://olympusxyz.com/series/comic-mi-novia-ha-regresado-como-una-dragona/capitulo/20",
+"f": 1798918329,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "Secuestré a la hija menor del clan Tang de Sichuan",
+"c": "35",
+"u": "https://manhwashox.org/manga/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan/capitulo-35/",
+"f": 1798918300,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Un Presidente Genio Que Quiere Una Vida Tranquila",
+"c": "43",
+"u": "https://mhscans.com/comics/un-presidente-genio-que-quiere-una-vida-tranquila",
+"f": 1798918258,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Un Presidente Genio Que Quiere Una Vida Tranquila",
+"c": "37",
+"u": "https://mhscans.com/leer/W4qs9acGog1V_QzgxR35E",
+"f": 1798918258,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Un Presidente Genio Que Quiere Una Vida Tranquila",
+"c": "36",
+"u": "https://mhscans.com/leer/drB2MwtsPeTiZO4D3BhGx",
+"f": 1798918258,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Dejé Todo Para Vender Cola",
+"c": "27",
+"u": "https://mhscans.com/comics/deje-todo-para-vender-cola",
+"f": 1798918198,
+"p": true
+},
+{
 "s": "LeerManhwas",
 "t": "7-Nin no Nemuri Hime",
 "c": "90",
 "u": "https://leermanhwas.com/manhwa/7-nin-no-nemuri-hime/capitulo-90/",
-"f": 1798901615,
+"f": 1798918169,
 "p": false
 },
 {
@@ -12,7 +100,495 @@
 "t": "Para tu final perfecto",
 "c": "33",
 "u": "https://leermanhwas.com/manhwa/para-tu-final-perfecto/capitulo-33/",
-"f": 1798901615,
+"f": 1798918169,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Dejé Todo Para Vender Cola",
+"c": "25",
+"u": "https://mhscans.com/leer/BcGxN5rNJ9ISQ0sssAja7",
+"f": 1798918169,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "¡No es como si realmente hubiera querido dedicarme a la agricultura!",
+"c": "8",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/no-es-como-si-realmente-hubiera-querido-dedicarme-a-la-agricultura/",
+"f": 1798918137,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Maestro de la espada devorador de espadas",
+"c": "60",
+"u": "https://olympusxyz.com/series/comic-maestro-de-la-espada-devorador-de-espadas-20270102-080302344/capitulo/60",
+"f": 1798917920,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Ingeniero de Laberintos de Rango Nacional",
+"c": "52",
+"u": "https://olympusxyz.com/series/comic-ingeniero-de-laberintos-de-rango-nacional/capitulo/52",
+"f": 1798917236,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "Selvein",
+"c": "6",
+"u": "https://manhwashox.org/manga/selvein/capitulo-6/",
+"f": 1798917233,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "Selvein",
+"c": "5",
+"u": "https://manhwashox.org/manga/selvein/capitulo-5/",
+"f": 1798917228,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "El Santo que sube de nivel como Nigromante",
+"c": "51",
+"u": "https://manhwashox.org/manga/el-santo-que-sube-de-nivel-como-nigromante/capitulo-51/",
+"f": 1798917035,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Mihee",
+"c": "22",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/mihee/",
+"f": 1798916118,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "El Esclavo Corporativo Reencarna como el Dragón Demonio más Fuerte y se Convierte en el Maestro del Héroe",
+"c": "25",
+"u": "https://manhwashox.org/manga/el-esclavo-corporativo-reencarna-como-el-dragon-demonio-mas-fuerte-y-se-convierte-en-el-maestro-del-heroe/capitulo-25/",
+"f": 1798915962,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "My Dear, Curse-Casting Vampiress",
+"c": "20",
+"u": "https://manhwashox.org/manga/my-dear-curse-casting-vampiress/capitulo-20/",
+"f": 1798915950,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "El diario de travesuras de un Pitcher fugitivo",
+"c": "43",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/el-diario-de-travesuras-de-un-pitcher-fugitivo/",
+"f": 1798915529,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Caí En El Murim Con Una Habilidad De Muerte Instantánea",
+"c": "10",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/cai-en-el-murim-con-una-habilidad-de-muerte-instantanea/",
+"f": 1798915482,
+"p": false
+},
+{
+"s": "Ragna",
+"t": "¿Vamos juntos al supermercado?",
+"c": "64",
+"u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=5170",
+"f": 1798914857,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "¿Vamos juntos al supermercado?",
+"c": "64",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/vamos-juntos-al-supermercado/",
+"f": 1798914814,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "El Marine Espacial Con Su Sistema",
+"c": "25",
+"u": "https://mhscans.com/comics/el-marine-espacial-con-su-sistema",
+"f": 1798914617,
+"p": true
+},
+{
+"s": "LectorXD",
+"t": "El nuevo estudiante de la academia es el discípulo oculto de una escuela legendaria",
+"c": "14",
+"u": "https://lectorxd.com/manhwa/el-nuevo-estudiante-de-la-academia-es-el-discipulo-oculto-de-una-escuela-legendaria/leer/14",
+"f": 1798914569,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Invocador de calamidades",
+"c": "22",
+"u": "https://lectorxd.com/manhua/invocador-de-calamidades/leer/22",
+"f": 1798914569,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Me Confundieron con un Empleado de Clase S",
+"c": "15",
+"u": "https://lectorxd.com/manhwa/me-confundieron-con-un-empleado-de-clase-s/leer/15",
+"f": 1798914569,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Me Confundieron con un Empleado de Clase S",
+"c": "14",
+"u": "https://lectorxd.com/manhwa/me-confundieron-con-un-empleado-de-clase-s/leer/14",
+"f": 1798914569,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "¿Mis habilidades de nigromante me restan años de vida ¡Qué pena, si soy inmortal!",
+"c": "17",
+"u": "https://lectorxd.com/manhua/mis-habilidades-de-nigromante-me-restan-anos-de-vida-que-pena-si-soy-inmortal/leer/17",
+"f": 1798914569,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Mi idol serpentino está obsesionado conmigo",
+"c": "12",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/mi-idol-serpentino-esta-obsesionado-conmigo/",
+"f": 1798914351,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "El Marine Espacial Con Su Sistema",
+"c": "22",
+"u": "https://mhscans.com/leer/zyTjL1Pu3j0mjPHBEWcGr",
+"f": 1798913923,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "DOUTEI YUUSHA NO HAREM MAOH TOUBATSUKI",
+"c": "28.5",
+"u": "https://manhwashox.org/manga/doutei-yuusha-no-harem-maoh-toubatsuki/capitulo-28.5/",
+"f": 1798913224,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "DOUTEI YUUSHA NO HAREM MAOH TOUBATSUKI",
+"c": "28",
+"u": "https://manhwashox.org/manga/doutei-yuusha-no-harem-maoh-toubatsuki/capitulo-28/",
+"f": 1798913222,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "Artes Marciales Globales",
+"c": "384",
+"u": "https://manhwashox.org/manga/artes-marciales-globales/capitulo-384/",
+"f": 1798913185,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Unos Tontos Enamorados",
+"c": "38",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/unos-tontos-enamorados/",
+"f": 1798912922,
+"p": false
+},
+{
+"s": "Ragna",
+"t": "Unos Tontos Enamorados",
+"c": "38",
+"u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=5169",
+"f": 1798912843,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "La Condesa Fugitiva Ha Regresado",
+"c": "67",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/la-condesa-fugitiva-ha-regresado/",
+"f": 1798912747,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "La Condesa Fugitiva Ha Regresado",
+"c": "64",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/la-condesa-fugitiva-ha-regresado/",
+"f": 1798912081,
+"p": false
+},
+{
+"s": "Ragna",
+"t": "La primera temporada",
+"c": "5",
+"u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=5168",
+"f": 1798912036,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "la primera temporada",
+"c": "5",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/la-primera-temporada/",
+"f": 1798912007,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Para Psique",
+"c": "62",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/para-psique/",
+"f": 1798911672,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Drawing Romance",
+"c": "211",
+"u": "https://lectorxd.com/manhwa/drawing-romance/leer/211",
+"f": 1798910969,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Invocador de calamidades",
+"c": "21",
+"u": "https://lectorxd.com/manhua/invocador-de-calamidades/leer/21",
+"f": 1798910969,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "El legendario prodigio del ducado",
+"c": "71",
+"u": "https://olympusxyz.com/series/comic-el-legendario-prodigio-del-ducado/capitulo/71",
+"f": 1798910566,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Susurros de un Demonio Astuto",
+"c": "21",
+"u": "https://olympusxyz.com/series/comic-susurros-de-un-demonio-astuto/capitulo/21",
+"f": 1798910350,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "¡Nos vemos en el campo de chiles!",
+"c": "10",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/nos-vemos-en-el-campo-de-chiles/",
+"f": 1798910247,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "la primera temporada",
+"c": "4",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/la-primera-temporada/",
+"f": 1798909811,
+"p": false
+},
+{
+"s": "Ragna",
+"t": "La primera temporada",
+"c": "4",
+"u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=5167",
+"f": 1798909696,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "Sobreviviendo al frente del norte con gukbap",
+"c": "11",
+"u": "https://manhwashox.org/manga/sobreviviendo-al-frente-del-norte-con-gukbap/capitulo-11/",
+"f": 1798909655,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Caballero Dorado",
+"c": "64",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/caballero-dorado-2/",
+"f": 1798909462,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "La Ardilla Criará Al Cachorro De Tigre",
+"c": "29",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/la-ardilla-criara-al-cachorro-de-tigre/",
+"f": 1798909040,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "La Hija Villana Del Duque Oculta Su Identidad",
+"c": "33",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/la-hija-villana-del-duque-oculta-su-identidad/",
+"f": 1798908336,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "El Hijo Menor Del Conde Es Un Jugador",
+"c": "174",
+"u": "https://lectorxd.com/manhwa/el-hijo-menor-del-conde-es-un-jugador/leer/174",
+"f": 1798907369,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Han Pasado 30 Años Desde El Prólogo",
+"c": "31",
+"u": "https://lectorxd.com/manhwa/han-pasado-aos-desde-el-prologo/leer/31",
+"f": 1798907369,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "El inversionista que ve el futuro",
+"c": "111",
+"u": "https://mhscans.com/comics/el-inversionista-que-ve-el-futuro",
+"f": 1798907319,
+"p": true
+},
+{
+"s": "Ikigai",
+"t": "Este Matrimonio Seguramente Tendrá Éxito",
+"c": "83",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/este-matrimonio-seguramente-tendra-exito/",
+"f": 1798907265,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "DE JUGADOR A NPC LEGENDARIO",
+"c": "174",
+"u": "https://manhwashox.org/manga/de-jugador-a-npc-legendario/capitulo-174/",
+"f": 1798906525,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Accidentalmente Resucite a Mi Esposo Fallecido",
+"c": "36",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/accidentalmente-resucite-a-mi-esposo-fallecido/",
+"f": 1798905642,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Han Pasado 30 Años Desde el Prólogo",
+"c": "31",
+"u": "https://olympusxyz.com/series/comic-han-pasado-30-anos-desde-el-prologo/capitulo/31",
+"f": 1798905551,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Venganza con un nuevo marido",
+"c": "40",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/venganza-con-un-nuevo-marido/",
+"f": 1798905302,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Cenicienta de los Bajos Fondos",
+"c": "19",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/cenicienta-de-los-bajos-fondos/",
+"f": 1798904760,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "El Fuego De Primavera Es Fuego De Zorro",
+"c": "19",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/el-fuego-de-primavera-es-fuego-de-zorro/",
+"f": 1798904291,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Sobreviviendo Como Un Extra De Cuarta Categoría En Un Mundo En Ruinas",
+"c": "25",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/sobreviviendo-como-un-extra-de-cuarta-categoria-en-un-mundo-en-ruinas/",
+"f": 1798903909,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "El Héroe Regresa",
+"c": "186",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/el-heroe-regresa/",
+"f": 1798903337,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "El Retrato Del Orgullo",
+"c": "28",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/el-retrato-del-orgullo/",
+"f": 1798903280,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Heroe, regresa",
+"c": "186",
+"u": "https://olympusxyz.com/series/comic-dragon-20-225-y-heroe13424/capitulo/186",
+"f": 1798903165,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Erica - Cuando Mi Amigo Se Obsesiona Conmigo",
+"c": "38",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/erica-cuando-mi-amigo-se-obsesiona-conmigo/",
+"f": 1798902984,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "¿Por Qué Estás Tan Obsesionado Con Rechazar El Afecto?",
+"c": "95",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/por-que-estas-tan-obsesionado-con-rechazar-el-afecto/",
+"f": 1798902627,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "Me He Convertido En La Matriarca Del Demonio",
+"c": "114",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/me-he-convertido-en-la-matriarca-del-demonio/",
+"f": 1798902236,
+"p": false
+},
+{
+"s": "Ikigai",
+"t": "El Hijo Menor del Maestro de la Espada",
+"c": "227",
+"u": "https://visualikigai.cmpunjabrashancard.pk/series/el-hijo-menor-del-maestro-de-la-espada/",
+"f": 1798901663,
 "p": false
 },
 {
@@ -37,14 +613,6 @@
 "c": "26",
 "u": "https://visualikigai.cmpunjabrashancard.pk/series/un-rey-nace-en-el-camino/",
 "f": 1798901009,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "Un Juego para salvar a la Humanidad",
-"c": "133",
-"u": "https://manhwaweb.com/manhwa/un-juego-para-salvar-a-la-humanidad_1797693824102",
-"f": 1798900827,
 "p": false
 },
 {
@@ -96,22 +664,6 @@
 "p": false
 },
 {
-"s": "LectorXD",
-"t": "Me Confundieron con un Genio del Futbol",
-"c": "103",
-"u": "https://lectorxd.com/manhwa/me-confundieron-con-un-genio-del-futbol/leer/103",
-"f": 1798898135,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "Cronica de las Runas",
-"c": "41",
-"u": "https://manhwaweb.com/manhwa/cronica-de-las-runas_1776495117971",
-"f": 1798897921,
-"p": false
-},
-{
 "s": "Ikigai",
 "t": "Fui mordida por el perro que abandoné",
 "c": "84",
@@ -149,14 +701,6 @@
 "c": "351",
 "u": "https://olympusxyz.com/series/comic-grupo-de-estudio-20270102-080253635/capitulo/351",
 "f": 1798894958,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Sobrevivir al frente norte con gukbap",
-"c": "12",
-"u": "https://lectorxd.com/manhwa/sobrevivir-al-frente-norte-con-gukbap/leer/12",
-"f": 1798887215,
 "p": false
 },
 {
@@ -200,38 +744,6 @@
 "p": false
 },
 {
-"s": "ManhwaWeb",
-"t": "El Regreso del Demonio Loco",
-"c": "227",
-"u": "https://manhwaweb.com/manhwa/comic-corrida-la-teja-marcial_1691589913776",
-"f": 1798883913,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "La Comedia Romántica del Héroe y la Reina Demonio",
-"c": "8",
-"u": "https://lectorxd.com/manga/la-comedia-rom-ntica-del-h-roe-y-la-reina-demonio/leer/8",
-"f": 1798883615,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "La Comedia Romántica del Héroe y la Reina Demonio",
-"c": "7",
-"u": "https://lectorxd.com/manga/la-comedia-rom-ntica-del-h-roe-y-la-reina-demonio/leer/7",
-"f": 1798883615,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "La Comedia Romántica del Héroe y la Reina Demonio",
-"c": "6",
-"u": "https://lectorxd.com/manga/la-comedia-rom-ntica-del-h-roe-y-la-reina-demonio/leer/6",
-"f": 1798883615,
-"p": false
-},
-{
 "s": "Raven",
 "t": "El Amor te Apendeja",
 "c": "38",
@@ -245,38 +757,6 @@
 "c": "213",
 "u": "https://olympusxyz.com/series/comic-woon-hwi-20270102-080236348/capitulo/213",
 "f": 1798882058,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "Aula cerrada",
-"c": "14",
-"u": "https://manhwaweb.com/manhwa/aula-cerrada_1795550490576",
-"f": 1798880153,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "El Santo que sube de nivel como Nigromante",
-"c": "51",
-"u": "https://lectorxd.com/manhwa/el-santo-que-sube-de-nivel-como-nigromante/leer/51",
-"f": 1798880015,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "La Espada Del Chaman",
-"c": "97",
-"u": "https://manhwaweb.com/manhwa/la-espada-del-chaman_1759454431017",
-"f": 1798878455,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "El Prodigioso Caballero Oscuro con Tiempo Limitado",
-"c": "179",
-"u": "https://manhwaweb.com/manhwa/elprodigiosocaballerooscurocontiempolimitado_1732074919510",
-"f": 1798878023,
 "p": false
 },
 {
@@ -333,14 +813,6 @@
 "c": "51",
 "u": "https://olympusxyz.com/series/comic-el-santo-que-sube-de-nivel-como-nigromante/capitulo/51",
 "f": 1798876656,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "El apóstol rebelde de la Diosa de la abundancia.",
-"c": "75",
-"u": "https://lectorxd.com/manhwa/el-apostol-rebelde-de-la-diosa-de-la-abundancia/leer/75",
-"f": 1798876415,
 "p": false
 },
 {
@@ -429,14 +901,6 @@
 "c": "90",
 "u": "https://visualikigai.cmpunjabrashancard.pk/series/el-genio-eligio-vivir-una-vida-ordinaria/",
 "f": 1798872816,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "¡Tras convertirme en un monstruo de tentáculos, las chicas enloquecieron por mí!",
-"c": "51",
-"u": "https://manhwaweb.com/manhwa/turning-into-a-tentacle-monster-made-me-crazier_1759080463691",
-"f": 1798872390,
 "p": false
 },
 {
@@ -536,14 +1000,6 @@
 "p": false
 },
 {
-"s": "ManhwaWeb",
-"t": "La chica que puede decir claramente ‘Te amo’ es invencible",
-"c": "13",
-"u": "https://manhwaweb.com/manhwa/la-chica-que-puede-decir-claramente-te-amo-es-invencible_1760223741598",
-"f": 1798866665,
-"p": false
-},
-{
 "s": "ManhwaShot",
 "t": "Dejé a mi marido infiel y me casé con una bestia",
 "c": "9",
@@ -616,54 +1072,6 @@
 "p": false
 },
 {
-"s": "ManhwaWeb",
-"t": "¡El ultimo amor de una madre soltera es un desastre!",
-"c": "77",
-"u": "https://manhwaweb.com/manhwa/el-ultimo-amor-de-una-madre-soltera-es-un-desastre_1795655204344",
-"f": 1798863935,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "Una pareja de cucos",
-"c": "323",
-"u": "https://manhwaweb.com/manhwa/la-prometida-del-cuco_1775613623590",
-"f": 1798863497,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "Secrets of the Silent Witch",
-"c": "0.5",
-"u": "https://manhwaweb.com/manhwa/secrets-of-the-silent-witch_1798845995083",
-"f": 1798863341,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "Tteokbokki Ajumma",
-"c": "47",
-"u": "https://manhwaweb.com/manhwa/tteokbokki-ajumma_1778093046530",
-"f": 1798863223,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "Mujer traviesa",
-"c": "67",
-"u": "https://manhwaweb.com/manhwa/sexy_woman_1761138200904",
-"f": 1798863151,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "Circunstancias Familiares",
-"c": "0.5",
-"u": "https://manhwaweb.com/manhwa/circunstancias-familiares_1798844613992",
-"f": 1798863117,
-"p": false
-},
-{
 "s": "Ikigai",
 "t": "Pastel de cereza",
 "c": "68",
@@ -704,14 +1112,6 @@
 "p": false
 },
 {
-"s": "ManhwaWeb",
-"t": "Enviando Mi Reporte",
-"c": "62.5",
-"u": "https://manhwaweb.com/manhwa/I_Report_Regarding_Gender_1762513403318",
-"f": 1798861988,
-"p": false
-},
-{
 "s": "MHScans",
 "t": "Mis Alter Egos Son Seres Trascendentales",
 "c": "113",
@@ -749,6 +1149,14 @@
 "c": "11",
 "u": "https://mhscans.com/leer/f7FcZc1yRRiTcvqtlT836",
 "f": 1798861170,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "La chispa en tus ojos",
+"c": "191",
+"u": "https://lectorxd.com/manhwa/la-chispa-en-tus-ojos/leer/191",
+"f": 1798861138,
 "p": false
 },
 {
@@ -808,22 +1216,6 @@
 "p": false
 },
 {
-"s": "ManhwaWeb",
-"t": "Mi Plan Secreto para Enamorarte de mí ha sido un Fracaso",
-"c": "10",
-"u": "https://manhwaweb.com/manhwa/mi-plan-secreto-para-enamorarte-de-mi-ha-sido-un-fracaso_1798729844879",
-"f": 1798859375,
-"p": false
-},
-{
-"s": "ManhwaWeb",
-"t": "Mi Tipo Ideal Es La Mama De Mi Amigo",
-"c": "26",
-"u": "https://manhwaweb.com/manhwa/mi-tipo-ideal-es-la-mama-de-mi-amigo_1786785184662",
-"f": 1798859048,
-"p": false
-},
-{
 "s": "Ikigai",
 "t": "El Retornado y El Santo Ciego",
 "c": "32",
@@ -856,30 +1248,6 @@
 "p": false
 },
 {
-"s": "ManhwaShot",
-"t": "Kuruna Hikami-san wa Semaritai",
-"c": "1",
-"u": "https://manhwashox.org/manga/kuruna-hikami-san-wa-semaritai/capitulo-1/",
-"f": 1798851680,
-"p": false
-},
-{
-"s": "ManhwaShot",
-"t": "Tengo a la Emperatriz en la palma de la mano: escondido en la Secta de las Diosas, al salir soy invencible",
-"c": "2",
-"u": "https://manhwashox.org/manga/tengo-a-la-emperatriz-en-la-palma-de-la-mano-escondido-en-la-secta-de-las-diosas-al-salir-soy-invencible/capitulo-2/",
-"f": 1798851655,
-"p": false
-},
-{
-"s": "ManhwaShot",
-"t": "Tengo a la Emperatriz en la palma de la mano: escondido en la Secta de las Diosas, al salir soy invencible",
-"c": "1",
-"u": "https://manhwashox.org/manga/tengo-a-la-emperatriz-en-la-palma-de-la-mano-escondido-en-la-secta-de-las-diosas-al-salir-soy-invencible/capitulo-1/",
-"f": 1798851654,
-"p": false
-},
-{
 "s": "Ikigai",
 "t": "Nací como la hija de una humilde concubina",
 "c": "110",
@@ -893,70 +1261,6 @@
 "c": "35",
 "u": "https://visualikigai.cmpunjabrashancard.pk/series/por-nuestro-final-perfecto/",
 "f": 1798851332,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Aula cerrada",
-"c": "14",
-"u": "https://lectorxd.com/manhwa/aula-cerrada/leer/14",
-"f": 1798851215,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Crónica de las Runas",
-"c": "41",
-"u": "https://lectorxd.com/manhua/cronica-de-las-runas/leer/41",
-"f": 1798851215,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "El Prodigioso Caballero Oscuro con Tiempo Limitado",
-"c": "179",
-"u": "https://lectorxd.com/manhwa/elprodigiosocaballerooscurocontiempolimitado/leer/179",
-"f": 1798851215,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "El Prodigioso Caballero Oscuro con Tiempo Limitado",
-"c": "178",
-"u": "https://lectorxd.com/manhwa/elprodigiosocaballerooscurocontiempolimitado/leer/178",
-"f": 1798851215,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "El Regreso del Demonio Loco",
-"c": "227",
-"u": "https://lectorxd.com/manhwa/comic-corrida-la-teja-marcial/leer/227",
-"f": 1798851215,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Issho ni Kurashite ii desu ka?",
-"c": "54",
-"u": "https://lectorxd.com/manga/issho-ni-kurashite-ii-desu-ka/leer/54",
-"f": 1798851215,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Mieruko-chan",
-"c": "74.6",
-"u": "https://lectorxd.com/manga/mieruko-chan/leer/74.6",
-"f": 1798851215,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Turning Into A Tentacle Monster, Made Me Crazier",
-"c": "51",
-"u": "https://lectorxd.com/manhua/turning-into-a-tentacle-monster-made-me-crazier/leer/51",
-"f": 1798851215,
 "p": false
 },
 {
@@ -984,11 +1288,91 @@
 "p": false
 },
 {
+"s": "LectorXD",
+"t": "Unos Tontos Enamorados",
+"c": "38",
+"u": "https://lectorxd.com/manhwa/unos-tontos-enamorados/leer/38",
+"f": 1798850723,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "¿Vamos juntos al supermercado?",
+"c": "64",
+"u": "https://lectorxd.com/manhua/vamos-juntos-al-supermercado/leer/64",
+"f": 1798850723,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Secuestré a la hija menor del clan Tang de Sichuan",
+"c": "35",
+"u": "https://lectorxd.com/manhwa/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan/leer/35",
+"f": 1798850338,
+"p": false
+},
+{
 "s": "Olympus",
 "t": "Archimago trascendiendo a través de la regresión",
 "c": "227",
 "u": "https://olympusxyz.com/series/comic-archima20-225-de-la-regresion13424/capitulo/227",
 "f": 1798849958,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Era del Despertar de Clases: ¿¡Quién se atreve a decir que el Espadachín es una clase basura!?",
+"c": "38",
+"u": "https://lectorxd.com/manhua/era-del-despertar-de-clases-quien-se-atreve-a-decir-que-el-espadachin-es-una-clase-basura/leer/38",
+"f": 1798849769,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Game Chuuban de Shinu Akuyaku Kizoku ni Tensei Shita node, Hazure Skill \"Tame\" o Kushi Shite Saikyou o Mezashite Mita",
+"c": "80",
+"u": "https://lectorxd.com/manga/game-chuuban-de-shinu-akuyaku-kizoku-ni-tensei-shita-node-hazure-skill-tame-o-kushi-shite-saikyou-o-mezashite-mita/leer/80",
+"f": 1798849769,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Hombre de Verdad",
+"c": "281",
+"u": "https://lectorxd.com/manhwa/hombre-de-verdad/leer/281",
+"f": 1798849769,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Reencarnación del Emperador Inmortal",
+"c": "12",
+"u": "https://lectorxd.com/manga/reencarnacion-del-emperador-inmortal/leer/12",
+"f": 1798849769,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Reencarnación del Emperador Inmortal",
+"c": "11",
+"u": "https://lectorxd.com/manga/reencarnacion-del-emperador-inmortal/leer/11",
+"f": 1798849769,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Reencarnación del Emperador Inmortal",
+"c": "10",
+"u": "https://lectorxd.com/manga/reencarnacion-del-emperador-inmortal/leer/10",
+"f": 1798849769,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Sensei, Watashi wo Koroshite",
+"c": "34",
+"u": "https://lectorxd.com/manga/sensei-watashi-wo-koroshite/leer/34",
+"f": 1798849769,
 "p": false
 },
 {
@@ -1200,22 +1584,6 @@
 "p": false
 },
 {
-"s": "ManhwaShot",
-"t": "El hombre más guapo se convirtió en esqueleto",
-"c": "124",
-"u": "https://manhwashox.org/manga/el-hombre-mas-guapo-se-convirtio-en-esqueleto/capitulo-124/",
-"f": 1798841071,
-"p": false
-},
-{
-"s": "ManhwaShot",
-"t": "Me Case con la Dragona que Maté",
-"c": "30",
-"u": "https://manhwashox.org/manga/me-case-con-la-dragona-que-mate/capitulo-30/",
-"f": 1798841058,
-"p": false
-},
-{
 "s": "Ikigai",
 "t": "Cómo sobrevivir a la novela de terror que escribí",
 "c": "20",
@@ -1229,22 +1597,6 @@
 "c": "20",
 "u": "https://olympusxyz.com/series/comic-copiando-habilidades-con-afinidad/capitulo/20",
 "f": 1798840853,
-"p": false
-},
-{
-"s": "ManhwaShot",
-"t": "Renacido como el demonio celestial",
-"c": "150",
-"u": "https://manhwashox.org/manga/renacido-como-el-demonio-celestial/capitulo-150/",
-"f": 1798840529,
-"p": false
-},
-{
-"s": "ManhwaShot",
-"t": "Guerra de Extinción",
-"c": "23",
-"u": "https://manhwashox.org/manga/guerra-de-extincion/capitulo-23/",
-"f": 1798840468,
 "p": false
 },
 {
@@ -1304,14 +1656,6 @@
 "p": false
 },
 {
-"s": "LectorXD",
-"t": "Sobrevivir al frente norte con gukbap",
-"c": "11",
-"u": "https://lectorxd.com/manhwa/sobrevivir-al-frente-norte-con-gukbap/leer/11",
-"f": 1798836815,
-"p": false
-},
-{
 "s": "Ikigai",
 "t": "Teto x Egen",
 "c": "29",
@@ -1368,11 +1712,211 @@
 "p": false
 },
 {
+"s": "LeerManhwas",
+"t": "Cualquiera Es Mejor Que La Historia Original",
+"c": "104",
+"u": "https://leermanhwas.com/manhwa/cualquiera-es-mejor-que-la-historia-original/capitulo-104/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Cómo es el amar a una persona inútil",
+"c": "32.1",
+"u": "https://leermanhwas.com/manhwa/como-es-el-amar-a-una-persona-inutil/capitulo-32-1/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "En todos mis sentidos",
+"c": "40",
+"u": "https://leermanhwas.com/manhwa/en-todos-mis-sentidos/capitulo-40/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "En todos mis sentidos",
+"c": "39",
+"u": "https://leermanhwas.com/manhwa/en-todos-mis-sentidos/capitulo-39/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Feliz locura",
+"c": "91",
+"u": "https://leermanhwas.com/manhwa/feliz-locura/capitulo-91/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Guía de estrategia de un cobarde para conquistar la torre",
+"c": "58",
+"u": "https://leermanhwas.com/manhwa/guia-de-estrategia-de-un-cobarde-para-conquistar-la-torre/capitulo-58/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Guía de estrategia de un cobarde para conquistar la torre",
+"c": "57",
+"u": "https://leermanhwas.com/manhwa/guia-de-estrategia-de-un-cobarde-para-conquistar-la-torre/capitulo-57/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Lunes de rescate",
+"c": "99",
+"u": "https://leermanhwas.com/manhwa/lunes-de-rescate/capitulo-99/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Lunes de rescate",
+"c": "98",
+"u": "https://leermanhwas.com/manhwa/lunes-de-rescate/capitulo-98/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Miembro del gremio de vecinos",
+"c": "118",
+"u": "https://leermanhwas.com/manhwa/miembro-del-gremio-de-vecinos/capitulo-118/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Miembro del gremio de vecinos",
+"c": "117",
+"u": "https://leermanhwas.com/manhwa/miembro-del-gremio-de-vecinos/capitulo-117/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Monetizando como amigos",
+"c": "4",
+"u": "https://leermanhwas.com/manhwa/monetizando-como-amigos/capitulo-4/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Nací como la hija de una humilde concubina",
+"c": "110",
+"u": "https://leermanhwas.com/manhwa/naci-como-la-hija-de-una-humilde-concubina/capitulo-110/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Nací como la hija de una humilde concubina",
+"c": "109",
+"u": "https://leermanhwas.com/manhwa/naci-como-la-hija-de-una-humilde-concubina/capitulo-109/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "No Hay Chicas Malas En El Mundo",
+"c": "57",
+"u": "https://leermanhwas.com/manhwa/no-hay-chicas-malas-en-el-mundo/capitulo-57/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "PRISION DEL INFIERNO",
+"c": "64",
+"u": "https://leermanhwas.com/manhwa/prision-del-infierno/capitulo-64/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "PRISION DEL INFIERNO",
+"c": "63",
+"u": "https://leermanhwas.com/manhwa/prision-del-infierno/capitulo-63/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Quedé varado en una isla desierta con una casada",
+"c": "4",
+"u": "https://leermanhwas.com/manhwa/quede-varado-en-una-isla-desierta-con-una-casada/capitulo-4/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Si Estás Obsesionada, Estás Condenada",
+"c": "116",
+"u": "https://leermanhwas.com/manhwa/si-estas-obsesionada-estas-condenada/capitulo-116/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Subidas De Nivel Ilimitadas en el Murim",
+"c": "256",
+"u": "https://leermanhwas.com/manhwa/subidas-de-nivel-ilimitadas-en-el-murim/capitulo-256/",
+"f": 1798832338,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Subidas De Nivel Ilimitadas en el Murim",
+"c": "255",
+"u": "https://leermanhwas.com/manhwa/subidas-de-nivel-ilimitadas-en-el-murim/capitulo-255/",
+"f": 1798832338,
+"p": false
+},
+{
 "s": "Ikigai",
 "t": "Un Día, Me Convertí En Un Polluelo Recién Nacido",
 "c": "38",
 "u": "https://visualikigai.cmpunjabrashancard.pk/series/un-dia-me-converti-en-un-polluelo-recien-nacido/",
 "f": 1798832117,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "El Hijo Menor Del Conde Es Un Jugador",
+"c": "173",
+"u": "https://lectorxd.com/manhwa/el-hijo-menor-del-conde-es-un-jugador/leer/173",
+"f": 1798831769,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "7-Nin no Nemuri Hime",
+"c": "91",
+"u": "https://leermanhwas.com/manhwa/7-nin-no-nemuri-hime/capitulo-91/",
+"f": 1798831769,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Archimago trascendiendo a través de la regresión",
+"c": "227",
+"u": "https://leermanhwas.com/manhwa/archimago-trascendiendo-a-traves-de-la-regresion/capitulo-227/",
+"f": 1798831769,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Para tu final perfecto",
+"c": "35",
+"u": "https://leermanhwas.com/manhwa/para-tu-final-perfecto/capitulo-35/",
+"f": 1798831769,
 "p": false
 },
 {
@@ -1648,46 +2192,6 @@
 "p": false
 },
 {
-"s": "LeerManhwas",
-"t": "7-Nin no Nemuri Hime",
-"c": "91",
-"u": "https://leermanhwas.com/manhwa/7-nin-no-nemuri-hime/capitulo-91/",
-"f": 1798815215,
-"p": false
-},
-{
-"s": "LeerManhwas",
-"t": "Adopté Al Protagonista Masculino De Un Refugio Para Prisioneros",
-"c": "143",
-"u": "https://leermanhwas.com/manhwa/adopte-al-protagonista-masculino-de-un-refugio-para-prisioneros/capitulo-143/",
-"f": 1798815215,
-"p": false
-},
-{
-"s": "LeerManhwas",
-"t": "Archimago trascendiendo a través de la regresión",
-"c": "227",
-"u": "https://leermanhwas.com/manhwa/archimago-trascendiendo-a-traves-de-la-regresion/capitulo-227/",
-"f": 1798815215,
-"p": false
-},
-{
-"s": "LeerManhwas",
-"t": "Cualquiera Es Mejor Que La Historia Original",
-"c": "104",
-"u": "https://leermanhwas.com/manhwa/cualquiera-es-mejor-que-la-historia-original/capitulo-104/",
-"f": 1798815215,
-"p": false
-},
-{
-"s": "LeerManhwas",
-"t": "Para tu final perfecto",
-"c": "35",
-"u": "https://leermanhwas.com/manhwa/para-tu-final-perfecto/capitulo-35/",
-"f": 1798815215,
-"p": false
-},
-{
 "s": "Ikigai",
 "t": "Matrimonio Rosa (Moai)",
 "c": "15",
@@ -1861,6 +2365,14 @@
 "c": "6",
 "u": "https://visualikigai.cmpunjabrashancard.pk/series/selvein/",
 "f": 1798781254,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "DE JUGADOR A NPC LEGENDARIO",
+"c": "173",
+"u": "https://manhwashox.org/manga/de-jugador-a-npc-legendario/capitulo-173/",
+"f": 1798779886,
 "p": false
 },
 {
@@ -2485,6 +2997,14 @@
 "c": "23",
 "u": "https://olympusxyz.com/series/comic-el-guardaespaldas-asesino/capitulo/23",
 "f": 1798745555,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Sensei, Watashi wo Koroshite",
+"c": "33",
+"u": "https://lectorxd.com/manga/sensei-watashi-wo-koroshite/leer/33",
+"f": 1798745369,
 "p": false
 },
 {
@@ -4056,6 +4576,14 @@
 "p": false
 },
 {
+"s": "LectorXD",
+"t": "¿Vamos juntos al supermercado?",
+"c": "63",
+"u": "https://lectorxd.com/manhua/vamos-juntos-al-supermercado/leer/63",
+"f": 1798659923,
+"p": false
+},
+{
 "s": "Ikigai",
 "t": "Leñador",
 "c": "11",
@@ -4077,6 +4605,14 @@
 "c": "93",
 "u": "https://visualikigai.cmpunjabrashancard.pk/series/callate-dragona-malvada-no-quiero-seguir-criando-hijos-contigo/",
 "f": 1798659411,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Sensei, Watashi wo Koroshite",
+"c": "32",
+"u": "https://lectorxd.com/manga/sensei-watashi-wo-koroshite/leer/32",
+"f": 1798658969,
 "p": false
 },
 {
@@ -4357,14 +4893,6 @@
 "c": "121",
 "u": "https://visualikigai.cmpunjabrashancard.pk/series/la-doncella-secreta-del-conde/",
 "f": 1798643367,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Crónica de las Runas",
-"c": "40",
-"u": "https://lectorxd.com/manhua/cronica-de-las-runas/leer/40",
-"f": 1798642415,
 "p": false
 },
 {
@@ -5824,6 +6352,14 @@
 "p": false
 },
 {
+"s": "LectorXD",
+"t": "¿Mis habilidades de nigromante me restan años de vida ¡Qué pena, si soy inmortal!",
+"c": "16",
+"u": "https://lectorxd.com/manhua/mis-habilidades-de-nigromante-me-restan-anos-de-vida-que-pena-si-soy-inmortal/leer/16",
+"f": 1798572569,
+"p": false
+},
+{
 "s": "Olympus",
 "t": "El veterano de la academia rompe el juego",
 "c": "5",
@@ -6013,14 +6549,6 @@
 "c": "45",
 "u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=5122",
 "f": 1798556708,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "El Regreso del Demonio Loco",
-"c": "226",
-"u": "https://lectorxd.com/manhwa/comic-corrida-la-teja-marcial/leer/226",
-"f": 1798556015,
 "p": false
 },
 {
@@ -6408,6 +6936,14 @@
 "p": false
 },
 {
+"s": "ManhwaShot",
+"t": "Secuestré a la hija menor del clan Tang de Sichuan",
+"c": "34",
+"u": "https://manhwashox.org/manga/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan/capitulo-34/",
+"f": 1798506983,
+"p": false
+},
+{
 "s": "MHScans",
 "t": "Dios de las Improvisaciones",
 "c": "50",
@@ -6656,6 +7192,22 @@
 "p": false
 },
 {
+"s": "LectorXD",
+"t": "Secuestré a la hija menor del clan Tang de Sichuan",
+"c": "34",
+"u": "https://lectorxd.com/manhwa/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan/leer/34",
+"f": 1798486738,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Me Confundieron con un Empleado de Clase S",
+"c": "13",
+"u": "https://lectorxd.com/manhwa/me-confundieron-con-un-empleado-de-clase-s/leer/13",
+"f": 1798486169,
+"p": false
+},
+{
 "s": "Olympus",
 "t": "Hoja del olvidado",
 "c": "14",
@@ -6675,9 +7227,9 @@
 "s": "MHScans",
 "t": "El Marine Espacial Con Su Sistema",
 "c": "24",
-"u": "https://mhscans.com/comics/el-marine-espacial-con-su-sistema",
+"u": "https://mhscans.com/leer/jE7acjkFsN4LPcIYJRQw-",
 "f": 1798484105,
-"p": true
+"p": false
 },
 {
 "s": "MHScans",
@@ -6808,38 +7360,6 @@
 "p": false
 },
 {
-"s": "LectorXD",
-"t": "Crónica de las Runas",
-"c": "39",
-"u": "https://lectorxd.com/manhua/cronica-de-las-runas/leer/39",
-"f": 1798469615,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "El Santo que sube de nivel como Nigromante",
-"c": "50",
-"u": "https://lectorxd.com/manhwa/el-santo-que-sube-de-nivel-como-nigromante/leer/50",
-"f": 1798469615,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "El Santo que sube de nivel como Nigromante",
-"c": "49",
-"u": "https://lectorxd.com/manhwa/el-santo-que-sube-de-nivel-como-nigromante/leer/49",
-"f": 1798469615,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Me Confundieron con un Genio del Futbol",
-"c": "102",
-"u": "https://lectorxd.com/manhwa/me-confundieron-con-un-genio-del-futbol/leer/102",
-"f": 1798469615,
-"p": false
-},
-{
 "s": "ManhwaShot",
 "t": "Dejé a mi marido infiel y me casé con una bestia",
 "c": "8",
@@ -6872,12 +7392,28 @@
 "p": false
 },
 {
+"s": "ManhwaShot",
+"t": "El Santo que sube de nivel como Nigromante",
+"c": "50",
+"u": "https://manhwashox.org/manga/el-santo-que-sube-de-nivel-como-nigromante/capitulo-50/",
+"f": 1798448405,
+"p": false
+},
+{
 "s": "MHScans",
 "t": "El Antiguo Soberano de la Eternidad",
 "c": "596",
 "u": "https://mhscans.com/comics/el-antiguo-soberano-de-la-eternidad",
 "f": 1798444505,
 "p": true
+},
+{
+"s": "ManhwaShot",
+"t": "Artes Marciales Globales",
+"c": "383",
+"u": "https://manhwashox.org/manga/artes-marciales-globales/capitulo-383/",
+"f": 1798441699,
+"p": false
 },
 {
 "s": "Olympus",
@@ -7193,14 +7729,6 @@
 },
 {
 "s": "ManhwaShot",
-"t": "El hombre más guapo se convirtió en esqueleto",
-"c": "123",
-"u": "https://manhwashox.org/manga/el-hombre-mas-guapo-se-convirtio-en-esqueleto/capitulo-123/",
-"f": 1798410171,
-"p": false
-},
-{
-"s": "ManhwaShot",
 "t": "Viaje de hielo y hierro",
 "c": "48",
 "u": "https://manhwashox.org/manga/viaje-de-hielo-y-hierro/capitulo-48/",
@@ -7216,11 +7744,35 @@
 "p": false
 },
 {
+"s": "LectorXD",
+"t": "La chispa en tus ojos",
+"c": "190",
+"u": "https://lectorxd.com/manhwa/la-chispa-en-tus-ojos/leer/190",
+"f": 1798400338,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Invocador de calamidades",
+"c": "20",
+"u": "https://lectorxd.com/manhua/invocador-de-calamidades/leer/20",
+"f": 1798399769,
+"p": false
+},
+{
 "s": "Olympus",
 "t": "¡Nigromante¡, ¡Yo soy la plaga!",
 "c": "332",
 "u": "https://olympusxyz.com/series/comic-nigrom20-225-ante-yo-soy-la-plagaasdfasd/capitulo/332",
 "f": 1798398285,
+"p": false
+},
+{
+"s": "ManhwaShot",
+"t": "El Esclavo Corporativo Reencarna como el Dragón Demonio más Fuerte y se Convierte en el Maestro del Héroe",
+"c": "24",
+"u": "https://manhwashox.org/manga/el-esclavo-corporativo-reencarna-como-el-dragon-demonio-mas-fuerte-y-se-convierte-en-el-maestro-del-heroe/capitulo-24/",
+"f": 1798386662,
 "p": false
 },
 {
@@ -7440,27 +7992,67 @@
 "p": false
 },
 {
+"s": "LectorXD",
+"t": "¿Vamos juntos al supermercado?",
+"c": "62",
+"u": "https://lectorxd.com/manhua/vamos-juntos-al-supermercado/leer/62",
+"f": 1798314323,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "El Hijo Menor Del Conde Es Un Jugador",
+"c": "172",
+"u": "https://lectorxd.com/manhwa/el-hijo-menor-del-conde-es-un-jugador/leer/172",
+"f": 1798313369,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Era del Despertar de Clases: ¿¡Quién se atreve a decir que el Espadachín es una clase basura!?",
+"c": "37",
+"u": "https://lectorxd.com/manhua/era-del-despertar-de-clases-quien-se-atreve-a-decir-que-el-espadachin-es-una-clase-basura/leer/37",
+"f": 1798313369,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Hombre de Verdad",
+"c": "280",
+"u": "https://lectorxd.com/manhwa/hombre-de-verdad/leer/280",
+"f": 1798313369,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "¿Mis habilidades de nigromante me restan años de vida ¡Qué pena, si soy inmortal!",
+"c": "15",
+"u": "https://lectorxd.com/manhua/mis-habilidades-de-nigromante-me-restan-anos-de-vida-que-pena-si-soy-inmortal/leer/15",
+"f": 1798313369,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "El legendario prodigio del ducado",
+"c": "70",
+"u": "https://olympusxyz.com/series/comic-el-legendario-prodigio-del-ducado/capitulo/70",
+"f": 1798305147,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Heroe, regresa",
+"c": "185",
+"u": "https://olympusxyz.com/series/comic-dragon-20-225-y-heroe13424/capitulo/185",
+"f": 1798302656,
+"p": false
+},
+{
 "s": "Olympus",
 "t": "Maldita Reencarnación",
 "c": "106",
 "u": "https://olympusxyz.com/series/comic-otr20-225-rencarnado13424/capitulo/106",
 "f": 1798298381,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Mieruko-chan",
-"c": "74",
-"u": "https://lectorxd.com/manga/mieruko-chan/leer/74",
-"f": 1798296815,
-"p": false
-},
-{
-"s": "ManhwaShot",
-"t": "Guerra de Extinción",
-"c": "22",
-"u": "https://manhwashox.org/manga/guerra-de-extincion/capitulo-22/",
-"f": 1798295214,
 "p": false
 },
 {
@@ -7736,6 +8328,14 @@
 "p": false
 },
 {
+"s": "LectorXD",
+"t": "El nuevo estudiante de la academia es el discípulo oculto de una escuela legendaria",
+"c": "13",
+"u": "https://lectorxd.com/manhwa/el-nuevo-estudiante-de-la-academia-es-el-discipulo-oculto-de-una-escuela-legendaria/leer/13",
+"f": 1798226969,
+"p": false
+},
+{
 "s": "Ragna",
 "t": "Ricky ricon coreano",
 "c": "244",
@@ -8008,6 +8608,22 @@
 "p": false
 },
 {
+"s": "LectorXD",
+"t": "Drawing Romance",
+"c": "210",
+"u": "https://lectorxd.com/manhwa/drawing-romance/leer/210",
+"f": 1798140569,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Drawing Romance",
+"c": "209",
+"u": "https://lectorxd.com/manhwa/drawing-romance/leer/209",
+"f": 1798140569,
+"p": false
+},
+{
 "s": "Olympus",
 "t": "Nueva Cara",
 "c": "640",
@@ -8272,6 +8888,22 @@
 "p": false
 },
 {
+"s": "LectorXD",
+"t": "Unos Tontos Enamorados",
+"c": "37",
+"u": "https://lectorxd.com/manhwa/unos-tontos-enamorados/leer/37",
+"f": 1798055123,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Han Pasado 30 Años Desde El Prólogo",
+"c": "30",
+"u": "https://lectorxd.com/manhwa/han-pasado-aos-desde-el-prologo/leer/30",
+"f": 1798054169,
+"p": false
+},
+{
 "s": "Ragna",
 "t": "Llevaré a esta familia a la grandeza",
 "c": "96",
@@ -8309,14 +8941,6 @@
 "c": "138",
 "u": "https://olympusxyz.com/series/comic-el-asesino20-225-de-la-luna-a-la-deriva13424/capitulo/138",
 "f": 1798042259,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "El apóstol rebelde de la Diosa de la abundancia.",
-"c": "74",
-"u": "https://lectorxd.com/manhwa/el-apostol-rebelde-de-la-diosa-de-la-abundancia/leer/74",
-"f": 1798037615,
 "p": false
 },
 {
@@ -8419,9 +9043,9 @@
 "s": "MHScans",
 "t": "El Marine Espacial Con Su Sistema",
 "c": "23",
-"u": "https://mhscans.com/comics/el-marine-espacial-con-su-sistema",
+"u": "https://mhscans.com/leer/yEvcw1omPfwBM-vNh-64S",
 "f": 1797998105,
-"p": true
+"p": false
 },
 {
 "s": "MHScans",
@@ -8600,11 +9224,19 @@
 "p": false
 },
 {
-"s": "ManhwaShot",
-"t": "Renacido como el demonio celestial",
-"c": "149",
-"u": "https://manhwashox.org/manga/renacido-como-el-demonio-celestial/capitulo-149/",
-"f": 1797967157,
+"s": "Olympus",
+"t": "Han Pasado 30 Años Desde el Prólogo",
+"c": "30",
+"u": "https://olympusxyz.com/series/comic-han-pasado-30-anos-desde-el-prologo/capitulo/30",
+"f": 1797975315,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Game Chuuban de Shinu Akuyaku Kizoku ni Tensei Shita node, Hazure Skill \"Tame\" o Kushi Shite Saikyou o Mezashite Mita",
+"c": "79",
+"u": "https://lectorxd.com/manga/game-chuuban-de-shinu-akuyaku-kizoku-ni-tensei-shita-node-hazure-skill-tame-o-kushi-shite-saikyou-o-mezashite-mita/leer/79",
+"f": 1797967769,
 "p": false
 },
 {
@@ -8656,19 +9288,19 @@
 "p": false
 },
 {
+"s": "Ragna",
+"t": "Unos Tontos Enamorados",
+"c": "37",
+"u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=5079",
+"f": 1797962400,
+"p": false
+},
+{
 "s": "Olympus",
 "t": "Juicio del infierno",
 "c": "18",
 "u": "https://olympusxyz.com/series/comic-juicio-del-infierno/capitulo/18",
 "f": 1797961817,
-"p": false
-},
-{
-"s": "ManhwaShot",
-"t": "Me Case con la Dragona que Maté",
-"c": "29",
-"u": "https://manhwashox.org/manga/me-case-con-la-dragona-que-mate/capitulo-29/",
-"f": 1797961596,
 "p": false
 },
 {
@@ -9224,19 +9856,35 @@
 "p": false
 },
 {
-"s": "LectorXD",
-"t": "Aula cerrada",
-"c": "13",
-"u": "https://lectorxd.com/manhwa/aula-cerrada/leer/13",
-"f": 1797864815,
-"p": false
-},
-{
 "s": "Olympus",
 "t": "El heroe de nivel legendario prodigio de la academia.",
 "c": "118",
 "u": "https://olympusxyz.com/series/comic-10-05-2025rio-prodigio-de-la-academia/capitulo/118",
 "f": 1797801882,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Cómo es el amar a una persona inútil",
+"c": "31.3",
+"u": "https://leermanhwas.com/manhwa/como-es-el-amar-a-una-persona-inutil/capitulo-31-3/",
+"f": 1797795538,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Game Chuuban de Shinu Akuyaku Kizoku ni Tensei Shita node, Hazure Skill \"Tame\" o Kushi Shite Saikyou o Mezashite Mita",
+"c": "78",
+"u": "https://lectorxd.com/manga/game-chuuban-de-shinu-akuyaku-kizoku-ni-tensei-shita-node-hazure-skill-tame-o-kushi-shite-saikyou-o-mezashite-mita/leer/78",
+"f": 1797794969,
+"p": false
+},
+{
+"s": "Olympus",
+"t": "Susurros de un Demonio Astuto",
+"c": "20",
+"u": "https://olympusxyz.com/series/comic-susurros-de-un-demonio-astuto/capitulo/20",
+"f": 1797793394,
 "p": false
 },
 {
@@ -9280,19 +9928,59 @@
 "p": false
 },
 {
-"s": "LectorXD",
-"t": "Aula cerrada",
-"c": "12",
-"u": "https://lectorxd.com/manhwa/aula-cerrada/leer/12",
-"f": 1797778415,
-"p": false
-},
-{
 "s": "Olympus",
 "t": "Sangre Maldita",
 "c": "111",
 "u": "https://olympusxyz.com/series/comic-sangre-maldita-20261229-080441032/capitulo/111",
 "f": 1797728147,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Secuestré a la hija menor del clan Tang de Sichuan",
+"c": "33",
+"u": "https://lectorxd.com/manhwa/secuestre-a-la-hija-menor-del-clan-tang-de-sichuan/leer/33",
+"f": 1797709138,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Un Presidente Genio Que Quiere Una Vida Tranquila",
+"c": "42",
+"u": "https://mhscans.com/comics/un-presidente-genio-que-quiere-una-vida-tranquila",
+"f": 1797709138,
+"p": true
+},
+{
+"s": "LectorXD",
+"t": "Era del Despertar de Clases: ¿¡Quién se atreve a decir que el Espadachín es una clase basura!?",
+"c": "36",
+"u": "https://lectorxd.com/manhua/era-del-despertar-de-clases-quien-se-atreve-a-decir-que-el-espadachin-es-una-clase-basura/leer/36",
+"f": 1797708569,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Hombre de Verdad",
+"c": "279",
+"u": "https://lectorxd.com/manhwa/hombre-de-verdad/leer/279",
+"f": 1797708569,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Dejé Todo Para Vender Cola",
+"c": "26",
+"u": "https://mhscans.com/comics/deje-todo-para-vender-cola",
+"f": 1797708569,
+"p": true
+},
+{
+"s": "MHScans",
+"t": "Dejé Todo Para Vender Cola",
+"c": "24",
+"u": "https://mhscans.com/leer/KYyLFb4-fmPf_IZDsRSyP",
+"f": 1797708569,
 "p": false
 },
 {
@@ -9336,22 +10024,6 @@
 "p": false
 },
 {
-"s": "LectorXD",
-"t": "El Regreso del Demonio Loco",
-"c": "225",
-"u": "https://lectorxd.com/manhwa/comic-corrida-la-teja-marcial/leer/225",
-"f": 1797692015,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Me Confundieron con un Genio del Futbol",
-"c": "101",
-"u": "https://lectorxd.com/manhwa/me-confundieron-con-un-genio-del-futbol/leer/101",
-"f": 1797692015,
-"p": false
-},
-{
 "s": "Olympus",
 "t": "El Séptimo Príncipe Quiere Escapar",
 "c": "34",
@@ -9373,14 +10045,6 @@
 "c": "88",
 "u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=4847",
 "f": 1797616800,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Sobrevivir al frente norte con gukbap",
-"c": "10",
-"u": "https://lectorxd.com/manhwa/sobrevivir-al-frente-norte-con-gukbap/leer/10",
-"f": 1797605615,
 "p": false
 },
 {
@@ -9424,6 +10088,14 @@
 "p": false
 },
 {
+"s": "ManhwaShot",
+"t": "Sobreviviendo al frente del norte con gukbap",
+"c": "10",
+"u": "https://manhwashox.org/manga/sobreviviendo-al-frente-del-norte-con-gukbap/capitulo-10/",
+"f": 1797543030,
+"p": false
+},
+{
 "s": "Ragna",
 "t": "Cultivando en la torre en solitario",
 "c": "158",
@@ -9437,22 +10109,6 @@
 "c": "188",
 "u": "https://olympusxyz.com/series/comic-el-rey-y-su-dios-20261229-080451909/capitulo/188",
 "f": 1797520925,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Issho ni Kurashite ii desu ka?",
-"c": "53",
-"u": "https://lectorxd.com/manga/issho-ni-kurashite-ii-desu-ka/leer/53",
-"f": 1797519215,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Issho ni Kurashite ii desu ka?",
-"c": "52",
-"u": "https://lectorxd.com/manga/issho-ni-kurashite-ii-desu-ka/leer/52",
-"f": 1797519215,
 "p": false
 },
 {
@@ -9512,14 +10168,6 @@
 "p": false
 },
 {
-"s": "LectorXD",
-"t": "El Prodigioso Caballero Oscuro con Tiempo Limitado",
-"c": "177",
-"u": "https://lectorxd.com/manhwa/elprodigiosocaballerooscurocontiempolimitado/leer/177",
-"f": 1797432815,
-"p": false
-},
-{
 "s": "MHScans",
 "t": "Subo de nivel comiendo!",
 "c": "200",
@@ -9549,6 +10197,14 @@
 "c": "18",
 "u": "https://olympusxyz.com/series/comic-mi-novia-ha-regresado-como-una-dragona/capitulo/18",
 "f": 1797366168,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Unos Tontos Enamorados",
+"c": "36",
+"u": "https://lectorxd.com/manhwa/unos-tontos-enamorados/leer/36",
+"f": 1797363923,
 "p": false
 },
 {
@@ -9596,6 +10252,14 @@
 "t": "Un año con esa chica",
 "c": "7",
 "u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=4833",
+"f": 1797357600,
+"p": false
+},
+{
+"s": "Ragna",
+"t": "Unos Tontos Enamorados",
+"c": "36.50",
+"u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=4826",
 "f": 1797357600,
 "p": false
 },
@@ -9777,6 +10441,14 @@
 },
 {
 "s": "Olympus",
+"t": "Maestro de la espada devorador de espadas",
+"c": "59",
+"u": "https://olympusxyz.com/series/comic-maestro-de-la-espada-devorador-de-espadas-20270102-080302344/capitulo/59",
+"f": 1797253286,
+"p": false
+},
+{
+"s": "Olympus",
 "t": "El caballero prodigio de una raza caída",
 "c": "13",
 "u": "https://olympusxyz.com/series/comic-el-caballero-prodigio-de-una-raza-caida/capitulo/13",
@@ -9848,11 +10520,35 @@
 "p": false
 },
 {
+"s": "LeerManhwas",
+"t": "No Hay Chicas Malas En El Mundo",
+"c": "56",
+"u": "https://leermanhwas.com/manhwa/no-hay-chicas-malas-en-el-mundo/capitulo-56/",
+"f": 1797104338,
+"p": false
+},
+{
 "s": "LectorXD",
-"t": "El apóstol rebelde de la Diosa de la abundancia.",
-"c": "73",
-"u": "https://lectorxd.com/manhwa/el-apostol-rebelde-de-la-diosa-de-la-abundancia/leer/73",
-"f": 1797173615,
+"t": "El nuevo estudiante de la academia es el discípulo oculto de una escuela legendaria",
+"c": "12",
+"u": "https://lectorxd.com/manhwa/el-nuevo-estudiante-de-la-academia-es-el-discipulo-oculto-de-una-escuela-legendaria/leer/12",
+"f": 1797103769,
+"p": false
+},
+{
+"s": "LectorXD",
+"t": "Han Pasado 30 Años Desde El Prólogo",
+"c": "29",
+"u": "https://lectorxd.com/manhwa/han-pasado-aos-desde-el-prologo/leer/29",
+"f": 1797103769,
+"p": false
+},
+{
+"s": "MHScans",
+"t": "Dejé Todo Para Vender Cola",
+"c": "23",
+"u": "https://mhscans.com/leer/kMI8u9lnxvjOThs694HnU",
+"f": 1797103769,
 "p": false
 },
 {
@@ -9861,6 +10557,14 @@
 "c": "17",
 "u": "https://lector.ragnascan.xyz/ver_capitulo.php?id=4784",
 "f": 1797098400,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Monetizando como amigos",
+"c": "3",
+"u": "https://leermanhwas.com/manhwa/monetizando-como-amigos/capitulo-3/",
+"f": 1797017938,
 "p": false
 },
 {
@@ -9897,10 +10601,10 @@
 },
 {
 "s": "LeerManhwas",
-"t": "Adopté Al Protagonista Masculino De Un Refugio Para Prisioneros",
-"c": "142",
-"u": "https://leermanhwas.com/manhwa/adopte-al-protagonista-masculino-de-un-refugio-para-prisioneros/capitulo-142/",
-"f": 1796914415,
+"t": "Feliz locura",
+"c": "90",
+"u": "https://leermanhwas.com/manhwa/feliz-locura/capitulo-90/",
+"f": 1796931538,
 "p": false
 },
 {
@@ -9948,7 +10652,15 @@
 "t": "Cualquiera Es Mejor Que La Historia Original",
 "c": "103",
 "u": "https://leermanhwas.com/manhwa/cualquiera-es-mejor-que-la-historia-original/capitulo-103/",
-"f": 1796568815,
+"f": 1796585938,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Si Estás Obsesionada, Estás Condenada",
+"c": "115",
+"u": "https://leermanhwas.com/manhwa/si-estas-obsesionada-estas-condenada/capitulo-115/",
+"f": 1796585938,
 "p": false
 },
 {
@@ -9968,19 +10680,11 @@
 "p": false
 },
 {
-"s": "LectorXD",
-"t": "Turning Into A Tentacle Monster, Made Me Crazier",
-"c": "50",
-"u": "https://lectorxd.com/manhua/turning-into-a-tentacle-monster-made-me-crazier/leer/50",
-"f": 1796482415,
-"p": false
-},
-{
 "s": "LeerManhwas",
 "t": "Archimago trascendiendo a través de la regresión",
 "c": "226",
 "u": "https://leermanhwas.com/manhwa/archimago-trascendiendo-a-traves-de-la-regresion/capitulo-226/",
-"f": 1796482415,
+"f": 1796498969,
 "p": false
 },
 {
@@ -10045,6 +10749,14 @@
 "c": "71",
 "u": "https://olympusxyz.com/series/comic-un-codicioso-convertido-en-profeta-20261229-080459323/capitulo/71",
 "f": 1796277811,
+"p": false
+},
+{
+"s": "LeerManhwas",
+"t": "Quedé varado en una isla desierta con una casada",
+"c": "3",
+"u": "https://leermanhwas.com/manhwa/quede-varado-en-una-isla-desierta-con-una-casada/capitulo-3/",
+"f": 1796240338,
 "p": false
 },
 {
@@ -10128,6 +10840,14 @@
 "p": false
 },
 {
+"s": "ManhwaShot",
+"t": "My Dear, Curse-Casting Vampiress",
+"c": "19",
+"u": "https://manhwashox.org/manga/my-dear-curse-casting-vampiress/capitulo-19/",
+"f": 1795835211,
+"p": false
+},
+{
 "s": "MHScans",
 "t": "Convirtiéndose en el Maestro de Espadas de la Familia Tang",
 "c": "118",
@@ -10181,14 +10901,6 @@
 "c": "66",
 "u": "https://olympusxyz.com/series/comic-obligado-a-ser-demonio-celestial/capitulo/66",
 "f": 1795410410,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Turning Into A Tentacle Monster, Made Me Crazier",
-"c": "49",
-"u": "https://lectorxd.com/manhua/turning-into-a-tentacle-monster-made-me-crazier/leer/49",
-"f": 1795359215,
 "p": false
 },
 {
@@ -10357,14 +11069,6 @@
 "c": "26",
 "u": "https://mhscans.com/leer/Iu2lsVG5TYuDJraAT0aw7",
 "f": 1792035120,
-"p": false
-},
-{
-"s": "LectorXD",
-"t": "Mieruko-chan",
-"c": "73",
-"u": "https://lectorxd.com/manga/mieruko-chan/leer/73",
-"f": 1791730415,
 "p": false
 },
 {
