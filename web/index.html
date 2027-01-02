@@ -303,6 +303,14 @@ input,select,#bf,.disc,#sesion,.chips button,#tabsn,#panel button,.mandos button
 .barra-estados,.progreso{background:#000;box-shadow:inset 0 0 0 1px #fff}
 /* La obra abierta toma el color de su scan. */
 #ficha .mandos a{background:var(--k,var(--acc));color:#000}#ficha .tabs button[aria-pressed="true"]{border-color:var(--k,var(--acc))}#ficha h2{color:var(--k,var(--fg))}#ficha .origen{background:#000;border:1px solid var(--k);color:var(--k)}#ficha #gcap{background:var(--k,var(--acc));color:#000}
+/* Resplandor de cada scan: toma su color de --k */
+section[data-marca]{position:relative;isolation:isolate}
+section[data-marca]::before{content:"";position:absolute;z-index:-1;top:-24px;left:-16px;width:min(340px,100%);height:96px;pointer-events:none;background:radial-gradient(closest-side at 38% 50%,color-mix(in srgb,var(--k) 26%,transparent),transparent)}
+section.sec18[data-marca]::before{display:none}
+section[data-marca] .fh h2{color:color-mix(in srgb,var(--k) 78%,#fff);text-shadow:0 0 2px color-mix(in srgb,var(--k) 80%,transparent),0 0 10px color-mix(in srgb,var(--k) 70%,transparent),0 0 24px color-mix(in srgb,var(--k) 50%,transparent)}
+section[data-marca] .ico{box-shadow:0 0 0 2px var(--k),0 0 14px -2px var(--k)}
+.scan,#f button[data-marca]:not([data-marca="Todos"])[aria-pressed="true"]{text-shadow:0 0 8px color-mix(in srgb,var(--k,var(--acc)) 70%,transparent)}
+@media (forced-colors:active){section[data-marca]::before{display:none}section[data-marca] .fh h2,.scan,#f button[data-marca]{text-shadow:none}}
 </style>
 </head>
 <body>
