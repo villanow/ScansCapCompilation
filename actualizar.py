@@ -136,7 +136,7 @@ def ikigai(s):
 # ---- Webs que publican +18 o capítulos de varios grupos ----
 NUEVOS = {"LectorXD", "ManhwaWeb", "ManhwaShot", "LeerManhwas"}
 # En estas, una obra +18 que mencione menores o ambiente escolar no se muestra.
-MENORES = re.compile(r"loli|shota|incest|\bnin[ao]s?\b|colegial|escolar|escuela|school|primaria|secundaria|preparatoria|instituto|menor de edad|\b1[0-7] anos\b")
+MENORES = re.compile(r"loli|shota|incest|\bnin[ao]s?\b|colegial|escolar|escuela|school|\bgrado\b|\bclase\b|alumn|estudiant|adolescen|jovencit|\bteen|infantil|\b[0-9] anos\b|primaria|secundaria|preparatoria|instituto|menor de edad|\b1[0-7] anos\b")
 VISTOS = set()  # (scan, título) que ya estaban en data.json
 
 def sin_fecha(scan, titulo):
@@ -238,25 +238,28 @@ def completar_nueva(scan, titulo, d, visitar):
         g, k, a, x = clasificar(info["generos"])
         d["g"] = list(dict.fromkeys(d["g"] + g))
         d["a"], d["k"], d["xg"] = d["a"] or a, d["k"] or k, d.get("xg", False) or x
-    if visitar and d.get("h") and d.get("ver") != 2 and AHORA - d["v"] > 21600:
+    # LectorXD rechaza la lectura de sus fichas: no se insiste.
+    if visitar and scan != "LectorXD" and d.get("h") and d.get("ver") != 2 and AHORA - d["v"] > 21600:
         d["v"], visito = int(AHORA), True
         try:
             crudos, sinopsis, imagen, adulto = ficha_nueva(scan, urlparse(d["h"]).path)
             g, k, a, x = clasificar(crudos)
             d["g"] = list(dict.fromkeys(d["g"] + g))
-            d.update(k=d["k"] or k, a=d["a"] or a or adulto, xg=d.get("xg", False) or x, ver=2, d=extracto(sinopsis),
+            d.update(k=d["k"] or k, a=d["a"] or a or adulto, xg=d.get("xg", False) or x, ver=2, d=extracto(sinopsis), rs=bool(sinopsis.strip()),
                      me=bool(MENORES.search(normal(" ".join(crudos) + " " + sinopsis))))
             if imagen:
                 d["p"] = urljoin(base, imagen)
         except Exception as error:
             print(f"ficha {scan} {titulo}: {error}", file=sys.stderr)
         time.sleep(1)
-    # Una obra +18 solo se muestra si se pudo revisar (ficha, o géneros en la portada).
-    revisada = d.get("ver") == 2 or (scan == "LectorXD" and d["g"])
+    # Una obra +18 solo se muestra si se pudo revisar su ficha y trae sinopsis.
+    revisada = d.get("ver") == 2 and (bool(d.get("rs")) or not d["a"])
     # ManhwaWeb solo dice en la ficha si una obra es +18: sin revisarla no se muestra ninguna.
     vetada = ((d["a"] or scan == "ManhwaWeb") and not revisada) or (d["a"] and (
         d.get("me") or bool(MENORES.search(normal(titulo + " " + " ".join(d["g"])))) or bool(TITULO_VETADO.search(normal(titulo)))))
     d["x"] = bool(d.get("xg") or vetada)
+    if d["a"]:
+        d["d"] = ""   # no se repiten descripciones de obras +18
     d["i"] = "" if d["x"] else d.get("p", "")
     return visito
 
@@ -420,7 +423,7 @@ def completar_series(lista, carpeta_prueba, caidos=()):
         clave = f"{scan}|{titulo}"
         d = series.get(clave, {"g": [], "i": "", "k": None, "a": False, "v": 0})
         if scan in NUEVOS:
-            if completar_nueva(scan, titulo, d, nuevas_visitas < 40 and scan not in caidos and not carpeta_prueba):
+            if completar_nueva(scan, titulo, d, nuevas_visitas < 60 and scan not in caidos and not carpeta_prueba):
                 nuevas_visitas += 1
             series[clave] = d
             continue
