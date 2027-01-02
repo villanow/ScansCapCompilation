@@ -22,5 +22,11 @@
   "adulto": true,
   "imagen": "https://imperiomanhwa.com/brand/imperio-manhwa/icon-512.png",
   "icono": "https://imperiomanhwa.com/brand/imperio-manhwa/apple-touch-icon.png"
+ },
+ {
+  "nombre": "Samurai Scan",
+  "url": "https://samuraiscan.com/",
+  "nota": "Scan en español. Sus capítulos se leen directamente en su web.",
+  "leer": false
  }
 ]

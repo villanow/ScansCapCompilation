@@ -138,7 +138,6 @@ SCANS = {
     "Raven": ("https://raventard.xyz/", raven),
     "Ragna": ("https://lector.ragnascan.xyz/index.php", ragna),
     "MHScans": ("https://mhscans.com/", mhscans),
-    "Samurai": ("https://samuraiscan.com/", samurai),
     "Ikigai": ("https://visualikigai.cmpunjabrashancard.pk/", ikigai),
 }
 
@@ -387,7 +386,8 @@ def main(carpeta_prueba=None):
     print(estado)
     if not any(estado.values()):
         sys.exit("No se pudo leer ninguna web")
-    lista = sorted(todos.values(), key=lambda e: (-e["f"], e["s"], e["t"]))[:3000]
+    # Un scan retirado de SCANS deja de mostrarse.
+    lista = sorted((e for e in todos.values() if e["s"] in SCANS), key=lambda e: (-e["f"], e["s"], e["t"]))[:3000]
     caidos = {n for n, cuantos in estado.items() if not cuantos}
     biblioteca(carpeta_prueba, caidos)
     series = completar_series(lista, carpeta_prueba, caidos)
