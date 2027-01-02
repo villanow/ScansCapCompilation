@@ -284,7 +284,10 @@ main{padding-top:28px}#lista{padding-top:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Identidad de cada scan: color y letra propios */
-section[data-marca] .ico{box-shadow:0 0 0 2px var(--k)}
+section[data-marca]{position:relative;isolation:isolate}
+section[data-marca]::before{content:"";position:absolute;z-index:-1;top:-40px;left:-20px;width:min(360px,100%);height:150px;background:radial-gradient(closest-side at 38% 50%,color-mix(in srgb,var(--k) 55%,transparent),transparent);pointer-events:none}
+section[data-marca] .ico{box-shadow:0 0 0 2px var(--k),0 0 18px -2px var(--k)}
+section[data-marca] .sec18 .fh{border:0;padding-bottom:0}
 section[data-marca] .fh h2{color:var(--k)}
 section[data-marca] .fh{padding-bottom:10px;border-bottom:2px solid color-mix(in srgb,var(--k) 55%,transparent)}section[data-marca] .fh .todo{color:var(--k)}
 .scan{color:var(--k,var(--acc));font-family:var(--letra,var(--texto));font-weight:700}
