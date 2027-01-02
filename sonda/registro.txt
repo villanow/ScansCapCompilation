@@ -1,2 +1,2 @@
-{'Olympus': 30, 'Raven': 40, 'Ragna': 0, 'MHScans': 200, 'Ikigai': 28, 'LectorXD': 69, 'ManhwaWeb': 23, 'ManhwaShot': 58, 'LeerManhwas': 48}
-series: 647 fichas visitadas: 0
+{'Olympus': 30, 'Raven': 40, 'Ragna': 36, 'MHScans': 200, 'Ikigai': 28, 'LectorXD': 69, 'ManhwaWeb': 23, 'ManhwaShot': 58, 'LeerManhwas': 48}
+series: 648 fichas visitadas: 0
